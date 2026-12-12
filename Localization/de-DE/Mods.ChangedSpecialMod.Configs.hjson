@@ -70,7 +70,7 @@ ChangedSpecialModClientConfig: {
 
 	DebugItems: {
 		Label: Debugging-Artikel
-		Tooltip: Falls diese Option aktiviert ist, wird Dr. K. Debugging-Artikel verkaufen.
+		Tooltip: Falls diese Option aktiviert ist, wird Dr. K Debugging-Artikel verkaufen.
 	}
 
 	NPCsCanTransfurPlayer: {
@@ -167,5 +167,147 @@ ChangedSpecialModClientConfig: {
 	ShortMusic: {
 		Label: Kurze Lieder
 		Tooltip: In den Schleimzonen kann kurze und sich wiederholende Lieder abgespielt werden.
+	}
+
+	LoudFartGunSound: {
+		// Label: Loud Fart Gun Sound
+		// Tooltip: ""
+	}
+
+	ReverbSoundsInCave: {
+		// Label: Reverb Sounds In Cave
+		// Tooltip: ""
+	}
+}
+
+WorldGenerationConfig: {
+	DisplayName: Weltgeneration
+
+	Headers: {
+		WorldGenerationSteps: "[c/ffeb6e:Durchläufe der Weltgenerierung]"
+		WorldGeneration: "[c/ffeb6e:Weltgeneration]"
+	}
+
+	WorldGenStepSurfaceLabs: {
+		Label: Laboratorien
+		Tooltip: Falls Labore an der Oberfläche errichtet werden sollen.
+	}
+
+	WorldGenStepLatexCaves: {
+		Label: Schleimhöhlen
+		Tooltip: Falls Schleimhöhlen unter der Erde generiert werden sollen.
+	}
+
+	WorldGenStepOrangeShrine: {
+		Label: Orangenschreine
+		Tooltip: Falls Orangenschreine unter der Erde generiert werden sollen.
+	}
+
+	WorldGenStepUndergroundLab: {
+		Label: Untergrundlabor
+		Tooltip: Falls ein unterirdisches Labor gebaut werden sollte.
+	}
+
+	ForceLastGenerationPass: {
+		Label: Weltgenerierung am Ende erzwingen
+		Tooltip:
+			'''
+			Falls die Weltgenerierung erst nach allen anderen Mods erfolgen soll. 
+			Dies kann – ohne Gewähr – Probleme mit sich überschneidenden Biomen und Strukturen beheben. 
+			Ist diese Option aktiviert, bleibt der Weltgenerator im letzten Schritt für einen Moment stehen.
+			[c/ff0000:WARNUNG] Dies nur bei Bedarf aktivieren!
+			'''
+	}
+
+	CustomWorldNames: {
+		Label: Neue Weltnamen
+		Tooltip: Beim Generieren einer neuen Welt können neue Namen ausgewählt werden.
+	}
+
+	NumberOfLabs: {
+		Label: Anzahl der Labore
+		Tooltip:
+			'''
+			Die Anzahl der Labore pro Erdhälfte.
+			Der Standardwert 1 erzeugt 1 Labor auf kleinen 
+			und mittleren Welten und 2 Labore auf großen Welten.
+			[c/ff0000:WARNUNG] Große Werte in kleinen Welten können zum Absturz des Spiels führen.
+			'''
+	}
+
+	MaximumFloors: {
+		Label: Maximale Stockwerkenanzahl
+		Tooltip: Die maximale Anzahl an Stockwerken, die ein Labor haben darf.
+	}
+
+	MaximumRoomsHorizontal: {
+		Label: Maximale Anzahl horizontaler Räume
+		Tooltip: Die maximale Anzahl an Räumen, die ein Labor in horizontaler Richtung haben darf.
+	}
+
+	LatexSpread: {
+		Label: Schleimausbreitung
+		Tooltip: Wenn sich Schleim im Hardmode auf andere Blöcke ausbreiten kann.
+	}
+
+	LatexSpreadChance: {
+		Label: Schleimverbreitungswahrscheinlichkeit
+		Tooltip: Die Wahrscheinlichkeit von 1 zu X, dass sich Schleim im Hardmode auf andere Blöcke ausbreitet.
+	}
+}
+
+NPCSpawningConfig: {
+	// DisplayName: N P C Spawning Config
+
+	NaturalBossSpawns: {
+		// Label: Natural Boss Spawns
+		// Tooltip: ""
+	}
+
+	SpawnNPCsInExternalBiomes: {
+		// Label: Spawn N P Cs In External Biomes
+		// Tooltip: ""
+	}
+
+	SpawnExternalNPCsInBiomes: {
+		// Label: Spawn External N P Cs In Biomes
+		// Tooltip: ""
+	}
+
+	EvolutionSize: {
+		// Tooltip: ""
+		// Label: Evolution Size
+	}
+
+	Evolution: {
+		// Tooltip: ""
+		// Label: Evolution
+	}
+
+	Headers: {
+		// Evolution: Evolution Header
+		// Spawning: Spawning Header
+		// Transfur: Transfur Header
+		// Shops: Shops Header
+	}
+
+	NPCsCanTransfurPlayer: {
+		// Label: N P Cs Can Transfur Player
+		// Tooltip: ""
+	}
+
+	SellDebugItems: {
+		// Tooltip: ""
+		// Label: Sell Debug Items
+	}
+
+	SellFireworks: {
+		// Tooltip: ""
+		// Label: Sell Fireworks
+	}
+
+	SellFruitsAndHerbs: {
+		// Tooltip: ""
+		// Label: Sell Fruits And Herbs
 	}
 }

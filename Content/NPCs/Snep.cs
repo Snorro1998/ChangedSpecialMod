@@ -1,9 +1,9 @@
+using ChangedSpecialMod.Common;
 using ChangedSpecialMod.Content.Items.Placeable.Furniture;
 using ChangedSpecialMod.Content.NPCs.AIStyles;
 using ChangedSpecialMod.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
@@ -18,6 +18,7 @@ namespace ChangedSpecialMod.Content.NPCs
         public override void SetStaticDefaults() 
         {
 			Main.npcFrameCount[Type] = 4;
+            ChangedSets.NoDupes[Type] = true;
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
                 Velocity = 1f,
@@ -74,20 +75,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            if (!ChangedUtils.CommonCanSpawn(spawnInfo, changedNPC))
-                return 0f;
-
-            if (NPC.AnyNPCs(ModContent.NPCType<Snep>()))
-                return 0;
-
-            var spawnTileType = spawnInfo.SpawnTileType;
-            var correctTileType = TileID.Sets.IcesSnow[spawnTileType];
-            var correctHeight = spawnInfo.Player.ZoneOverworldHeight;
-
-            var vanillaChance = (correctTileType && correctHeight && Main.hardMode && spawnInfo.Player.townNPCs < 3) ? 0.3f : 0;
-            var changedChance = ChangedUtils.GetSnowSpawnChance(spawnInfo, changedNPC);
-            return Math.Max(vanillaChance, changedChance);
+            return ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

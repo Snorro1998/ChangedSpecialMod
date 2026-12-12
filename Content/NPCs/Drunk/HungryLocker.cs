@@ -1,3 +1,4 @@
+using ChangedSpecialMod.Common;
 using ChangedSpecialMod.Common.Systems;
 using ChangedSpecialMod.Content.Biomes;
 using ChangedSpecialMod.Content.Items.Placeable.Furniture;
@@ -18,6 +19,7 @@ namespace ChangedSpecialMod.Content.NPCs.Drunk
         public override void SetStaticDefaults() 
 		{
 			Main.npcFrameCount[Type] = 4;
+            ChangedSets.IsDrunk[Type] = true;
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
                 Velocity = 1f,

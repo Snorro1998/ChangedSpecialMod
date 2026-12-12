@@ -1,10 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
+﻿using Terraria.ModLoader;
 
 
 namespace ChangedSpecialMod.Common.Systems.ModSupport
@@ -16,7 +10,6 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
         public override void Init()
         {
             highestWorldGenPassName = "Mire and Inferno";
-            //VanillaPassAfterBiomeGeneration = Utilities.WorldPass.WaterPlants;
         }
 
         public override void AddTownNPCs()

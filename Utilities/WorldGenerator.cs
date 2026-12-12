@@ -1,14 +1,17 @@
 ﻿using ChangedSpecialMod.Common.Configs;
 using ChangedSpecialMod.Common.Systems;
+using ChangedSpecialMod.Common.Systems.ModSupport;
 using ChangedSpecialMod.Common.WorldGeneration;
 using ChangedSpecialMod.Content.Items;
 using ChangedSpecialMod.Content.Items.Food;
+using ChangedSpecialMod.Content.Liquids;
 using ChangedSpecialMod.Content.NPCs;
 using ChangedSpecialMod.Content.Tiles;
 using ChangedSpecialMod.Content.Tiles.Furniture;
 using ChangedSpecialMod.Content.Tiles.Furniture.Paintings;
 using ChangedSpecialMod.Content.Walls.Latex.Black;
 using ChangedSpecialMod.Content.Walls.Latex.White;
+using ModLiquidLib.ModLoader;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -137,7 +140,7 @@ namespace ChangedSpecialMod.Utilities
 
         public static void Corrupt(int i, int j, GooType gooType)
         {
-            var shouldSpread = ChangedSpecialModClientConfig.Instance.LatexSpread && Main.rand.Next(ChangedSpecialModClientConfig.Instance.LatexSpreadChance) == 0;
+            var shouldSpread = WorldGenerationConfig.Instance.LatexSpread && Main.rand.Next(WorldGenerationConfig.Instance.LatexSpreadChance) == 0;
             var journeyModWorldSpreadDisabled = CreativePowerManager.Instance.GetPower<CreativePowers.StopBiomeSpreadPower>().Enabled;
             
             if (journeyModWorldSpreadDisabled || !Main.hardMode || !shouldSpread)
@@ -874,6 +877,41 @@ namespace ChangedSpecialMod.Utilities
             return -1;
         }
 
+        public static int GetLiquidType(GooType gooType)
+        {
+            var result = -1;
+
+            try
+            {
+                if (ModSupportSystem.IsModActive(ModTitles.ModLiquidLib))
+                {
+                    result = GetLiquidTypeModLiquid(gooType);
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log it, and just carry on.
+                ChangedSpecialMod.Instance.Logger.Error($"Error getting liquidType from ModLiquidLibrary: {ex.Message}");
+            }
+
+            return result;
+        }
+
+
+        [JITWhenModsEnabled("ModLiquidLib")]
+        public static int GetLiquidTypeModLiquid(GooType gooType)
+        {
+            var result = -1;
+
+            if (gooType == GooType.Black)
+                result = LiquidLoader.LiquidType<BlackLatexLiquid>(); 
+            else if (gooType == GooType.White)
+                result = LiquidLoader.LiquidType<WhiteLatexLiquid>();
+
+            result = Math.Clamp(result, LiquidID.Water, LiquidLoader.LiquidCount - 1);
+            return result;
+        }
+
         public static void CreateLatexBiome(int xPos, int yPos, int width, int height, int xPadding = 100, int yPadding = 50, LabType labType = LabType.CityRuins)
         {
             int distFallOff = 10;
@@ -890,6 +928,28 @@ namespace ChangedSpecialMod.Utilities
             // Radii
             double radiusX = (right - left) / 2.0;
             double radiusY = (bottom - top) / 2.0;
+
+            var replaceLiquidID = -1;
+
+            if (ModSupportSystem.IsModActive(ModTitles.ModLiquidLib))
+            {
+                var gooType = GooType.Black;
+                if (labType == LabType.White)
+                    gooType = GooType.White;
+                replaceLiquidID = GetLiquidType(gooType);
+            }
+
+            HashSet<int> labWallTypes = new HashSet<int>
+            {
+                WallID.LeadBrick,
+                WallID.Glass,
+                WallID.Planked,
+                WallID.SquigglesWallpaper,
+                WallID.Slime,
+                WallID.GrayBrick,
+                WallID.Wood,
+                WallID.Waterfall
+            };
 
             for (var x = left; x < right; x++)
             {
@@ -926,6 +986,12 @@ namespace ChangedSpecialMod.Utilities
                         gooType = GooType.White;              
                     var tileType = GetTileType(tile, gooType);
                     var wallType = GetWallType(tile, gooType);
+
+                    var isInsideLab = labWallTypes.Contains(tile.WallType);
+                    if (replaceLiquidID != -1 && !isInsideLab && tile.LiquidAmount > 0 && tile.LiquidType == LiquidID.Water || tile.LiquidType == LiquidID.Lava)
+                    {
+                        tile.LiquidType = (ushort)replaceLiquidID;
+                    }
 
                     if (tileType != -1)
                         tile.TileType = (ushort)tileType;

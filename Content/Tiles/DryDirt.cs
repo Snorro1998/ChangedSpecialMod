@@ -1,4 +1,4 @@
-﻿using ChangedSpecialMod.Content.Dusts;
+﻿using ChangedSpecialMod.Common;
 using ChangedSpecialMod.Content.Items.Placeable;
 using ChangedSpecialMod.Utilities;
 using Microsoft.Xna.Framework;
@@ -26,6 +26,8 @@ namespace ChangedSpecialMod.Content.Tiles
             TileID.Sets.CanBeDugByShovel[Type] = true;
             TileID.Sets.CanBeClearedDuringOreRunner[Type] = true;
             TileID.Sets.Conversion.Dirt[Type] = true;
+            ChangedSets.ValidSpawnTileForBlackLatex[Type] = true;
+            ChangedSets.ValidSpawnTileForWhiteLatex[Type] = true;
         }
 
 

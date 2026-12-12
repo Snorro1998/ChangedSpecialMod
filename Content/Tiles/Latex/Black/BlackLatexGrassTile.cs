@@ -1,8 +1,8 @@
-﻿using ChangedSpecialMod.Content.Items.Placeable.Latex.Black;
-using ChangedSpecialMod.Utilities;
+﻿using ChangedSpecialMod.Common;
+using ChangedSpecialMod.Content.Items.Placeable.Latex.Black;
+using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.GameContent.Metadata;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -14,22 +14,15 @@ namespace ChangedSpecialMod.Content.Tiles.Latex.Black
 
         public override void SetStaticDefaults()
         {
-            base.SetStaticDefaults();
             Main.tileSolid[Type] = true;
-            Main.tileBlockLight[Type] = true;
-            Main.tileBrick[Type] = true;
-            TileMaterials.SetForTileId(Type, TileMaterials._materialsByName["Grass"]);
-
-            ChangedUtils.SetTileMerge(ModContent.TileType<BlackLatexGrassTile>());
-            Main.tileLighted[Type] = true;
-            ItemDrop = ModContent.ItemType<BlackLatexBlock>();
-
-            TileID.Sets.Grass[Type] = true;
             TileID.Sets.Conversion.Grass[Type] = true;
+            Main.tileBlendAll[Type] = true;
             TileID.Sets.NeedsGrassFraming[Type] = true;
-            TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<BlackLatexTile>();
-
-            //VanillaFallbackOnModDeletion = TileID.Grass;
+            Main.tileMergeDirt[Type] = true;
+            Main.tileBlockLight[Type] = true;
+            Main.tileLighted[Type] = true;
+            ChangedSets.ValidSpawnTileForBlackLatex[Type] = true;
+            AddMapEntry(new Color(35, 34, 41));
         }
 
 

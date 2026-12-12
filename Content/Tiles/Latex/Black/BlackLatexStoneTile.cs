@@ -13,8 +13,6 @@ namespace ChangedSpecialMod.Content.Tiles.Latex.Black
             Main.tileMergeDirt[Type] = true;
             ChangedUtils.SetTileMerge(ModContent.TileType<BlackLatexStoneTile>());
             HitSound = SoundID.Tink;
-
-            //VanillaFallbackOnModDeletion = TileID.Stone;
         }
     }
 }

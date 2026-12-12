@@ -10,7 +10,7 @@ namespace ChangedSpecialMod.Content.Tiles.MusicBoxes
     public class MusicBoxGasTile : BaseMusicBoxTile
     {
         public override string Texture => "ChangedSpecialMod/Content/Tiles/MusicBoxes/MusicBoxGasTile";
-        public override int CursorItemIconID => ModContent.ItemType<MusicBoxWolfKing>();
+        public override int CursorItemIconID => ModContent.ItemType<MusicBoxGas>();
 
         public override void NearbyEffects(int i, int j, bool closer)
         {

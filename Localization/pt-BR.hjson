@@ -529,6 +529,9 @@ Mods: {
 				DisplayName: Filhote de Yufeng
 				Description: Uma gosma preta mutante que desenvolveu asas, permitindo-lhe voar para qualquer lugar.
 			}
+
+			// CrystalDragonBoss.DisplayName: Crystal Dragon Boss
+			// YufengCubTurbo.DisplayName: Yufeng Cub Turbo
 		}
 
 		Emotes: {
@@ -574,6 +577,7 @@ Mods: {
 			}
 
 			Elevator: Elevador
+			// ElastiteTile.MapEntry: Elastite Tile
 		}
 
 		Keybinds.TransfurAttack.DisplayName: Habilidade

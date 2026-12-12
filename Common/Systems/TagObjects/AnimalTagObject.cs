@@ -204,6 +204,12 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
 
                 new AnimalTagObject()
                 {
+                    name = "parrot",
+                    regionRainforest = true,
+                },
+
+                new AnimalTagObject()
+                {
                     name = "penguin",
                     regionPolar = true,
                 },
@@ -281,6 +287,12 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
 
                 new AnimalTagObject()
                 {
+                    name = "jackal",
+                    regionDesert = true,
+                },
+
+                new AnimalTagObject()
+                {
                     name = "wolf",
                     regionForest = true,
                 }
@@ -315,6 +327,12 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 {
                     name = "lion",
                     regionSavannah = true,
+                },
+
+                new AnimalTagObject()
+                {
+                    name = "tiger",
+                    regionRainforest = true,
                 },
             };
 

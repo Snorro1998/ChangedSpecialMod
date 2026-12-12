@@ -58,13 +58,12 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.SetHalloweenHatsForWhiteLatex();
             changedNPC.ChangeHatPosition(ItemID.Fez, new int[] { 2, 2 });
             changedNPC.ChangeHatPosition(ItemID.JackOLanternMask, new int[] { 0, 3 });
-
             changedNPC.GooType = GooType.None;
             changedNPC.ElementType = ElementType.Water;
             changedNPC.DefaultOnHitPlayer = true;
             changedNPC.DefaultHitEffect = true;
             changedNPC.DoOnSpawnExtra = true;
-            //changedNPC.spawnRequirement = SpawnRequirement.WhiteTail;
+            changedNPC.spawnRequirement = SpawnRequirement.WhiteTail;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -83,17 +82,9 @@ namespace ChangedSpecialMod.Content.NPCs
             npcLoot.Add(ItemDropRule.Common(ItemID.JellyfishNecklace, 50));
         }
 
-        // Maybe add a config option for the old logic?
-        // ChangedUtils.GetSurfaceSpawnChance(spawnInfo, changedNPC, NPC.type);
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            var spawnTileIsWater = spawnInfo.Water;
-            
-            if (spawnInfo.Player.ZoneBeach && spawnTileIsWater && ChangedUtils.CanSpawn(changedNPC.spawnRequirement))
-                return 0.25f;
-
-            return 0f;
+            return 0.25f * ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         private void UpdateHatPosition(int frameHeight)

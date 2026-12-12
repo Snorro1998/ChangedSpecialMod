@@ -53,11 +53,10 @@ The world generator tries to avoid placing things close to structures and biomes
 In addition, town NPCs can sell herbs and fruit from the previously listed mods. 
 
 [h3]Modliquid Library[/h3]
-If you want to have custom liquids in caves, you need to enable Modliquid Library manually, unless 
-another mod requires it and already did this. The reason it is disabled by default is because 
-it has a visual bug with waterfalls. If you enable it, the best thing you can do is to restart Terraria 
-so you won't run into any strange issues such as the liquids not generating in a new world or them looking 
-like normal water.
+If you want to have the custom liquids, you need to manually enable Modliquid Library, unless 
+another mod requires it and already did this. The reason it is disabled by default is because Modliquid 
+can be a bit unstable (visual bugs with waterfalls and game crashes). If the liquids appear as normal
+water or don't generate in new worlds, you need to restart Terraria instead of force reloading mods.
 
 [h3]MrPlague's Authentic Races[/h3]
 Any race mod that depends on it will work, but their visuals are overwritten if you are transfurred.
@@ -128,7 +127,7 @@ This update adds fireworks, a new magic weapon and resprites a couple of things.
 
 [b]Liquid latex[/b]
 [list]
-	[*]Added black and white liquid latex in the underground. These liquids are optional and require you to enable "modliquid library". 
+	[*]Added black and white latex liquids. These liquids are optional and require you to enable "modliquid library". 
 	[*]The reason they are not enabled by default is because there is still a bug modliquid library that can break waterfall animations.
 	[*]Can be collected with a bucket or soaked up with an ultra absorbant sponge
 	[*]Buckets can be upgraded to bottomless variants with hallowed bars
@@ -140,7 +139,7 @@ This update adds fireworks, a new magic weapon and resprites a couple of things.
 
 [b]Resprited[/b]
 [list]
-	[*]Dr K. Also added all his missing animations (attack, sitting, talking, blinking and shaking hands)
+	[*]Dr. K Also added all his missing animations (attack, sitting, talking, blinking and shaking hands)
 	[*]Crimclaw and its upgrades
 	[*]Dreadhorn and its upgrades
 	[*]Snow Leopard (a little bit of cleanup)
@@ -148,7 +147,7 @@ This update adds fireworks, a new magic weapon and resprites a couple of things.
 
 [b]NPCs[/b]
 [list]
-	[*]Dr K sells fireworks during a party
+	[*]Dr. K sells fireworks during a party
 [/list]
 
 [b]World generation[/b]

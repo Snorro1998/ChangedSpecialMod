@@ -1,408 +1,17 @@
 ﻿using ChangedSpecialMod.Common.Systems.QuestBook;
 using ChangedSpecialMod.Common.Systems.TagObjects;
 using ChangedSpecialMod.Utilities;
+using Microsoft.CodeAnalysis;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace ChangedSpecialMod.Common.Systems
 {
     public class BookQuestSystem
     {
-
-        private static List<string> optionsVerbs = new List<string>()
-        {
-            "cook",
-            "cuddle",
-            "build",
-            "defeat",
-            "destroy",
-            "devour",
-            "drink",
-            "eat",
-            "grow",
-            "pet",
-            "raise",
-            //"seduce",
-            "slay",
-            "tame",
-            "teach"
-        };
-
-        private static List<string> optionsAdjectives = new List<string>()
-        {
-            "big",
-            "brave",
-            "dangerous",
-            "deranged",
-            "giant",
-            "great",
-            "haunted",
-            "hungry",
-            "mighty",
-            "muscular",
-            "naughty",
-            "possessed",
-            "scary",
-            "small",
-            "smelly"
-        };
-
-        private static List<string> optionsObjects = new List<string>()
-        {
-            "bed",
-            "book",
-            "brick",
-            "computer",
-            "dishwasher",
-            "mug",
-            "pencil",
-            "shoe",
-            "stone"
-        };
-
-        private static List<string> optionsNounWeapon = new List<string>()
-        {
-            "axe",
-            "club",
-            "crossbow",
-            "dagger",
-            "halberd",
-            "mace",
-            "spear",
-            "sword"
-        };
-
-        private static List<string> optionsPlants = new List<string>()
-        {
-            "bonsai trees",
-            "butterfly-bushes",
-            "cacti",
-            "dandelions",
-            "foxgloves",
-            "poppies",
-            "roses",
-            "sunflowers",
-            "water lilies"
-        };
-
-        private static List<string> optionsFoodDiary = new List<string>()
-        {
-            "cheese"
-        };
-
-        private static List<string> optionsNumbers = new List<string>()
-        {
-            "100",
-            "one hundred",
-            "200",
-            "two hundred",
-            "300",
-            "three hundred",
-            "400",
-            "four hundred",
-            "500",
-            "five hundred",
-            "600",
-            "six hundred",
-            "700",
-            "seven hundred",
-            "800",
-            "eight hundred",
-            "900",
-            "nine hundred",
-            "1000",
-            "one thousand",
-            "2000",
-            "two thousand",
-        };
-
-        // the ... Empire
-        private static List<string> optionsEmpires = new List<string>()
-        {
-            "Byzantine",
-            "Carthaginian",
-            "Chola",
-            "Cyrus's",
-            "Ghaznavid",
-            "Gupta",
-            "Hittite",
-            "Inca",
-            "Kushan",
-            "Achaemenid",
-            "Maurya",
-            "Assyrian",
-            "Aksumite",
-            "Akkadian",
-            "Roman",
-            "Sassanian",
-            "Seleucid",
-            "Seljuk",
-            "Songhai",
-            "Xiongnu",
-            "Srivijaya",
-            "Timurid",
-            "Mongol",
-            "Mughal",
-            "Neo-Babylonian",
-            "Ottoman",
-            "Parthian",
-        };
-
-        // the ... kingdom
-        private static List<string> optionsKingdoms = new List<string>
-        {
-            "Anglo-Saxon",  //kingdoms
-            "Armenian",
-            "Bosporan",
-            "Celtic",       //kingdoms
-            "Gothic",       //kingdoms
-            "Ptolemaic",
-            "Spartan",
-            "Viking",       //kingdoms
-        };
-
-        private static List<string> optionsProfessions = new List<string>()
-        {
-            "barber",
-            "blacksmith",
-            "celebrity",
-            "cook",
-            "detective",
-            "explorer",
-            "farmer",
-            "god",
-            "goddess",
-            "hero",
-            "influencer",
-            "king",
-            "knight",
-            "lawyer",
-            "mage",
-            "merchant",
-            "musician",
-            "nurse",
-            "pirate",
-            "queen",
-            "scientist",
-            "soldier",
-            "spirit",
-            "stranger",
-            "streamer",
-            "teacher",
-            "warrior",
-            "wizard",
-
-            "animal lover",
-            //"content creator",
-            //"furry",
-            "tree hugger",
-            //"v-tuber"
-        };
-
-        private static List<string> optionsFamilyMembers = new List<string>()
-        {
-            "brother", 
-            "father", 
-            "mother", 
-            "sister", 
-            "uncle", 
-            "grandmother", 
-            "grandfather"
-        };
-
-        private static List<string> optionsNameMan = new List<string>()
-        {
-            "Aaron",
-            "Adam",
-            "Adrian",
-            "Alexander",
-            "Andrew",
-            "Arthur",
-            "Benjamin",
-            "Caleb",
-            "Charlie",
-            "Christopher",
-            "Daniel",
-            "David",
-            "Dominic",
-            "Dylan",
-            "Edward",
-            "Elias",
-            "Ethan",
-            "Felix",
-            "Gabriel",
-            "George",
-            "Henry",
-            "Isaac",
-            "Jack",
-            "Jacob",
-            "James",
-            "Jonathan",
-            "Joseph",
-            "Julian",
-            "Laurel",
-            "Leo",
-            "Liam",
-            "Lucas",
-            "Marcus",
-            "Matthew",
-            "Max",
-            "Michael",
-            "Nathan",
-            "Nathaniel",
-            "Nicholas",
-            "Noah",
-            "Oliver",
-            "Oscar",
-            "Ryan",
-            "Samuel",
-            "Sebastian",
-            "Simon",
-            "Theodore",
-            "Thomas",
-            "Vincent",
-            "William",
-            "Abdul",
-            "Arnold",
-            "Boris",
-            "Colin",
-            "Dave",
-            "Donald",
-            "John",
-            "Marc",
-            "Michael",
-            "Puro",
-            "Steven",
-            "Theodore",
-            "Vladimir"
-        };
-
-        private static List<string> optionsNameWoman = new List<string>()
-        {
-            "Alice",
-            "Amalia",
-            "Amara",
-            "Amelia",
-            "Anita",
-            "Anna",
-            "Aria",
-            "Aurora",
-            "Ava",
-            "Charlotte",
-            "Chloe",
-            "Clara",
-            "Cora",
-            "Elena",
-            "Eliza",
-            "Ella",
-            "Ellie",
-            "Emily",
-            "Emma",
-            "Eva",
-            "Evelyn",
-            "Freya",
-            "Grace",
-            "Hannah",
-            "Isabella",
-            "Isabelle",
-            "Ivy",
-            "Julia",
-            "Lara",
-            "Layla",
-            "Leah",
-            "Lily",
-            "Lucy",
-            "Luna",
-            "Lydia",
-            "Maria",
-            "Maya",
-            "Mia",
-            "Mila",
-            "Monica",
-            "Naomi",
-            "Natalie",
-            "Nora",
-            "Olivia",
-            "Rose",
-            "Ruby",
-            "Sarah",
-            "Scarlett",
-            "Sinbad",
-            "Sofia",
-            "Sophia",
-            "Sophie",
-            "Violet",
-            "Zoe"
-        };
-
-        private static List<string> optionsDishes = new List<string>
-        {
-            "bread", 
-            "broth", 
-            "brownies", 
-            "cake", 
-            "cookies", 
-            "cupcakes",
-            "muffins",
-            "pancakes", 
-            "pie", 
-            "pizza", 
-            "soup", 
-            "stew",
-            "wraps"
-        };
-
-        private static List<string> optionsHobby = new List<string>()
-        {
-            "beekeeping", 
-            "bodybuilding", 
-            "candlemaking",
-            "clockmaking",
-            "cooking", 
-            "dancing", 
-            "farming",
-            "gambling",
-            "gaming",
-            "glassblowing",
-            "knitting", 
-            //"necromancy", 
-            "painting", 
-            "programming", 
-            "sculpting", 
-            "sewing", 
-            "singing",
-            "swimming",
-            //"witchcraft", 
-            "woodworking",
-            "wrestling",
-            "writing"
-        };
-
-        private static List<string> optionsInstruments = new List<string>()
-        {
-            "cello",
-            "drum",
-            "flute",
-            "guitar",
-            "harmonica",
-            "trombone",
-            "trumpet",
-            "tuba",
-            "violin",
-            "xylophone"
-        };
-
-        private static List<string> optionsBoardGames = new List<string>()
-        {
-            "Checkers",
-            "Chess",
-            "Magic: The Gathering",
-            "Monopoly",
-            "The Werewolves of Millers Hollow"
-        };
-
         private static List<string> optionsNamesOther = new List<string>()
         {
             // Minecraft
@@ -414,32 +23,6 @@ namespace ChangedSpecialMod.Common.Systems
             "Erhan",
             "Kari Johansson",    // Patient zero
             "Zephos"
-        };
-
-        private static List<string> optionsNamesTribeWarrior = new List<string>()
-        {
-            "Aang",     // ATLA
-            "Aruk",
-            "Aruvok",
-            "Auralok",
-            "Blaidd",   // Elden Ring
-            "Bratok",
-            "Drakanu",
-            "Dravok",
-            "Eyvind",
-            "Katara",   // ATLA
-            "Kirik",    // Moontouched
-            "Likulau",  // Nekojishi. Ofc we have to include the bestest boi
-            "Lyall",    // Lyre
-            "Noakai",   // Moontouched
-            "Ranok",    // FBTW
-            "Rheel",
-            "Roku",
-            "Sokka",    // ATLA
-            "Tharuk",
-            "Vaelukan",
-            "Vulgor",   // FBTW
-            "Zuko"      // ATLA
         };
 
         private static List<string> optionsNounTimePeriod = new List<string>()
@@ -471,6 +54,8 @@ namespace ChangedSpecialMod.Common.Systems
             public required string Country { get; init; }
             public required string Number { get; init; }
         }
+
+        public static List<int> IndecisPerCategory = new List<int>();
 
         public static string GetBookName()
         {
@@ -520,6 +105,8 @@ namespace ChangedSpecialMod.Common.Systems
             tagsCities.Init();
             var tagsPlanets = new PlanetTagObjectList();
             tagsPlanets.Init();
+            var tagsCharacterNames = new CharacterTagObjectList();
+            tagsCharacterNames.Init();
 
             var number1 = (Main.rand.Next(1, 20) * 100).ToString();
             var number2 = (Main.rand.Next(1, 10) * 10).ToString();
@@ -528,189 +115,15 @@ namespace ChangedSpecialMod.Common.Systems
 
             var vegetable1 = tagsVegetable.PickRandom();
             var vegetables1 = vegetable1.GetPlural();
-            /*
-            var listApplicancesWithInside = new List<string>()
-            {
-                "dishwasher",
-                "dryer",
-                "microwave",
-                "oven",
-                "toaster",
-                "refrigerator",
-                "washing machine"
-            };
 
-            var listApplicancesWithoutInside = new List<string>()
-            {
-                "barbecue",
-                "mixer",
-                "stove"
-            };
-            */
-
-            //var listAppliances = new List<string>();
-            //listAppliances.AddRange(listApplicancesWithInside);
-            //listAppliances.AddRange(listApplicancesWithoutInside);
-
-            var deviceBrandName1 = Choose(
-                "Hau",      // Hua Huawei
-                "Sum",      // Sam Samsung
-                "Sa",       // So Sony
-                "Motshi",   // Mithsi Mitshubishi
-                "Ko",
-                "Sua",      // Suavemente
-                "Ca",
-                "Terra"
-            );
-
-            var deviceBrandName2 = Choose(
-                "wie",
-                "sing",
-                "ny",
-                "bi",
-                "na",
-                "men",
-                "co",
-                "tools"
-            );
-
-            var deviceBrandName = $"{deviceBrandName1}{deviceBrandName2}";
-
-            var deviceModelName = Choose(
-                "Maxi",
-                "Mini",
-                "Super",
-                "Turbo",
-                "Variotech"
-            );
-
-            var placeToGrowFood = Choose(
-                "a greenhouse",
-                "cold environments",
-                "warm environments"
-            );
-
-            var fieldOfStudy = Choose(
-                "alchemy",
-                "astronomy",
-                "calligraphy",
-                "cartography",
-                "cooking",
-                //"diplomacy",
-                //"electronics",
-                "gardening",
-                //"hydraulics",
-                //"navigation",
-                //"negotiation",
-                //"origami",
-                "painting",
-                //"persuasion",
-                "photography",
-                "poetry",
-                //"sculpture",
-                //"storytelling",
-                //"teaching",
-                "woodworking"
-            );
-
-            // Not all tribes, but to easily organize them
-            var tribe = Choose(
-                "Awá",
-                "Korubo",
-                "Yanomami",
-                "Piripkura",
-                "Kawahiva",
-                "Nukak",
-                "Ayoreo",
-                "Tagaeri",
-                "Taromenane",
-                "Rukai",
-
-                // Brazil
-                "Awá-Guajá",
-                "Akuntsu",
-                "Hi-Merimã",
-                "Kanoê",
-                "Katawixi",
-                "Pirititi",
-                "Zo’é",
-                "Kulina",
-                "Matsés",
-                "Marubo",
-                "Matis",
-                "Tukano",
-                //"Pirahã",
-                //"Waimiri-Atroari",
-                "Yanomami",
-
-                // Peru
-                "Mashco Piro",
-                "Isconahua",
-                "Murunahua",
-                "Chitonahua",
-                "Mastanahua",
-                "Nanti",
-                "Matsigenka",
-                "Amahuaca",
-                "Kakataibo",
-                "Yora",
-                "Yine",
-                "Sharanahua",
-                "Yaminahua",
-                "Kapanawa",
-                "Iquito",
-                "Arabela",
-                "Asháninka",
-
-                // Ecuador
-                "Waorani",
-                "Dugakaeri",
-
-                // Colombia
-                "Yuri",
-                "Carabayo",
-
-                // Bolivia
-                "Toromona",
-                "Pacahuara",
-                "Yuqui",
-                "Chacobo",
-                "Ese Ejja",
-                "Araona",
-                "Tsimane",
-                "Mosetén",
-
-                // Paraguay
-                "Mbyá Guaraní",
-                "Aché",
-
-                // Venezuela
-                "Hoti",
-                "Piaroa",
-
-                // Taiwan
-                "Amis",
-                "Atayal",
-                "Paiwan",
-                "Bunun",
-                "Tsou",
-                "Puyuma",
-                "Thao",
-                "Saisiyat",
-                "Tao",
-                "Kavalan",
-                "Truku",
-                "Rukai",
-                "Sakizaya",
-                "Seediq",
-                "Yami"
-            );
-
-            var brandAndModelName = $"{deviceBrandName} {deviceModelName} {number1}";
+            var tribe = builder.GetTribeName();
 
             var animal1 = tagsAnimals.PickRandom();
             var animals1 = animal1.GetPlural();
             var animalWithFur1 = PickRandom(tagsAnimals.elements.Where(x => x.hasFur).ToList()).GetName();
+            var animal2 = tagsAnimals.PickRandom(new List<AnimalTagObject>() { animal1 });
+            var animals2 = animal2.GetPlural();
+            var animal3 = tagsAnimals.PickRandom(new List<AnimalTagObject>() { animal1, animal2 });
 
             var vehicleTag1 = tagsVehicles.PickRandom();
             var vehicleWithAdj1 = $"{vehicleTag1.GetAdjective()} {vehicleTag1.name}";
@@ -719,18 +132,17 @@ namespace ChangedSpecialMod.Common.Systems
             var city1 = tagsCities.PickRandom().GetName();
             var countryObj1 = tagsCountry.PickRandom();
             var country1 = countryObj1.GetName();
-            var country2 = tagsCountry.PickRandom(new List<string>() { countryObj1.name }).GetName();
+            var country2 = tagsCountry.PickRandom(new List<CountryTagObject>() { countryObj1 }).GetName();
             var countryEurope = PickRandom(tagsCountry.countriesEurope).GetName();
             var countryAfrica = PickRandom(tagsCountry.countriesAfrica).GetName();
             var countryAsia = PickRandom(tagsCountry.countriesAsia).GetName();
-            //var applianceWithInside1 = PickRandom(listApplicancesWithInside);
-            //var appliance1 = PickRandom(listAppliances);
 
-            var nameMan = PickRandom(optionsNameMan);
-            var nameWoman = PickRandom(optionsNameWoman);
+            var nameMan = tagsCharacterNames.PickRandom(null, x => x.isMale && !x.isFromKidsBook);
+            var nameWoman = tagsCharacterNames.PickRandom(null, x => !x.isMale && !x.isFromKidsBook);
             var nameManWoman = Choose(nameMan, nameWoman);
+            var personFromTribe = tagsCharacterNames.PickRandom(null, x => x.isFromTribe && !string.IsNullOrWhiteSpace(x.tribe));
 
-            var humanOrAnimalTribe = Choose(tribe, $"{animal1} tribe");
+            var humanOrAnimalTribe = Choose($"{tribe} tribe", $"{animal1} tribe");
             
             var profession1 = 
             Choose(
@@ -750,46 +162,325 @@ namespace ChangedSpecialMod.Common.Systems
                 //"volcanic eruption"
             );
 
-            var tribeWarrior = PickRandom(optionsNamesTribeWarrior);
+            var characterTribeMemberObj1 = tagsCharacterNames.PickRandom(null, x => x.isFromTribe && x.tribe != null);
+            var charTribeMemberWithProfObj1 = tagsCharacterNames.PickRandomTribeMemberWithProfession();
+            var charDoctorObj1 = tagsCharacterNames.PickRandomDoctor();
+            var charFurryMaleObj1 = tagsCharacterNames.PickRandom(null, x => x.isFurry && x.isMale && x.isFamous);
+            var charFurryMaleObj2 = tagsCharacterNames.PickRandom(new List<CharacterTagObject> { charFurryMaleObj1 }, x => x.isFurry && x.isMale && x.isFamous);
+            var charFurryFemaleObj1 = tagsCharacterNames.PickRandom(null, x => x.isFurry && !x.isMale && x.isFamous);
+            var charFurryFemaleObj2 = tagsCharacterNames.PickRandom(new List<CharacterTagObject> { charFurryFemaleObj1 }, x => x.isFurry && !x.isMale && x.isFamous);
+            var charFurryObj1 = Choose(charFurryMaleObj1, charFurryFemaleObj1);
+            var charFurryMaleDogObj1 = tagsCharacterNames.PickRandom(null, x => x.isFurry && x.isMale && x.IsCanine() && x.isFamous);
+            var charAnimeObj1 = tagsCharacterNames.PickRandom(null, x => x.isFamous && x.isAnime);
 
-            var tribeProfession = Choose(
-                "Chief",
-                "Oracle",
-                "Scout",
-                "Shaman",
-                "Warrior"
+            var placeInHouse = Choose(
+                "basement",
+                "bedroom",
+                "garden",
+                "house",
+                "kitchen"
             );
 
-            BookTitleContext bookContext = new BookTitleContext()
+            var planet1 = tagsPlanets.PickRandom();
+            var planetWithSolidSurface = tagsPlanets.PickRandom(null, p => !p.isGasPlanet);
+            var planetWithMoons = tagsPlanets.PickRandom(null, p => p.hasMoons);
+
+            var videoGame = tagsVideoGames.PickRandom();
+            var videoGame2 = tagsVideoGames.PickRandom(new List<VideoGameTagObject>() { videoGame });
+            var videoGameSocial = PickRandom(tagsVideoGames.elements.Where(x => x.isSocialGame).ToList());
+            var videoGameNotSocial = PickRandom(tagsVideoGames.elements.Where(x => !x.isSocialGame).ToList());
+            var videoGameRacer = PickRandom(tagsVideoGames.elements.Where(x => x.isRacingGame).ToList());
+            var videoGameWithCharacters = PickRandom(tagsVideoGames.elements.Where(x => x.characterNames.Any()).ToList());
+            var videoGameCharacter1 = PickRandom(videoGameWithCharacters.characterNames);
+            var videoGameShooter = PickRandom(tagsVideoGames.elements.Where(x => x.isShootingGame).ToList());
+            var videoGameWithNeighbors = PickRandom(tagsVideoGames.elements.Where(x => x.hasNeighborsHouse).ToList());
+
+            var videoGameWithBoss = PickRandom(tagsVideoGames.elements.Where(x => x.bossNames.Any()).ToList());
+            var videoGameBoss = PickRandom(videoGameWithBoss.bossNames);
+
+            var familyMemberMan = Choose(
+                "brother",
+                "father",
+                "grandpa",
+                "uncle"
+            );
+
+            var familyMemberWoman = Choose(
+                "aunt",
+                "grandma",
+                "mother",
+                "sister"
+            );
+
+            var thingToKnit = Choose(
+                "a scarf",
+                "a beanie",
+                "socks",
+                "mittens",
+                "a sweater",
+                "doll clothes"
+            );
+
+            var invention1 = Choose(
+                "airplane",
+                "computer",
+                "nuclear reactor",
+                "rocket ship",
+                "steam train"
+            );
+
+            var ignoreNames = tagsCharacterNames.elements.Where(x => !x.isFurry || x.species != "wolf" || !x.isMale).Select(x => x).ToList();
+            var maleFurryWolf = tagsCharacterNames.PickRandom(ignoreNames);
+
+            var weapon = Choose(
+                "bazooka",
+                "flamethrower",
+                "gun",
+                "knife",
+                "sniper rifle"
+            );
+
+            var isPersonA = Choose(
+                "brony",
+                "criminal",
+                "furry",
+                "weeaboo"
+            );
+
+            var ancientCivilization = Choose(
+                "Achaemenid Empire",
+                "Akkadian Empire",
+                "Byzantine Empire",
+                "Chola Empire",
+                "Hittite Empire",
+                "Ottoman Empire",
+                "Persian Empire",
+                "Roman Empire",
+
+                "Ayutthaya Kingdom",
+                "Hoysala Kingdom",
+                "Kingdom of Kush",
+                "Pagan Kingdom",
+                "Ptolemaic Kingdom",
+                "Rattanakosin Kingdom",
+                "Viking Kingdom",
+
+                "Maya civilization"
+            );
+
+            var spaceEat = Choose(
+                "earth",
+                "sun",
+                "moon"
+            );
+
+            var terrariaModName = "Changed Special Mod";
+            var terrariaModNames = ModLoader.Mods.Where(x => x != ChangedSpecialMod.Instance && x.DisplayNameClean != "tModLoader").Select(x => x.DisplayNameClean).ToList();
+            if (terrariaModNames.Any())
+                terrariaModName = Utils.SelectRandom(Main.rand, terrariaModNames.ToArray());
+
+            var countryInRegion = tagsCountry.PickRandom(null, x => x.subregion != null);
+            var islandInRegion = tagsCountry.PickRandom(null, x => x.subregion != null && x.isIsland == true);
+            var famousPersonIRL = tagsCharacterNames.PickRandom(null, x => x.isFamous && x.isReal == true);
+            var theAncientCivilization = $"the {ancientCivilization}";
+            var cityCountryCivilization1 = Choose(city1, country1, theAncientCivilization);
+
+            var foodItems = Choose(vegetables1, fruits1);
+
+            var historyEvent = Choose(
+                "blizzard",
+                "drought",
+                "famine",
+                "flood",
+                "great depression",
+                "great war",
+                "plague",
+                "solar eclipse",
+                "storm"
+            );
+
+            var theThingsOf = Choose(
+                "beasts",
+                "ghosts",
+                "monsters",
+                "spirits"
+            );
+
+            var thingForBeginners = Choose(
+                "cooking",
+                "dating",
+                "lockpicking",
+                "knitting",
+                "necromancy",
+                "sewing",
+                "time travel",
+                "witchcraft",
+                "weightlifting",
+                "woodworking"
+            );
+
+            var professions = Choose(
+                "carpenters",
+                "fur traders",
+                "knights",
+                "merchants",
+                "warriors",
+                "witches",
+                "wizards"
+            );
+
+            var badEvent = Choose(
+                "Chernobyl Disaster",
+                "Holocaust",
+                "September 11 attacks"
+            );
+
+            var eaterOf = Choose(
+                "Crayons",
+                "Shoes",
+                "Oranges",
+                "Shirts",
+                "Trousers"
+            );
+
+            var vehicle = Choose(
+                "automobile",
+                "aeroplane",
+                "airplane",
+                "bulldozer",
+                "cable car",
+                "excavator",
+                "forklift",
+                "paddle steamer",
+                "tractor",
+                "steam locomotive",
+                "submarine",
+                "tank",
+                "zeppelin"
+            );
+
+
+            var charKidsBook = tagsCharacterNames.PickRandomKidsBookCharacter();
+
+            var numberHistoryYear = Main.rand.Next(50, 2026).ToString();
+            
+            var optionLists = new List<List<string>>
             {
-                Animal = animal1,
-                City = city1,
-                Country = country1,
-                Number = number1
+                // Adventure
+                new List<string>
+                {
+                    $"adventures in {cityCountryCivilization1}",
+                    $"exploring the catacombs of {city1}",
+                    $"climbing the mountains of {country1}",
+                    $"wandering through {city1}",
+                    $"the space expedition to {planet1}",
+                },
+
+                // Food
+                new List<string>
+                {
+                    $"how to make {fruit1} smoothies",
+                    $"the ultimate {vegetable1} cookbook",
+                    $"{number1} {vegetable1} recipes",
+                    $"{number1} recipes from {country1}",
+                },
+
+                // History
+                new List<string>
+                {
+                    $"how the {vehicle} changed the world",
+                    $"the first contact with the " + Choose(tribe, $"{animal1} tribe"),
+                    $"the rise and downfall of the {ancientCivilization}",
+                    $"the {historyEvent} of {numberHistoryYear}",
+                    $"the history of {cityCountryCivilization1}",
+                },
+
+                // How
+                new List<string>
+                {
+                    $"how you can make adorable plushies from {animalWithFur1} fur",
+                    $"how to knit {thingToKnit}",
+                    $"how to fold an origami {animal1}",
+                    $"How {charAnimeObj1.GetCharacterName()} popularized anime in {country1}",
+                    $"how {charFurryObj1.GetCharacterName()} turned millions into furries",
+                },
+
+                // Kid
+                new List<string>
+                {
+                    $"[k]coloring with {charKidsBook.GetNameSpecies()}",
+                    $"[k]{charKidsBook.GetNameSpecies()} - {charKidsBook.GetPossiveName()} Birthday",
+                    $"[k]{charKidsBook.GetNameSpecies()} - {charKidsBook.name} Goes to School",
+                    $"[k]{charKidsBook.name} and Friends - Sleepover"
+                },
+
+                // Person
+                new List<string>
+                {
+                    $"{nameManWoman.GetPossiveName()} diary",
+                    $"{charDoctorObj1.GetCharacterName()} and the Laboratory of Doom",
+                    $"{personFromTribe.name}: {personFromTribe.profession} of the {personFromTribe.tribe}"
+                },
+
+                // Why
+                new List<string>
+                {
+                    $"why everyone loves {nameManWoman.GetCharacterName()}",
+                    $"why {famousPersonIRL.GetCharacterName()} was banned from {Choose(videoGameSocial, videoGameShooter)}",
+                    $"why {animals1} fear {famousPersonIRL.GetCharacterName()}",
+                    $"why is there {animal1.GetNameWithArt()} in my {placeInHouse}?",
+                    $"why is there {animal1.GetNameWithArt()} with a {weapon}?",
+                },
+
+                // Other
+                new List<string>
+                {
+                    $"countries of {countryInRegion.subregion}: {countryInRegion.name}",
+                    $"islands of {islandInRegion.subregion}: {islandInRegion.name}",
+                    $"topograhpy of {country1}",
+                    $"words of the World: {fruit1}",
+                    $"{thingForBeginners} for beginners",
+                },
+
+                // Silly
+                new List<string>
+                {
+                    $"{animal1.GetNameWithArt()}, {animal2.GetNameWithArt()} and {animal3.GetNameWithArt()} walk into a bar",
+
+                    Choose(
+                        $"Help! My {familyMemberMan} turned himself into {animal1.GetNameWithArt()}",
+                        $"Help! My {familyMemberWoman} turned herself into {animal1.GetNameWithArt()}"
+                    ),
+
+                    Choose(
+                        $"alone with {nameManWoman.GetCharacterName()}",
+                        $"caught by {nameManWoman.GetCharacterName()}",
+                        $"trapped in {nameManWoman.GetPossiveName()} basement"
+                    ),
+
+                    $"planet of the {animals1}",
+                    $"I accidentally bought {number1} {animals1} on the internet",
+                }
             };
 
-            var options = new List<string>()
+            if (IndecisPerCategory == null || IndecisPerCategory.Count != optionLists.Count)
             {
-                builder.GetSillyTitle(bookContext),
-
-                // Place
-                builder.GetSentenceCity(number1, city1),
-                builder.GetSentenceCountry(country1, countryEurope, countryAfrica, countryAsia),
-                builder.GetSentenceTribe(tribeWarrior, tribe, animal1.GetName()),
-                builder.GetSentencePlanet(tagsPlanets),
-
-                builder.GetSentenceConflict(country1, city1, number2, country2),
-                builder.GetSentenceVideoGame(number1, tagsVideoGames),
-                builder.GetSentenceHowTo(animalWithFur1, animal1.GetName()),
-                builder.GetSentenceAnimal(animal1.GetName(), animals1, city1, country1),
-                builder.GetSentenceMythology(country1),
-                builder.GetSentenceFood(number1, vegetable1.GetName(), vegetable1.GetPlural(), country1, fruit1.GetPlural()),
-                builder.GetSentencePerson(nameManWoman, tribeWarrior, tribe, animal1.GetName())
-            };
+                IndecisPerCategory = new List<int>();
+                foreach (var cat in optionLists)
+                {
+                    IndecisPerCategory.Add(0);
+                }
+            }
 
             countNumber++;
-            countNumber = countNumber % options.Count;
-            var sentence = options[countNumber];
+            countNumber = countNumber % optionLists.Count;
+            var category = optionLists[countNumber];
+            var sentenceNumber = IndecisPerCategory[countNumber] + 1;
+            if (sentenceNumber >= category.Count)
+                sentenceNumber = 0;
+            IndecisPerCategory[countNumber] = sentenceNumber;
+
+            var sentence = category[sentenceNumber];
             // Make first letter uppercase
             if (sentence != null && sentence.Length > 0)
                 sentence = sentence.Substring(0, 1).ToUpper() + sentence.Substring(1);

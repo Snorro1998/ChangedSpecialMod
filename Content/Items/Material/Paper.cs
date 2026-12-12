@@ -1,8 +1,9 @@
+using ChangedSpecialMod.Content.Tiles.CraftingStations;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace ChangedSpecialMod.Content.Items
+namespace ChangedSpecialMod.Content.Items.Material
 {
     public class Paper : ModItem
     {
@@ -17,7 +18,7 @@ namespace ChangedSpecialMod.Content.Items
         {
             CreateRecipe()
                 .AddIngredient(ItemID.BambooBlock, 1)
-                .AddTile(TileID.WorkBenches)
+                .AddTile(ModContent.TileType<Press>())
                 .Register();
 
             // Doesn't make much sense, but this way we can also make leather in crimson worlds

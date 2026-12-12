@@ -1,5 +1,4 @@
 using ChangedSpecialMod.Content.Biomes;
-using ChangedSpecialMod.Content.Items.Food;
 using ChangedSpecialMod.Content.NPCs.AIStyles;
 using ChangedSpecialMod.Utilities;
 using Microsoft.Xna.Framework;
@@ -49,7 +48,7 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.HatXOffset = -2;
             changedNPC.HatYOffset = -15;
             changedNPC.GooType = GooType.White;
-            changedNPC.spawnDepth = SpawnDepth.Cave;
+            changedNPC.spawnLayer = SpawnLayer.Cavern;
             changedNPC.DefaultOnHitPlayer = true;
             changedNPC.DefaultHitEffect = true;
             changedNPC.RemoveAllHats();
@@ -71,8 +70,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            return ChangedUtils.GetSurfaceSpawnChance(spawnInfo, changedNPC, NPC.type);
+            return ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

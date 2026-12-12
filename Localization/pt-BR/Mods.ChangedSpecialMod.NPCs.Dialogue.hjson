@@ -53,7 +53,7 @@ Puro: {
 	Crimson2: "{Crimson}Tenha cuidado perto do laboratório próximo ao Carmim. Eu vi um tigre enorme e corpulento por lá."
 	Corruption1: "{Corruption}Tenha cuidado perto do laboratório da Corrupção. Eu vi um gato roxo enorme por lá."
 	Changed1: Você viu meus desenhos no laboratório? Gostaria que eu fizesse um desenho seu?
-	Changed2: "{Behemoth}Quero ficar tão grande quanto o Gigante, para poder te segurar em minhas patas como uma boneca e te manter em segurança."
+	Changed2: "{DownedBehemoth}Quero ficar tão grande quanto o Gigante, para poder te segurar em minhas patas como uma boneca e te manter em segurança."
 	Normal1: Não preciso de equipamento para me proteger, porque tenho garras grandes, patas enormes e uma boca grande!
 	Normal2: Olá! Como está meu {PlayerRace} favorito hoje?
 	TransfurCub: "{TransfurCub}Olá, cachorrinho. Você é tão pequeno e fofo! Posso te pegar no colo, por favor?"
@@ -137,9 +137,25 @@ Puro: {
 		Party12: Vamos dançar juntos, {PlayerRace}? Porque eu estou com muita vontade de festejar!
 	}
 
+	NearPainting: {
+		// CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Mmm I really want a pizza now."
+		// HangingSkeleton: "{NearPaintingHangingSkeleton}Who is that on the wall? Is he just hanging out?"
+		// GuidePicasso: "{NearPaintingGuidePicasso}Is that a painting of {NameGuide}? Hehehe he looks so stupid."
+		// Sunflowers: "{NearPaintingSunflowers}That's a nice painting. I like sunflowers."
+		// TheCursedMan: "{NearPaintingTheCursedMan}Human, who is the man in that painting? Is it Santa Claus?"
+		// Waldo: "{NearPaintingWaldo}Human! I found Waldo! He is right here!"
+		// WallSkeleton: "{NearPaintingWallSkeleton}Who is that on the wall? Is he just hanging out?"
+		// YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}Human, why is that tiger looking at me like that?"
+	}
+
 	PuroCompanionMod: {
-		PlayerHasPuro1: "{PuroCompanionModPlayerHasPuro}Eu não sabia que tinha um irmão gêmeo."
-		// PlayerHasLoona1: "{PuroCompanionModPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
+		// PlayerHasPuro: "{PuroCompanionModPlayerHasPuro}I didn't know I had a twin brother."
+		// PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
+	}
+
+	ModLoonaNPC: {
+		// LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}{PlayerRace}, what is Loona doing in that painting?"
+		// LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}I didn't know Loona had a twin sister."
 	}
 
 	ModTerraGuardian: {
@@ -154,6 +170,8 @@ Puro: {
 		Rococo: "{TerraGuardianRococoName} queria brincar, mas acabou caindo e me esmagando. Por sorte, meu corpo maleável consegue simplesmente voltar à sua forma original."
 		Scaleforth: Eu estava com frio e perguntei se o {TerraGuardianScaleforthName} poderia me aquecer com seu sopro de fogo. Ele quase pôs fogo na minha casa.
 	}
+
+	// TDateMod.Normal1: "{TDateMod}Human, could you explain to me what 'dating' is?"
 
 	QuestBook: {
 		NoBook1: Você não está com um livro, mas fico feliz que você esteja aqui.
@@ -202,7 +220,7 @@ DrK: {
 	Thunder2: "{Thunder}Que coincidência, o raio acabou de atingir o prédio do Departamento de Ciências do Trovão."
 	Windy1: "{Windy}Quem deixou a janela aberta? Agora todas as minhas anotações estão espalhadas pelo chão!"
 	PlayerHasGoldenShower: "{PlayerHasGoldenShower}Por favor, não abra esse seu livro 'Chuva Dourada' por aqui."
-	// PlayerHasFartGun: "{PlayerHasFartGun}Dear god, is that Dr N's fart gun? Don't you dare use that thing around me."
+	// PlayerHasFartGun: "{PlayerHasFartGun}Dear god, is that Doctor N's fart gun? Don't you dare use that thing around me."
 	PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}{PuroPresent}Por que você está usando um vestido de noiva? Vai se casar com seu amigo lobo de gelatina preta?"
 	PlayerHasPurrpurr: "{PlayerHasPurrpurr} O quê? Você fez amizade com aquele gato gigante? Ok, tenho que admitir que isso é impressionante."
 	Valentine1: "{Valentine}O amor é como a química. Tem resultados inesperados e as coisas podem ficar muito quentes."
@@ -256,9 +274,32 @@ DrK: {
 		Party7: Não faço ideia de por que estamos dando uma festa, mas topo totalmente.
 	}
 
+	NearPainting: {
+		// CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Hey, could you bring me a pizza? I need it for a tasting experiment."
+		// HangingSkeleton: "{NearPaintingHangingSkeleton}That guy on the wall? Yeah he was one of my previous test subjects."
+		// GuidePicasso: "{NearPaintingGuidePicasso}If you ever decide to make a portrait of me, please don't make it look like 'that'."
+		// Sunflowers: "{NearPaintingSunflowers}I must admit that is a beautiful painting on the wall."
+		// TheCursedMan: "{NearPaintingTheCursedMan}I can't tell if the man in that painting is cursed or suffering from the pale virus."
+		// Waldo: "{NearPaintingWaldo}Where's Waldo? He is on the wall! Doh!"
+		// WallSkeleton: "{NearPaintingWallSkeleton}That guy on the wall? Yeah he was one of my previous test subjects."
+		// YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}Why do you have a painting of a seductive blue tiger on the wall?"
+	}
+
+	// TDateMod.Normal1: "{TDateMod}If you want to go on a date with me, I will warm you up like one of my beakers."
+
 	ModRedemption: {
 		Lab1: "{ModRedemption}Se você acha que os laboratórios da Thunder Science são lugares perigosos, espere até descobrir a instalação de pesquisa subterrânea da TeoChrome."
 		Lab2: "{ModRedemption}Você está dizendo que todo mundo na TeoChrome foi infectado pelo vírus xenomite e virou zumbi? Isso soa ainda pior do que o que aconteceu com a gente na Thunder Science, porque, pelo menos, as criaturas gosmentas são fofas."
+	}
+
+	PuroCompanionMod: {
+		// DrKPresent: "{PuroCompanionDrKPresent}I didn't know I had a twin brother."
+		// PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
+	}
+
+	ModLoonaNPC: {
+		// LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}I see that you hung up a very interesting painting of Loona. Is that what you want her to do to you?"
+		// LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}Two Loonas? So you were looking for twice the fun?"
 	}
 
 	ModTerraGuardian: {
@@ -287,7 +328,7 @@ DrK: {
 
 	Game: {
 		// DragnWash: "{HasGameDragnWash}Oh my, Drag'n Wash... I had no idea you had such a good taste in videogames."
-		// GameHorror: Do you think {GameNameHorror} is scary? What about Five Nights at Dr K, then?
+		// GameHorror: Do you think {GameNameHorror} is scary? What about Five Nights at Doctor K, then?
 		// GameParty: No I don't want to play {GameNameParty} together. What? I am not bad at it, I just don't like it.
 		// PawpertyDamage: "{HasGamePawpertyDamage}Pawperty Damage? So you like giant furries crushing things underneath their paws?"
 	}
@@ -312,6 +353,22 @@ Prototype: {
 		NearlyDead2: Aaaaa XO
 		# SOS in morse code
 		NearlyDead3: ... --- ...
+	}
+
+	NearPainting: {
+		// CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Pizza... Food... Good :D"
+		// HangingSkeleton: "{NearPaintingHangingSkeleton}Spooky Skeleton :o"
+		// GuidePicasso: "{NearPaintingGuidePicasso}Guide... Silly Portait :D"
+		// Sunflowers: "{NearPaintingSunflowers}Sunflowers :3"
+		// TheCursedMan: "{NearPaintingTheCursedMan}Creepy Painting :o"
+		// Waldo: "{NearPaintingWaldo}Waldo... Found :D"
+		// WallSkeleton: "{NearPaintingWallSkeleton}Spooky Skeleton :o"
+		// YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}Blue Tiger :3"
+	}
+
+	ModLoonaNPC: {
+		// LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}Big Loona :3"
+		// LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}Two Loonas :3"
 	}
 }
 

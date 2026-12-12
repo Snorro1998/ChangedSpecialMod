@@ -529,6 +529,9 @@ Mods: {
 				DisplayName: 与锋小狗
 				Description: 一种变异的黑色黏液，长出了翅膀，使他能够飞到任何地方。
 			}
+
+			// CrystalDragonBoss.DisplayName: Crystal Dragon Boss
+			// YufengCubTurbo.DisplayName: Yufeng Cub Turbo
 		}
 
 		Emotes: {
@@ -574,6 +577,7 @@ Mods: {
 			}
 
 			Elevator: 电梯
+			// ElastiteTile.MapEntry: Elastite Tile
 		}
 
 		Keybinds.TransfurAttack.DisplayName: 能力

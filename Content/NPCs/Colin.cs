@@ -10,7 +10,6 @@ using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
-using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.Events;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.GameContent.Personalities;
@@ -32,17 +31,13 @@ namespace ChangedSpecialMod.Content.NPCs
         private int dislikeNPC = NPCID.TaxCollector;
         private int hateNPC = NPCID.Angler;
 
-        private HappinessObject happinessOld = null;
-
         private static readonly List<ShopData> Shops = new()
         {
             new ShopData("First Shop", "Shop"),
             new ShopData("Second Shop", "Shop"),
         };
 
-		//private static int ShimmerHeadIndex;
 		private static Profiles.StackedNPCProfile NPCProfile;
-        private DialogueObject dialogueCurrent = null;
 
         // This should add up to 1 or it will break (so don't use something like 0.3)
         public float animationSpeed = 1.0f;
@@ -56,15 +51,6 @@ namespace ChangedSpecialMod.Content.NPCs
 			NPCID.Sets.AttackType[Type] = 0;
 			NPCID.Sets.AttackTime[Type] = 90;
 			NPCID.Sets.AttackAverageChance[Type] = 30;
-
-            /*
-			NPCID.Sets.NPCBestiaryDrawModifiers drawModifiers = new NPCID.Sets.NPCBestiaryDrawModifiers() 
-			{
-				Velocity = 1f
-			};
-
-			NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, drawModifiers);
-            */
 
             ChangedUtils.HideFromBestiary(this);
 
@@ -110,20 +96,9 @@ namespace ChangedSpecialMod.Content.NPCs
             SpawnModBiomes = new int[] { ModContent.GetInstance<CityRuinsSurfaceBiome>().Type };
 
             var changedNPC = NPC.Changed();
-            //changedNPC.DefaultHitEffect = true;
             changedNPC.GooType = GooType.Invalid;
             changedNPC.CanHaveBeer = true;
         }
-
-        /*
-        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-        {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
-            {
-                new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.ChangedSpecialMod.NPCs.Colin.Description"))
-            });
-        }
-        */
 
 		public override bool CanTownNPCSpawn(int numTownNPCs) 
 		{
@@ -145,35 +120,6 @@ namespace ChangedSpecialMod.Content.NPCs
 
 		public override string GetChat() 
 		{
-            /*
-            var changedNPC = NPC.Changed();
-            var keyWords = changedNPC.GetChatKeyWords();
-            var invasionType = Main.invasionType;
-            var eclipse = Main.eclipse;
-            var bloodMoon = Main.bloodMoon;
-            dialogueCurrent = DialogueNormal;
-
-			switch (invasionType)
-			{
-				case InvasionID.PirateInvasion:
-                    dialogueCurrent = DialoguePirates;
-					break;
-				case InvasionID.MartianMadness:
-                    dialogueCurrent = DialogueMartians;
-					break;
-				default:
-                    // He also wears a partyhat on the birthday season, but doesnt use the dialogue there
-					if (BirthdayParty.PartyIsUp)
-                        dialogueCurrent = DialogueParty;
-                    else if (Main.bloodMoon)
-                        dialogueCurrent = DialogueBloodMoon;
-                    else if (Main.eclipse)
-                        dialogueCurrent = DialogueEclipse;
-                    break;
-            }
-
-            (string dialogueText, string emotionText) = dialogueCurrent.GetDialogue(keyWords);
-            */
             NPCPortraitSystem.UpdatePortrait(ModContent.NPCType<Colin>(), "Neutral");
             return "...";
 		}
@@ -183,34 +129,7 @@ namespace ChangedSpecialMod.Content.NPCs
             button2 = Language.GetTextValue($"{ShopNamePath}.CycleShop");
             var currentShop = Shops[shopIndex];
             button = Language.GetTextValue($"{ShopNamePath}.{currentShop.DisplayKey}");
-            //UpdatePortraitOnHappinessButtonClicked();
         }
-
-        /*
-        // This is awful, because it is run every frame
-        // happinessOld is used for caching so at least the texture won't be updated every time
-        private void UpdatePortraitOnHappinessButtonClicked()
-        {
-            var happiness = new HappinessObject(
-                NPC, "Puro", 
-                NPCID.Angler, NPCID.TaxCollector, NPCID.PartyGirl, NPCID.BestiaryGirl, 
-                "Desert", null, "Forest", "Mods.ChangedSpecialMod.BlackLatexSurfaceBiome.TownNPCDialogueName");
-            // This will only be true if the happiness dialogue is open
-            if (happiness.ContainsAny)
-            {                
-                if (happinessOld == null)
-                {
-                    happinessOld = happiness;
-                    var emotion = happiness.GetEmotion();
-                    NPCPortraitSystem.UpdatePortrait(ModContent.NPCType<Puro>(), emotion);
-                }
-            }
-            else
-            {
-                happinessOld = null;
-            }
-        }
-        */
 
         public override void OnChatButtonClicked(bool firstButton, ref string shop)
         {

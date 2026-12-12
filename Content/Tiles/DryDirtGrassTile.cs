@@ -1,4 +1,5 @@
-﻿using ChangedSpecialMod.Content.Dusts;
+﻿using ChangedSpecialMod.Common;
+using ChangedSpecialMod.Content.Dusts;
 using ChangedSpecialMod.Content.Items.Placeable;
 using ChangedSpecialMod.Content.Tiles.Plants;
 using ChangedSpecialMod.Utilities;
@@ -33,6 +34,8 @@ namespace ChangedSpecialMod.Content.Tiles
             TileID.Sets.NeedsGrassFraming[Type] = true;
             TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<DryDirt>();
             TileID.Sets.CanBeDugByShovel[Type] = true;
+            ChangedSets.ValidSpawnTileForBlackLatex[Type] = true;
+            ChangedSets.ValidSpawnTileForWhiteLatex[Type] = true;
         }
 
 

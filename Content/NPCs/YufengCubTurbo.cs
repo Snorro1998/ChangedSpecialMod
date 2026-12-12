@@ -1,0 +1,100 @@
+using ChangedSpecialMod.Common;
+using ChangedSpecialMod.Content.Biomes;
+using ChangedSpecialMod.Content.Items.Mounts;
+using ChangedSpecialMod.Content.Items.Placeable.Banners;
+using ChangedSpecialMod.Content.NPCs.AIStyles;
+using ChangedSpecialMod.Utilities;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using System;
+using Terraria;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+
+namespace ChangedSpecialMod.Content.NPCs
+{
+    public class YufengCubTurbo : ModNPC
+	{
+        public override void SetStaticDefaults() 
+        {
+			Main.npcFrameCount[Type] = Main.npcFrameCount[NPCID.Slimer];
+            ChangedSets.CanSpawnInOtherMods[Type] = true;
+            //ChangedUtils.HideFromBestiary(this);
+        }
+
+		public override void SetDefaults() 
+        {
+            NPC.width = 18;
+			NPC.height = 45;
+            NPC.damage = 25;
+            NPC.defense = 10;
+            NPC.lifeMax = 70;
+            NPC.HitSound = SoundID.NPCHit1;
+            NPC.DeathSound = SoundID.NPCDeath1;
+			NPC.value = 60f;
+			NPC.knockBackResist = 0.5f;
+			NPC.aiStyle = -1;
+			NPC.noGravity = true;
+            AnimationType = NPCID.Slimer;
+            SpawnModBiomes = new int[] { ModContent.GetInstance<BlackLatexSurfaceBiome>().Type };
+
+            var changedNPC = NPC.Changed();
+            changedNPC.AdjustStatScaling(NPC);
+            changedNPC.SetNPCName(NPC);
+            changedNPC.GooType = GooType.Black;
+            changedNPC.ElementType = ElementType.Wind;
+            changedNPC.DefaultOnHitPlayer = true;
+            changedNPC.DefaultHitEffect = true;
+            changedNPC.DoOnSpawnExtra = true;
+            changedNPC.spawnLayer = SpawnLayer.Surface;
+        }
+
+        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+        {
+            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
+            {
+                new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.ChangedSpecialMod.NPCs.YufengCub.Description")),
+            });
+        }
+
+        public override float SpawnChance(NPCSpawnInfo spawnInfo)
+        {
+            return ChangedUtils.GetSpawnChance(spawnInfo, NPC);
+        }
+
+        public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            var changedNPC = NPC.Changed();
+
+            var frame = NPC.frame;
+
+            // Adjust hat postion when sitting
+            // 129 = frame height
+            // 18 = sitting frame
+            var fr = frame.Top / 65;
+            if (fr == 0)
+            {
+                changedNPC.HatYOffset = -22;
+            }
+            else if (fr == 1 || fr == 3)
+            {
+                changedNPC.HatYOffset = -26;
+            }
+            else if (fr == 2)
+            {
+                changedNPC.HatYOffset = -30;
+            }
+
+            NPC.Changed().PostDrawExtra(NPC, spriteBatch, screenPos, drawColor);
+            base.PostDraw(spriteBatch, screenPos, drawColor);
+        }
+
+        public override void AI()
+        {
+            AIBat.Update(NPC);
+        }
+    }
+}

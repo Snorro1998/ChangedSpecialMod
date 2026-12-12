@@ -529,6 +529,9 @@ Mods: {
 				DisplayName: Yufengwelpe
 				Description: Ein mutierter schwarzer Schleim, dem Flügel gewachsen sind, die es ihm ermöglichen, überall hin zu fliegen.
 			}
+
+			// CrystalDragonBoss.DisplayName: Crystal Dragon Boss
+			// YufengCubTurbo.DisplayName: Yufeng Cub Turbo
 		}
 
 		Emotes: {
@@ -574,6 +577,7 @@ Mods: {
 			}
 
 			Elevator: Aufzug
+			// ElastiteTile.MapEntry: Elastite Tile
 		}
 
 		Keybinds.TransfurAttack.DisplayName: Fähigkeit

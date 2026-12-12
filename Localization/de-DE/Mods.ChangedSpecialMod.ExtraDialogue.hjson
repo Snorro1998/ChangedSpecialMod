@@ -242,7 +242,7 @@ SantaClaus: {
 	NPC: {
 		Puro: Ich kann fast alles verschenken, und dann gibt es da diese eine Person, die nichts anderes als Orangen auf ihrer Wunschliste hat.
 		Prototype: Meine Elfen sollten eine Spielzeugversion von {NamePrototype} herstellen. Ich bin sicher, die Kinder würden sie lieben.
-		Scientist: Ich werde Doktor K. auf die Liste der Unartigen setzen, weil er nicht an mich glaubt.
+		Scientist: Ich werde Doktor K auf die Liste der Unartigen setzen, weil er nicht an mich glaubt.
 	}
 
 	Transfur: {
@@ -274,7 +274,7 @@ TaxCollector: {
 	NPC: {
 		Puro: Wenn dieser schwarze Gelee-Wolf nicht bald seine Miete zahlt, werde ich ihm auch noch Tiersteuer auferlegen!
 		Prototype: Dank der überdimensionierten Mikrowelle namens {NamePrototype} hat sich die Energierechnung mehr als verdoppelt!
-		Scientist: Doktor K. behauptete, die Miete bezahlt zu haben, aber die Zahlen stimmen nicht. Ich wette, er hat einen Doktortitel in Steuerhinterziehung!
+		Scientist: Doktor K behauptete, die Miete bezahlt zu haben, aber die Zahlen stimmen nicht. Ich wette, er hat einen Doktortitel in Steuerhinterziehung!
 	}
 
 	Transfur: {

@@ -54,8 +54,8 @@ Cyborg: {
 	}
 
 	Transfur: {
-		BlackGoop: Strange puddle detected
-		WhiteGoop: Strange puddle detected
+		BlackGoop: Strange puddle detected.
+		WhiteGoop: Strange puddle detected.
 		BlackCub: None
 		WhiteCub: None
 		SquidDog: Analyzing mollusc-canine amalgamation...
@@ -225,7 +225,7 @@ PartyGirl: {
 Pirate: {
 	NPC: {
 		Puro: Ahoy, me takes that blackbeard wolf under me wing, landlubber. Me love raisin' sea pups!
-		Prototype: None
+		Prototype: Yarr, that bucket 'o bolts {NamePrototype} better stay far away from water.
 		Scientist: Arrr, that scientist be looking as pale as a ghost. Me thinks he be cursed.
 	}
 

@@ -58,6 +58,7 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.DefaultHitEffect = true;
             changedNPC.SetHalloweenHatsForWhiteLatex();
             changedNPC.DoOnSpawnExtra = true;
+            changedNPC.spawnLayer = SpawnLayer.Everywhere;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -70,8 +71,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            return ChangedUtils.GetSurfaceSpawnChance(spawnInfo, changedNPC, NPC.type);
+            return ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         private void UpdateHatPosition(int frameHeight)

@@ -1,4 +1,5 @@
-﻿using ChangedSpecialMod.Utilities;
+﻿using ChangedSpecialMod.Common;
+using ChangedSpecialMod.Utilities;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -14,6 +15,7 @@ namespace ChangedSpecialMod.Content.Tiles.Latex.Black
             Main.tileLavaDeath[Type] = false;
             Main.tileBlockLight[Type] = true;
             DustType = DustID.Asphalt;
+            ChangedSets.ValidSpawnTileForBlackLatex[Type] = true;
             AddMapEntry(new Color(35, 34, 41));
         }
 

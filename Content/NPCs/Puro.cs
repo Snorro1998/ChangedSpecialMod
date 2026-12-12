@@ -170,7 +170,7 @@ namespace ChangedSpecialMod.Content.NPCs
 		public override string GetChat() 
 		{
             var changedNPC = NPC.Changed();
-            var keyWords = changedNPC.GetChatKeyWords();
+            var keyWords = changedNPC.GetChatKeyWords(NPC);
             var invasionType = Main.invasionType;
             var eclipse = Main.eclipse;
             var bloodMoon = Main.bloodMoon;
@@ -321,7 +321,7 @@ namespace ChangedSpecialMod.Content.NPCs
             }
 
             var changedNPC = NPC.Changed();
-            var keywords = changedNPC.GetChatKeyWords();
+            var keywords = changedNPC.GetChatKeyWords(NPC);
             var playerRace = keywords.ContainsValue("PlayerRace") ? keywords["PlayerRace"] : "human";
 
             var txt = Language.GetTextValue($"Mods.ChangedSpecialMod.NPCs.Dialogue.Puro.QuestBook.{chatText}");

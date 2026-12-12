@@ -1,8 +1,8 @@
-﻿using ChangedSpecialMod.Content.Items.Placeable.Latex.White;
-using ChangedSpecialMod.Utilities;
+﻿using ChangedSpecialMod.Common;
+using ChangedSpecialMod.Content.Items.Placeable.Latex.White;
+using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.GameContent.Metadata;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -12,23 +12,16 @@ namespace ChangedSpecialMod.Content.Tiles.Latex.White
     {
         public override void SetStaticDefaults()
         {
-            base.SetStaticDefaults();
             Main.tileSolid[Type] = true;
-            Main.tileBlockLight[Type] = true;
-            Main.tileBrick[Type] = true;
-            TileMaterials.SetForTileId(Type, TileMaterials._materialsByName["Grass"]);
-
-            ChangedUtils.SetTileMerge(ModContent.TileType<WhiteLatexJungleGrassTile>());
-            Main.tileLighted[Type] = true;
-
-            TileID.Sets.Grass[Type] = true;
             TileID.Sets.Conversion.Grass[Type] = true;
+            Main.tileBlendAll[Type] = true;
+            Main.tileMergeDirt[Type] = true;
+            Main.tileBlockLight[Type] = true;
             TileID.Sets.NeedsGrassFraming[Type] = true;
-            TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<WhiteLatexMudTile>();
-
-            //VanillaFallbackOnModDeletion = TileID.JungleGrass;
+            TileID.Sets.JungleSpecial[Type] = true;
+            ChangedSets.ValidSpawnTileForWhiteLatex[Type] = true;
+            AddMapEntry(new Color(200, 200, 200));
         }
-
 
         public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
         {

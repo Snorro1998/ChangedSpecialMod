@@ -8,13 +8,10 @@ using ChangedSpecialMod.Content.Mounts;
 using ChangedSpecialMod.Content.NPCs;
 using ChangedSpecialMod.Content.Projectiles;
 using ChangedSpecialMod.Content.Tiles.Furniture;
-using ChangedSpecialMod.Content.Tiles.Latex.Black;
-using ChangedSpecialMod.Content.Tiles.Latex.White;
 using ChangedSpecialMod.Content.Walls;
 using ChangedSpecialMod.Utilities;
 using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
@@ -464,12 +461,6 @@ namespace ChangedSpecialMod
 
             if (tile.WallType != ModContent.WallType<LabCrystalRoomWall>())
                 return;
-
-            var slipperyTiles = new List<int>
-            {
-                ModContent.TileType<BlackLatexIceTile>(),
-                ModContent.TileType<WhiteLatexIceTile>(),
-            };
 
             if (tile.HasTile && tile.TileType == TileID.FrozenSlimeBlock)
             {

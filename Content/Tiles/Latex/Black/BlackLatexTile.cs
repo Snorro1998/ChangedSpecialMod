@@ -1,6 +1,5 @@
 ﻿using ChangedSpecialMod.Utilities;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace ChangedSpecialMod.Content.Tiles.Latex.Black
@@ -12,8 +11,6 @@ namespace ChangedSpecialMod.Content.Tiles.Latex.Black
             base.SetStaticDefaults();
             Main.tileMergeDirt[Type] = true;
             ChangedUtils.SetTileMerge(ModContent.TileType<BlackLatexTile>());
-
-            //VanillaFallbackOnModDeletion = TileID.Dirt;
         }
     }
 }

@@ -50,7 +50,7 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.SetNPCName(NPC);
             changedNPC.DefaultOnHitPlayer = true;
             changedNPC.DefaultHitEffect = true;
-            changedNPC.spawnDepth = SpawnDepth.Everywhere;
+            changedNPC.spawnLayer = SpawnLayer.Everywhere;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -63,8 +63,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo) 
         {
-            var changedNPC = NPC.Changed();
-            return ChangedUtils.GetSurfaceSpawnChance(spawnInfo, changedNPC, NPC.type);
+            return ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 	}	
 }

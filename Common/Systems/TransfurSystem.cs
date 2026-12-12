@@ -1,5 +1,7 @@
-﻿using ChangedSpecialMod.Content.NPCs;
+﻿using ChangedSpecialMod.Common.Systems.ModSupport;
+using ChangedSpecialMod.Content.NPCs;
 using ChangedSpecialMod.Utilities;
+using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
@@ -7,7 +9,6 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
 
 
 namespace ChangedSpecialMod.Common.Systems
@@ -100,7 +101,7 @@ namespace ChangedSpecialMod.Common.Systems
                 }
                 if (transfur.waterBreathing)
                     description += $"{Language.GetTextValue(strAbiBase + "WaterBreathing")}\n";
-                if (transfur.waterBreathingCalamity && ModSupportSystem.IsModActive("CalamityMod"))
+                if (transfur.waterBreathingCalamity && ModSupportSystem.IsModActive(ModTitles.Calamity))
                     description += $"{Language.GetTextValue(strAbiBase + "WaterBreathingCalamity")}\n";
 
                 if (isItemDescription)

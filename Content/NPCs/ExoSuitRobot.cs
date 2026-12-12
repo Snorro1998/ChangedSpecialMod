@@ -53,6 +53,7 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.RemoveAllHats();
             changedNPC.GooType = GooType.None;
             changedNPC.DoOnSpawnExtra = true;
+            changedNPC.spawnRequirement = SpawnRequirement.Hardmode;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -103,14 +104,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            if (!Main.hardMode)
-                return 0;
-
-            if (!ChangedUtils.CanSpawnExtraStrong() || NPC.AnyNPCs(Type))
-                return 0f;
-
-            var changedNPC = NPC.Changed();
-            return 0.2f * ChangedUtils.GetSurfaceSpawnChance(spawnInfo, changedNPC, NPC.type);
+            return 0.2f * ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

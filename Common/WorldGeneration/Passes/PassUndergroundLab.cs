@@ -15,7 +15,7 @@ namespace ChangedSpecialMod.Common.WorldGeneration.Passes
 
         public override bool Enabled()
         {
-            return ChangedSpecialModClientConfig.Instance.WorldGenStepUndergroundLab;
+            return WorldGenerationConfig.Instance.WorldGenStepUndergroundLab;
         }
 
         public override void Generate()

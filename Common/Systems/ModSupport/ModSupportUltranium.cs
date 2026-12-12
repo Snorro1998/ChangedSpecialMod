@@ -8,10 +8,7 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
 
         public override void Init()
         {
-            // Micro Biomes
-            // -> Depths
-            // Water Plants
-            VanillaPassAfterBiomeGeneration = Utilities.WorldPass.WaterPlants;
+            highestWorldGenPassName = "Depths";
         }
 
         public override void AddTiles()

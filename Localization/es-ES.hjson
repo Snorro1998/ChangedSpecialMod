@@ -529,6 +529,9 @@ Mods: {
 				DisplayName: Cachorro de Yufeng
 				Description: Un Látex mutado al que le han crecido alas, lo que le permite volar a cualquier parte.
 			}
+
+			// CrystalDragonBoss.DisplayName: Crystal Dragon Boss
+			// YufengCubTurbo.DisplayName: Yufeng Cub Turbo
 		}
 
 		Emotes: {
@@ -574,6 +577,7 @@ Mods: {
 			}
 
 			Elevator: Ascensor
+			// ElastiteTile.MapEntry: Elastite Tile
 		}
 
 		Keybinds.TransfurAttack.DisplayName: Habilidad

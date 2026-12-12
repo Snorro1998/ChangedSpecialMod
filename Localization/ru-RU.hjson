@@ -529,6 +529,9 @@ Mods: {
 				DisplayName: Юфэна щенок
 				Description: Мутировавшая черная слизь, у которой выросли крылья, позволяющие ей летать куда угодно.
 			}
+
+			// CrystalDragonBoss.DisplayName: Crystal Dragon Boss
+			// YufengCubTurbo.DisplayName: Yufeng Cub Turbo
 		}
 
 		Emotes: {
@@ -574,6 +577,7 @@ Mods: {
 			}
 
 			Elevator: Лифт
+			// ElastiteTile.MapEntry: Elastite Tile
 		}
 
 		Keybinds.TransfurAttack.DisplayName: способность

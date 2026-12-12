@@ -1,5 +1,4 @@
-﻿using ChangedSpecialMod.Content.NPCs;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -16,15 +15,16 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
         public bool male;
         public bool inPlayerParty;  // If they are currently following the player
         public bool hasBeenMet;     // If they have moved in, aka are listed in the housing menu
+
+        public static List<string> NonFurryNames = new List<string>()
+        {
+            "michelle",
+            "nemesis"
+        };
+        
         public bool IsFurry()
         {
-            var nonFurryList = new List<string>()
-            {
-                "michelle",
-                "nemesis"
-            };
-
-            return !nonFurryList.Contains(name.ToLower());
+            return !NonFurryNames.Contains(name.ToLower());
         }
 
         public bool IsSmall()
@@ -46,6 +46,89 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
     public class ModSupportTerraGuardian : ModSupportData
     {
         public ModSupportTerraGuardian(Mod mod, string modName) : base(mod, modName) { }
+
+        public override void AddChatKeywords()
+        {
+            NPCChatTagSystem.AddIf(true, "ModTG", string.Empty);
+
+            var companions = GetAllTerraGuardians();
+            var companionsInParty = companions.Where(x => x.inPlayerParty).ToList();
+            var companionsCanTalkAbout = companions.Where(x => x.inPlayerParty || x.hasBeenMet).ToList();
+
+            if (companionsInParty.Count() > 0)
+            {
+                NPCChatTagSystem.AddIf(true, $"PlayerHasTerraGuardian", string.Empty);
+                var nCompanionsInParty = companionsInParty.Count();
+                var furries = companionsInParty.Where(x => x.IsFurry());
+                var nFurries = furries.Count();
+
+                var bigFurries = furries.Where(x => x.IsNormalSized());
+                var bigFurryMen = bigFurries.Where(x => x.male);
+                var bigFurryWomen = bigFurries.Where(x => !x.male);
+
+                var nBigFurries = bigFurries.Count();
+                var nBigFurryMen = bigFurryMen.Count();
+                var nBigFurryWomen = bigFurryWomen.Count();
+
+                var smallFurries = furries.Where(x => x.IsSmall());
+                var smallFurryMen = smallFurries.Where(x => x.male);
+                var smallFurryWomen = smallFurries.Where(x => !x.male);
+
+                var nSmallFurries = smallFurries.Count();
+                var nSmallFurryMen = smallFurryMen.Count();
+                var nSmallFurryWomen = smallFurryWomen.Count();
+
+                // Dr K can tease you by saying: You like (big) furries, dont you?
+                if (nFurries > 2)
+                {
+                    // Big furries
+                    if (nBigFurries >= nSmallFurries)
+                    {
+                        if (nBigFurryMen >= 2 * nBigFurryWomen && nBigFurryMen > 2)
+                            NPCChatTagSystem.AddIf(true, "PlayerPartyBigFurryMen", string.Empty);
+                        else if (nBigFurryWomen >= 2 * nBigFurryMen && nBigFurryWomen > 2)
+                            NPCChatTagSystem.AddIf(true, "PlayerPartyBigFurryWomen", string.Empty);
+                        else
+                            NPCChatTagSystem.AddIf(true, "PlayerPartyBigFurries", string.Empty);
+                    }
+                    // Small furries
+                    else
+                    {
+                        if (nSmallFurryMen >= 2 * nSmallFurryWomen && nSmallFurryMen > 2)
+                            NPCChatTagSystem.AddIf(true, "PlayerPartySmallFurryMen", string.Empty);
+                        else if (nSmallFurryWomen >= 2 * nSmallFurryMen && nSmallFurryWomen > 2)
+                            NPCChatTagSystem.AddIf(true, "PlayerPartySmallFurryWomen", string.Empty);
+                        else
+                            NPCChatTagSystem.AddIf(true, "PlayerPartySmallFurries", string.Empty);
+
+                        if (nSmallFurries == nFurries)
+                            NPCChatTagSystem.AddIf(true, "PlayerPartyAllShrunkenFurries", string.Empty);
+                    }
+                }
+            }
+
+            if (companionsCanTalkAbout.Count > 0)
+            {
+                foreach (var companion in companionsCanTalkAbout)
+                {
+                    var companionName = companion.name;
+                    var companionNickName = companion.nickname;
+
+                    if (companion.IsFurry())
+                    {
+                        var macroFurryMan = companion.IsMacro() && companion.male;
+                        var macroFurryWoman = companion.IsMacro() && !companion.male;
+
+                        NPCChatTagSystem.AddIf(macroFurryMan, "MacroFurryManPresent", string.Empty);
+                        NPCChatTagSystem.AddIf(macroFurryWoman, "MacroFurryWomanPresent", string.Empty);
+                        NPCChatTagSystem.AddIf(macroFurryMan || macroFurryWoman, "MacroTerraGuardianName", companionNickName);
+                    }
+
+                    NPCChatTagSystem.AddIf(true, $"TerraGuardian{companionName}Present", string.Empty);
+                    NPCChatTagSystem.AddIf(true, $"TerraGuardian{companionName}Name", companionNickName);
+                }
+            }
+        }
 
         public List<TerraGuardianCompanion> GetAllTerraGuardians()
         {
@@ -307,111 +390,6 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
                             if (name != null)
                             {
                                 result.Add(name);
-                            }
-                        }
-                    }
-                }
-
-                return result;
-            }
-            catch (Exception ex)
-            {
-                return result;
-            }
-        }
-
-        private Dictionary<string, string> GetTerraGuardianKeywords()
-        {
-            // Checks terraguardians modplayer (PlayerMod) if he has any companions
-            // Companion is an extended player class and can be used to retrieve
-            // info like the name, nickname and scale.
-            // The names can be used in chats and scale can be used to determine if they are big
-            // Terraguardian doesnt check the scale as far as I know
-            // For example, Leona can call the player "shortie" even if you shrunk her
-            // It could also be intentional, because normally she is much larger than the player
-            // The companions are stored int the SummonedCompanions array
-
-            var result = new Dictionary<string, string>();  
-
-            if (mod == null)
-                return result;
-
-            // NPC chats are only done locally, so this is okay to do
-            var player = Main.LocalPlayer;
-
-            try
-            {
-                Type playerModType = mod.Code.GetType("terraguardians.PlayerMod");
-
-                if (playerModType == null)
-                    return result;
-
-                // Find TerraGuardians' PlayerMod attached to this player.
-                ModPlayer modPlayer = null;
-
-                foreach (ModPlayer mp in player.ModPlayers)
-                {
-                    if (mp.GetType() == playerModType)
-                    {
-                        modPlayer = mp;
-                        break;
-                    }
-                }
-
-                if (modPlayer == null)
-                    return result;
-
-                // Get the private SummonedCompanions field.
-                var field = playerModType.GetField(
-                    "SummonedCompanions",
-                    System.Reflection.BindingFlags.Instance |
-                    System.Reflection.BindingFlags.NonPublic
-                );
-
-                if (field == null)
-                    return result;
-
-                Array companions = field.GetValue(modPlayer) as Array;
-
-                if (companions == null)
-                    return result;
-
-                // Check whether any companion is actually present.
-                for (int i = 0; i < companions.Length; i++)
-                {
-                    var companion = companions.GetValue(i);
-                    if (companion != null)
-                    {
-                        var nameProperty = companion.GetType().GetProperty("GetRealName");
-                        var scaleField = companion.GetType().GetField("Scale");
-
-                        if (nameProperty != null)
-                        {
-                            string name = nameProperty.GetValue(companion) as string;
-                            if (name != null)
-                            {
-                                var nickname = name;
-                                var companionPlayer = companion as Player;
-
-                                if (companionPlayer != null)
-                                {
-                                    nickname = companionPlayer.name;
-                                }
-
-
-                                if (scaleField != null)
-                                {
-                                    object scaleObject = scaleField.GetValue(companion);
-                                    if (scaleObject != null)
-                                    {
-                                        var scale = (float)scaleObject;
-                                        name += $", scale {scale}";
-                                    }
-                                }
-                                if (!result.ContainsKey(name))
-                                {
-                                    result.Add(name, nickname);
-                                }
                             }
                         }
                     }

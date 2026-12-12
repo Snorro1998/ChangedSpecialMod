@@ -2,8 +2,11 @@
 using ChangedSpecialMod.Content.Items.Ammo;
 using ChangedSpecialMod.Content.Items.Debug;
 using ChangedSpecialMod.Content.Items.Licenses;
+using ChangedSpecialMod.Content.Items.Material;
 using ChangedSpecialMod.Content.Items.Mounts;
 using ChangedSpecialMod.Content.Items.Placeable;
+using ChangedSpecialMod.Content.Items.Placeable.Banners;
+using ChangedSpecialMod.Content.Items.Placeable.Crystals;
 using ChangedSpecialMod.Content.Items.Placeable.Furniture;
 using ChangedSpecialMod.Content.Items.Placeable.Furniture.MusicBox;
 using ChangedSpecialMod.Content.Items.Placeable.Latex.Black;
@@ -15,12 +18,10 @@ using ChangedSpecialMod.Content.Items.Weapons;
 using ChangedSpecialMod.Content.NPCs;
 using ChangedSpecialMod.Content.NPCs.Drunk;
 using ChangedSpecialMod.Content.NPCs.TownPets;
-using ChangedSpecialMod.Content.Items.Placeable.Crystals;
-using ChangedSpecialMod.Content.Items.Placeable.Banners;
+using log4net;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
-using log4net;
 
 namespace ChangedSpecialMod.Common.Systems.ModSupport
 {
@@ -114,7 +115,7 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
                 { ModContent.NPCType<ExoSuitRobot>(), "Maintenance_Robot" },
                 { ModContent.NPCType<MutatedLatex>(), "Mutated_Latex" },
                 { ModContent.NPCType<Raccoon>(), "Raccoon" },
-                { ModContent.NPCType<Spike>(), "Spike" },
+                //{ ModContent.NPCType<Spike>(), "Spike" },
                 { ModContent.NPCType<Sweeper>(), "Sweeper" },
                 { ModContent.NPCType<SweeperPuro>(), "Puroomba" },
                 { ModContent.NPCType<HungryLocker>(), "Hungry_Locker" },

@@ -71,7 +71,7 @@ ChangedSpecialModClientConfig: {
 
 	DebugItems: {
 		Label: Elementi di debug
-		Tooltip: Se abilitata, la Dott.ssa K. venderà elementi di debug.
+		Tooltip: Se abilitata, la Dott. K venderà elementi di debug.
 	}
 
 	NPCsCanTransfurPlayer: {
@@ -168,5 +168,148 @@ ChangedSpecialModClientConfig: {
 	ShortMusic: {
 		Label: Musica breve
 		Tooltip: Se nelle zone di melma può essere riprodotta musica breve e ripetitiva.
+	}
+
+	LoudFartGunSound: {
+		// Label: Loud Fart Gun Sound
+		// Tooltip: ""
+	}
+
+	ReverbSoundsInCave: {
+		// Label: Reverb Sounds In Cave
+		// Tooltip: ""
+	}
+}
+
+WorldGenerationConfig: {
+	DisplayName: Generazione mondiale
+
+	Headers: {
+		WorldGenerationSteps: "[c/ffeb6e:Fasi di generazione del mondo]"
+		WorldGeneration: "[c/ffeb6e:Generazione mondiale]"
+	}
+
+	WorldGenStepSurfaceLabs: {
+		Label: Laboratori
+		Tooltip: Se i laboratori dovessero essere costruiti in superficie.
+	}
+
+	WorldGenStepLatexCaves: {
+		Label: Grotte di melma
+		Tooltip: Se le grotte di slime dovessero generarsi nel sottosuolo.
+	}
+
+	WorldGenStepOrangeShrine: {
+		Label: Santuari di arance
+		Tooltip: Se le santuari di arance dovessero generarsi nel sottosuolo.
+	}
+
+	WorldGenStepUndergroundLab: {
+		Label: Laboratorio sotterraneo
+		Tooltip: Se si dovesse costruire un laboratorio sotterraneo.
+	}
+
+	ForceLastGenerationPass: {
+		Label: Forza la generazione del mondo alla fine
+		Tooltip:
+			'''
+			Se la generazione del mondo debba avvenire dopo quella di tutte le altre mod. 
+			Ciò potrebbe risolvere, sebbene non sia garantito, problemi di sovrapposizione tra biomi e strutture. 
+			Se questa opzione è abilitata, il generatore del mondo rimarrà bloccato per un breve istante durante l'ultima fase.
+			[c/ff0000:ATTENZIONE] Abilitalo solo se necessario!
+			'''
+	}
+
+	CustomWorldNames: {
+		Label: Nuovi nomi del mondo
+		Tooltip: Quando si genera un nuovo mondo, è possibile selezionare nuovi nomi.
+	}
+
+	NumberOfLabs: {
+		Label: Numero di laboratori
+		Tooltip:
+			'''
+			Il numero di laboratori per lato del mondo.
+			Il valore predefinito di 1 genererà 1 laboratorio sui mondi di 
+			piccole e medie dimensioni e 2 laboratori sui mondi di grandi dimensioni.
+			[c/ff0000:ATTENZIONE]: Valori elevati su mondi di piccole dimensioni possono 
+			causare il crash del gioco.
+			'''
+	}
+
+	MaximumFloors: {
+		Label: Numero massimo di piani
+		Tooltip: Il numero massimo di piani che un laboratorio può avere.
+	}
+
+	MaximumRoomsHorizontal: {
+		Label: Numero massimo di stanze in orizzontale
+		Tooltip: Il numero massimo di stanze che un laboratorio può avere in direzione orizzontale.
+	}
+
+	LatexSpread: {
+		Label: Espansione della melma
+		Tooltip: Se la melma può diffondersi ad altri blocchi in modalità difficile.
+	}
+
+	LatexSpreadChance: {
+		Label: Possibilità di espansione dello slime
+		Tooltip: La probabilità che la melma si diffonda ad altri blocchi in modalità difficile è di 1 su X.
+	}
+}
+
+NPCSpawningConfig: {
+	// DisplayName: N P C Spawning Config
+
+	NaturalBossSpawns: {
+		// Label: Natural Boss Spawns
+		// Tooltip: ""
+	}
+
+	SpawnNPCsInExternalBiomes: {
+		// Label: Spawn N P Cs In External Biomes
+		// Tooltip: ""
+	}
+
+	SpawnExternalNPCsInBiomes: {
+		// Label: Spawn External N P Cs In Biomes
+		// Tooltip: ""
+	}
+
+	EvolutionSize: {
+		// Tooltip: ""
+		// Label: Evolution Size
+	}
+
+	Evolution: {
+		// Tooltip: ""
+		// Label: Evolution
+	}
+
+	Headers: {
+		// Evolution: Evolution Header
+		// Spawning: Spawning Header
+		// Transfur: Transfur Header
+		// Shops: Shops Header
+	}
+
+	NPCsCanTransfurPlayer: {
+		// Label: N P Cs Can Transfur Player
+		// Tooltip: ""
+	}
+
+	SellDebugItems: {
+		// Tooltip: ""
+		// Label: Sell Debug Items
+	}
+
+	SellFireworks: {
+		// Tooltip: ""
+		// Label: Sell Fireworks
+	}
+
+	SellFruitsAndHerbs: {
+		// Tooltip: ""
+		// Label: Sell Fruits And Herbs
 	}
 }

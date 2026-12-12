@@ -69,7 +69,7 @@ ChangedSpecialModClientConfig: {
 
 	DebugItems: {
 		Label: Debug Items
-		Tooltip: Als dit aan staat, verkoopt Dr K. debug items.
+		Tooltip: Als dit aan staat, verkoopt Dr. K debug items.
 	}
 
 	NPCsCanTransfurPlayer: {
@@ -166,5 +166,85 @@ ChangedSpecialModClientConfig: {
 	ShortMusic: {
 		Label: Korte muziek
 		Tooltip: Of korte, repeterende muziek afgespeeld kan worden in slijmgebieden.
+	}
+
+	LoudFartGunSound: {
+		// Label: Loud Fart Gun Sound
+		// Tooltip: ""
+	}
+}
+
+WorldGenerationConfig: {
+	DisplayName: Wereldgeneratie
+
+	Headers: {
+		WorldGenerationSteps: "[c/ffeb6e:Wereldgeneratiefasen]"
+		WorldGeneration: "[c/ffeb6e:Wereldgeneratie]"
+	}
+
+	WorldGenStepSurfaceLabs: {
+		Label: Laboratoria
+		Tooltip: Of laboratoria op het oppervlakte gebouwd worden.
+	}
+
+	WorldGenStepLatexCaves: {
+		Label: Slijmgrotten
+		Tooltip: Of slijmgrotten ondergronds gemaakt worden.
+	}
+
+	WorldGenStepOrangeShrine: {
+		Label: Sinaasappelheiligdommen
+		Tooltip: Of sinaasappelheiligdommen ondergrond gebouwd worden.
+	}
+
+	WorldGenStepUndergroundLab: {
+		Label: Ondergrondse laboratorium
+		Tooltip: Of er een ondergronds laboratorium gebouwd wordt.
+	}
+
+	ForceLastGenerationPass: {
+		Label: Forceer wereldgeneratie op het eind
+		Tooltip:
+			'''
+			Of de wereldgeneratie gebeurt na alle andere mods.
+			Dit kan problemen met overlappen klimaten en gebouwen oplossen, maar het is niet gegarandeerd.
+			Als deze optie aan staat, hangt de wereldgenerato even bij de laatste stap.
+			[c/ff0000:WAARSCHUWING] Schakel dit alleen in als het echt nodig is!
+			'''
+	}
+
+	CustomWorldNames: {
+		Label: Nieuwe Wereldnamen
+		Tooltip: Of er tijdens het aanmaken van een nieuwe wereld nieuwe namen gebruikt kunnen worden.
+	}
+
+	NumberOfLabs: {
+		Label: Aantal Laboratoria
+		Tooltip:
+			'''
+			Het aantal laboratoria per wereldhelft. De standaardwaarde 1 maakt 1 laboratorium 
+			in kleine en middelgrote werelden en 2 laboratoria in grote werelden.
+			[c/ff0000:WAARSCHUWING] Grote waardes in kleine werelden kunnen het spel vast laten lopen.
+			'''
+	}
+
+	MaximumFloors: {
+		Label: Maximale Aantal Verdiepingen
+		Tooltip: Het maximum aantal verdiepingen dat een laboratorium kan hebben.
+	}
+
+	MaximumRoomsHorizontal: {
+		Label: Maximale Aantal Horizontale Kamers
+		Tooltip: Het maximale aantal kamers dat een laboratorium kan hebben in horizontale richting.
+	}
+
+	LatexSpread: {
+		Label: Slijmverspreiding
+		Tooltip: Of slijm zich naar andere blokken kan verspreiden in hardmode.
+	}
+
+	LatexSpreadChance: {
+		Label: Slijmverspreidingskans
+		Tooltip: De kans van 1 op X dat slijm zich verspreidt naar andere blokken in hardmode.
 	}
 }

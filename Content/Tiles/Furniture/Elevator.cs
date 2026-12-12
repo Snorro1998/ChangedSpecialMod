@@ -1,5 +1,7 @@
-﻿using ChangedSpecialMod.Common.Configs;
+﻿using ChangedSpecialMod.Common;
+using ChangedSpecialMod.Common.Configs;
 using ChangedSpecialMod.Utilities;
+using Microsoft.VisualBasic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -39,7 +41,7 @@ namespace ChangedSpecialMod.Content.Tiles.Furniture
                 return false;
 
             var tile = Framing.GetTileSafely(i, j);
-            if (ChangedUtils.IsLabWall(tile.WallType))
+            if (ChangedSets.IsUndergroundLabWall[tile.WallType])
             {
                 SoundEngine.PlaySound(Assets.Sounds.SoundBuzzer1);
                 Main.NewText(Language.GetTextValue("Mods.ChangedSpecialMod.Messages.UseElevatorIllegal"));

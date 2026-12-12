@@ -31,7 +31,7 @@ namespace ChangedSpecialMod.Content.Biomes
             var playerPos = player.Center.ToTileCoordinates();
             var tile = Framing.GetTileSafely(playerPos);
             var wallType = tile.WallType;
-            var inLabRoom = ChangedUtils.IsLabWall(wallType);
+            var inLabRoom = ChangedSets.IsUndergroundLabWall[wallType];
             var waterRoomWallType = ModContent.WallType<LabWaterRoomWall>();
             var tileLeft = Framing.GetTileSafely(playerPos.X - 1, playerPos.Y);
             var tileRight = Framing.GetTileSafely(playerPos.X + 1, playerPos.Y);

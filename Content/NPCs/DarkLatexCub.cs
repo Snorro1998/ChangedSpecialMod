@@ -19,6 +19,7 @@ namespace ChangedSpecialMod.Content.NPCs
 		{
             Main.npcFrameCount[Type] = 4;
             ChangedSets.EvolveType[Type] = ModContent.NPCType<MaleDarkLatex>();
+            ChangedSets.CanSpawnInOtherMods[Type] = true;
 
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
@@ -58,6 +59,7 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.DefaultHitEffect = true;
             changedNPC.SetHalloweenHatsForBlackLatex();
             changedNPC.DoOnSpawnExtra = true;
+            changedNPC.spawnLayer = SpawnLayer.Surface;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -70,8 +72,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            return ChangedUtils.GetSurfaceSpawnChance(spawnInfo, changedNPC, NPC.type);
+            return ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         private void UpdateHatPosition(int frameHeight)

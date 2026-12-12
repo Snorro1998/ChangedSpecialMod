@@ -54,9 +54,9 @@ namespace ChangedSpecialMod.Utilities
             int RoomHeightMax = 13;
 
             int xMinRooms = 4;
-            int xMaxRooms = ChangedSpecialModClientConfig.Instance.MaximumRoomsHorizontal;
+            int xMaxRooms = WorldGenerationConfig.Instance.MaximumRoomsHorizontal;
             int yMinRooms = 3;
-            int yMaxRooms = ChangedSpecialModClientConfig.Instance.MaximumFloors;
+            int yMaxRooms = WorldGenerationConfig.Instance.MaximumFloors;
 
             nHor = ChangedUtils.WorldGenRandNext(xMinRooms, xMaxRooms + 1);
             nVer = ChangedUtils.WorldGenRandNext(yMinRooms, yMaxRooms + 1);
@@ -158,7 +158,7 @@ namespace ChangedSpecialMod.Utilities
             //1 1 2 1
 
             // Place a door in the basement if there is an underground lab
-            if (ChangedSpecialModClientConfig.Instance.WorldGenStepUndergroundLab)
+            if (WorldGenerationConfig.Instance.WorldGenStepUndergroundLab)
             {
                 // Place the door in the basement
                 var xPositions = new List<int>();

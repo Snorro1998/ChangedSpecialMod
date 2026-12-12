@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 
 namespace ChangedSpecialMod.Common.Systems.TagObjects
 {
@@ -14,7 +15,6 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
     {
         public override void Init()
         {
-            // Fruit
             elements = new List<PlanetTagObject>()
             {
                  new PlanetTagObject() { name = "Jupiter", isGasPlanet = true, hasMoons = true },

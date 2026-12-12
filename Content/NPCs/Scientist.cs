@@ -130,6 +130,16 @@ namespace ChangedSpecialMod.Content.NPCs
                 new DialogueElement("PlayerIsWearingWeddingDress"),
                 new DialogueElement("PlayerHasPurrpurr"),
 
+                // Near paintings
+                new DialogueElement("NearPainting.CheesyPizzaPoster"),
+                new DialogueElement("NearPainting.HangingSkeleton"),
+                new DialogueElement("NearPainting.GuidePicasso"),
+                new DialogueElement("NearPainting.Sunflowers"),
+                new DialogueElement("NearPainting.TheCursedMan"),
+                new DialogueElement("NearPainting.Waldo"),
+                new DialogueElement("NearPainting.WallSkeleton"),
+                new DialogueElement("NearPainting.YuumaTheBlueTiger"),
+
                 // Redemption
                 new DialogueElement("ModRedemption.Lab1"),
                 new DialogueElement("ModRedemption.Lab2"),
@@ -157,13 +167,17 @@ namespace ChangedSpecialMod.Content.NPCs
                 new DialogueElement("ModTerraGuardian.Rococo"),
                 new DialogueElement("ModTerraGuardian.Scaleforth"),
 
-                /*
+                // Loona NPC
+                new DialogueElement("ModLoonaNPC.LeashPaintingPlaced", "Naughty"),
+
+                // Puro Companion
+                new DialogueElement("PuroCompanionMod.DrKPresent"),
+
                 // Games
                 new DialogueElement("Game.DragnWash", "Naughty"),
                 new DialogueElement("Game.GameHorror", "Naughty"),
                 new DialogueElement("Game.GameParty"),
                 new DialogueElement("Game.PawpertyDamage", "Naughty")
-                */
             }
         );
 
@@ -319,14 +333,14 @@ namespace ChangedSpecialMod.Content.NPCs
         {
             return new List<string>()
             {
-                "Dr K"
+                "Dr. K"
             };
         }
 
         public override string GetChat()
         {
             var changedNPC = NPC.Changed();
-            var keyWords = changedNPC.GetChatKeyWords();
+            var keyWords = changedNPC.GetChatKeyWords(NPC);
             var invasionType = Main.invasionType;
             var eclipse = Main.eclipse;
             var bloodMoon = Main.bloodMoon;
@@ -387,6 +401,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override void OnChatButtonClicked(bool firstButton, ref string shop)
         {
+            // Open shop button
             if (firstButton)
             {
                 shop = Shops[shopIndex].InternalName;
@@ -394,12 +409,12 @@ namespace ChangedSpecialMod.Content.NPCs
             // Cycle shops
             else
             {
-                var rockets = BirthdayParty.PartyIsUp;
+                var fireworks = BirthdayParty.PartyIsUp;
                 var debugItems = ChangedSpecialModClientConfig.Instance.DebugItems;
 
                 shopIndex++;
 
-                if (shopIndex == 5 && !rockets)
+                if (shopIndex == 5 && !fireworks)
                     shopIndex++;
 
                 if (shopIndex == 6 && !debugItems)

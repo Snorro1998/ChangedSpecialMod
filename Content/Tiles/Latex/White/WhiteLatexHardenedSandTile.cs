@@ -1,6 +1,5 @@
 ﻿using ChangedSpecialMod.Utilities;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace ChangedSpecialMod.Content.Tiles.Latex.White
@@ -12,8 +11,6 @@ namespace ChangedSpecialMod.Content.Tiles.Latex.White
             base.SetStaticDefaults(); 
             Main.tileMergeDirt[Type] = true;
             ChangedUtils.SetTileMerge(ModContent.TileType<WhiteLatexHardenedSandTile>());
-
-            //VanillaFallbackOnModDeletion = TileID.HardenedSand;
         }
     }
 }

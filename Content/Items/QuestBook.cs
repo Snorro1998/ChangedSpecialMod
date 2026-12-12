@@ -12,20 +12,48 @@ namespace ChangedSpecialMod.Content.Items
     public class QuestBook : ModItem
     {
         private string textureName = "QuestBook";
+        private bool isKidsBook = false;
 
         public override void SetDefaults()
         {
             Item.value = Item.buyPrice(0, 0, 10, 0);
             Item.rare = ItemRarityID.Green;
-            Item.SetNameOverride(BookQuestSystem.GetBookName());
+
+            var bookName = BookQuestSystem.GetBookName();
+            if (bookName.Contains("[k]"))
+            {
+                bookName = bookName.Replace("[k]", "");
+                isKidsBook = true;
+            }
+
+            Item.SetNameOverride(bookName);
             textureName = ChangedUtils.Choose("QuestBook", "QuestBook1", "QuestBook2", "QuestBook3", "QuestBook4");
         }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
-            // Fortnite book
-            if (Item.Name.ToLower().Contains("cola trinken und"))
-                tooltips.Add(new(Mod, "ChangedExtraTooltip", "JIPPIEEEEEEEEE"));
+            var itemName = Item.Name.ToLower();
+            string extraLine = null;
+            if (itemName.Contains("in love") && itemName.Contains("puro"))
+                extraLine = "Puro is VERY interested in this";
+            else if (itemName.Contains("boyfriend") && itemName.Contains("puro"))
+                extraLine = "Puro is VERY interested in this";
+            else if (itemName.Contains("cola trinken und"))
+                extraLine = "JIPPIEEEEEEEEE!";
+            else if (itemName.Contains("hulk hogan"))
+                extraLine = "BROTHER!";
+            else if (itemName.Contains("michael jackson"))
+                extraLine = "HEE! HEE!";
+            else if (itemName.Contains("michael afton"))
+                extraLine = "I always come back!";
+
+            if (isKidsBook)
+            {
+                extraLine = "Human, I think I am too old for this book.";
+            }
+
+            if (extraLine != null)
+                tooltips.Add(new(Mod, "ChangedExtraTooltip", extraLine));
         }
 
         public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)

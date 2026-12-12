@@ -95,7 +95,7 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 new VideoGameTagObject()
                 {
                     name = "Changed",
-                    characterNames = new List<string>() { "Colin", "Puro", "Squid Dog", "Dr K", "Tiger Shark" }
+                    characterNames = new List<string>() { "Colin", "Puro", "Squid Dog", "Dr. K", "Tiger Shark" }
                 },
 
                 new VideoGameTagObject()

@@ -53,21 +53,7 @@ namespace ChangedSpecialMod.Utilities
 
     public class WorldMaker : ModSystem
     {
-        //public static List<RegionObject> worldRegions;
         public static RegionObject[,] worldRegionsNew;
-
-        private static Dictionary<WorldPass, string> WorldGenPasses = new Dictionary<WorldPass, string>()
-        {
-            { WorldPass.SpreadingGrass, "Spreading Grass" },
-            { WorldPass.SurfaceOreandStone, "Surface Ore and Stone" },
-            // Ancients Awakened generates its biomes before this
-            { WorldPass.WaterPlants, "Water Plants" },
-            
-            // Not a generation pass, but for everything after it
-            { WorldPass.AfterFinalCleanup, "After Final Cleanup" },
-        };
-
-        private WorldPass highestPass = WorldPass.SurfaceOreandStone;
 
         public static StructureRuinedHouse StructureOrangeShrine;
         public static StructureRuinedHouse StructureOrangeShrine2;
@@ -83,7 +69,7 @@ namespace ChangedSpecialMod.Utilities
 
         public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight)
         {
-            if (ChangedSpecialModClientConfig.Instance.ForceLastGenerationPass)
+            if (WorldGenerationConfig.Instance.ForceLastGenerationPass)
                 return;
 
             // Spreading Grass
@@ -96,18 +82,13 @@ namespace ChangedSpecialMod.Utilities
             // [Changed] Special Seed
             // [Changed] Remove Unwanted Decals
 
-            GetHighestPass();
-
-            var config = ChangedSpecialModClientConfig.Instance;
+            var config = WorldGenerationConfig.Instance;
             var passLabsEnabled = config.WorldGenStepSurfaceLabs;
             var passLatexCavesEnabled = config.WorldGenStepLatexCaves;
             var passOrangeShrinesEnabled = config.WorldGenStepOrangeShrine;
             var anyWorldGenEnabled = passLabsEnabled || passLatexCavesEnabled || passOrangeShrinesEnabled;
 
-            var passName = string.Empty;
-            if (WorldGenPasses.ContainsKey(highestPass))
-                passName = WorldGenPasses[highestPass];
-            int taskIndex = tasks.FindIndex(genpass => genpass.Name.Equals(passName)) - 1; 
+            int taskIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Surface Ore and Stone")) - 1; 
             if (taskIndex >= 0)
             {
                 var passes = new List<WorldGenerationPass>()
@@ -147,7 +128,7 @@ namespace ChangedSpecialMod.Utilities
 
         public override void PostWorldGen()
         {
-            if (!ChangedSpecialModClientConfig.Instance.ForceLastGenerationPass)
+            if (!WorldGenerationConfig.Instance.ForceLastGenerationPass)
                 return;
 
             var passes = new List<WorldGenerationPass>()
@@ -190,16 +171,6 @@ namespace ChangedSpecialMod.Utilities
                 return new PassPaintWholeWorldOrange(PaintID.DeepOrangePaint);
 
             return null;
-        }
-
-        private void GetHighestPass()
-        {
-            foreach (var mod in ModSupportSystem.externalMods)
-            {
-                var tmpPass = mod.VanillaPassAfterBiomeGeneration;
-                if (tmpPass > highestPass)
-                    highestPass = tmpPass;
-            }
         }
 
         public override void PostSetupContent()
@@ -336,6 +307,9 @@ namespace ChangedSpecialMod.Utilities
                         lostBookID,
                         lostBookID,
                         lostBookID,
+                        lostBookID,
+                        lostBookID,
+                        lostBookID,
                     };
                     
                     StructureLabRoomLibrary = new StructureRuinedHouse("LabRoomLibrary", tileTypes, wallTypes, furnitureTypes, "SignTextLibraryRoom", itemList);
@@ -437,7 +411,7 @@ namespace ChangedSpecialMod.Utilities
             }
             */
 
-            var config = ChangedSpecialModClientConfig.Instance;
+            var config = WorldGenerationConfig.Instance;
             var changedPassNames = new List<string>()
             {
                 "ChangedAnalyzeWorld"
@@ -491,52 +465,6 @@ namespace ChangedSpecialMod.Utilities
                 // Insert our pass immediately after the latest external pass.
                 passes.Insert(previousPassIndex + 1, currentPass);
             }
-            /*
-            var latestPassName = ModSupportSystem.GetHighestWorldGenerationPassIndex(passes);
-            int analyzeWorldPassIndex = passes.FindIndex(
-                pass => pass.Name == "ChangedAnalyzeWorld"
-            );
-
-            // Find the latest pass from another mod.
-            int latestPassIndex = passes.FindLastIndex(
-                pass => pass.Name == latestPassName
-            );
-
-            // Do nothing if no Changed passes are enabled
-            if (analyzeWorldPassIndex == -1)
-            {
-                return;
-            }
-
-            // Do nothing if it couldn't find the last pass index, meaning the tasks are probably in the right order.
-            if (latestPassIndex == -1)
-            {
-                return;
-            }
-
-            // Already positioned correctly.
-            if (analyzeWorldPassIndex > latestPassIndex)
-            {
-                //ChangedSpecialMod.Instance.Logger.Info("MakeLaboratories is already positioned correctly.");
-                return;
-            }
-
-            // Remove our pass from its current position.
-            GenPass ourPass = passes[analyzeWorldPassIndex];
-            passes.RemoveAt(analyzeWorldPassIndex);
-
-            // Recalculate the target index after removing our pass.
-            latestPassIndex = passes.FindIndex(
-                pass => pass.Name == latestPassName
-            );
-
-            // Insert our pass immediately after the latest external pass.
-            passes.Insert(latestPassIndex + 1, ourPass);
-
-            ChangedSpecialMod.Instance.Logger.Info(
-                $"Moved MakeLaboratories to position {latestPassIndex + 1}, immediately after {latestPassName}."
-            );
-            */
         }
     }
 }

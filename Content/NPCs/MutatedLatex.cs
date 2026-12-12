@@ -118,11 +118,11 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
+            var player = spawnInfo.Player;
             var multiplier = 0.2f;
-            if (spawnInfo.Player != null && ChangedUtils.IsDrunk(spawnInfo.Player))
+            if (ChangedUtils.IsDrunk(player))
                 multiplier = 0.4f;
-            var ChangedGlobalNPC = NPC.Changed();
-            return multiplier * ChangedUtils.GetSurfaceSpawnChance(spawnInfo, ChangedGlobalNPC, NPC.type);
+            return multiplier * ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         private void ChooseBodyParts()

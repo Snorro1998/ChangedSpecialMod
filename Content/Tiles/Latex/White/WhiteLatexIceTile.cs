@@ -20,8 +20,6 @@ namespace ChangedSpecialMod.Content.Tiles.Latex.White
             TileID.Sets.Ices[Type] = true;
             TileID.Sets.IceSkateSlippery[Type] = true;
             HitSound = SoundID.Item50;
-
-            //VanillaFallbackOnModDeletion = TileID.IceBlock;
         }
     }
 }

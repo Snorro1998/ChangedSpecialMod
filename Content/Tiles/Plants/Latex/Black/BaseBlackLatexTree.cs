@@ -1,5 +1,6 @@
 ﻿using ChangedSpecialMod.Content.Items;
 using ChangedSpecialMod.Content.Items.Food;
+using ChangedSpecialMod.Content.Items.Material;
 using ChangedSpecialMod.Content.NPCs;
 using ChangedSpecialMod.Content.NPCs.Drunk;
 using ChangedSpecialMod.Content.Projectiles;
@@ -48,7 +49,7 @@ namespace ChangedSpecialMod.Content.Tiles.Plants.Latex.Black
 
         public override int DropWood()
         {
-            return ItemID.Wood;
+            return ModContent.ItemType<BlackLatexWood>();
         }
 
         public override bool Shake(int x, int y, ref bool createLeaves)

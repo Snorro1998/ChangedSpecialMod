@@ -16,8 +16,6 @@ namespace ChangedSpecialMod.Content.Tiles.Latex.Black
             ChangedUtils.SetTileMerge(ModContent.TileType<BlackLatexSnowTile>());
             HitSound = SoundID.Item48;
             TileID.Sets.Conversion.Grass[Type] = true;
-
-            //VanillaFallbackOnModDeletion = TileID.SnowBlock;
         }
     }
 }

@@ -47,7 +47,7 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.IsFish = true;
             changedNPC.DefaultOnHitPlayer = true;
             changedNPC.DefaultHitEffect = true;
-            changedNPC.spawnDepth = SpawnDepth.Everywhere;
+            changedNPC.spawnLayer = SpawnLayer.Everywhere;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -65,17 +65,9 @@ namespace ChangedSpecialMod.Content.NPCs
             npcLoot.Add(ItemDropRule.Common(ItemID.JellyfishNecklace, 100));
         }
 
-        // Maybe add a config option for the old logic?
-        // return ChangedUtils.GetFishSpawnChance(spawnInfo, changedNPC, NPC.type);
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            var spawnTileIsWater = spawnInfo.Water;
-
-            if (spawnInfo.Player.ZoneBeach && spawnTileIsWater && ChangedUtils.CanSpawn(changedNPC.spawnRequirement))
-                return 0.35f;
-
-            return 0f;
+            return 0.35f * ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         // Squid animation logic

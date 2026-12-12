@@ -1,3 +1,4 @@
+using ChangedSpecialMod.Common;
 using ChangedSpecialMod.Common.Systems;
 using ChangedSpecialMod.Content.Biomes;
 using ChangedSpecialMod.Content.Items.Weapons;
@@ -16,6 +17,7 @@ namespace ChangedSpecialMod.Content.NPCs
         public override void SetStaticDefaults() 
         {
 			Main.npcFrameCount[Type] = 4;
+            ChangedSets.NoDupes[Type] = true;
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
                 Velocity = 1f,
@@ -64,23 +66,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            if (!ChangedUtils.CommonCanSpawn(spawnInfo, changedNPC))
-                return 0f;
-
-            if (!ChangedUtils.CanSpawn(SpawnRequirement.WolfKing) || NPC.AnyNPCs(ModContent.NPCType<Wendigo>()))
-                return 0;
-
-            var spawnTileType = spawnInfo.SpawnTileType;
-            var spawnTileIsBlack = BiomeConversionSystem.GetBlackLatexBlocks().Contains(spawnTileType);
-            var playerInBlackBiome = BiomeChecks.InBlackLatexSurfaceBiome(spawnInfo.Player);
-            if (spawnTileIsBlack || playerInBlackBiome)
-                return 0.3f;
-
-            return 0;
-
-            //var changedNPC = NPC.Changed();
-            //return 0.2f * ChangedUtils.GetSurfaceSpawnChance(spawnInfo, changedNPC, NPC.type);
+            return 0.3f * ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

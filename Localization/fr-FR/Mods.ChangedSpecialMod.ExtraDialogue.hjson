@@ -274,7 +274,7 @@ TaxCollector: {
 	NPC: {
 		Puro: Si ce loup en gelée noire ne paie pas son loyer bientôt, je lui ferai payer la taxe animale aussi!
 		Prototype: Grâce à ce micro-ondes surdimensionné appelé {NamePrototype}, la facture d'énergie a plus que doublé!
-		Scientist: Le docteur K. affirme avoir payé le loyer, mais les chiffres ne correspondent pas. Je parie qu'il est docteur en fraude fiscale!
+		Scientist: Le docteur K affirme avoir payé le loyer, mais les chiffres ne correspondent pas. Je parie qu'il est docteur en fraude fiscale!
 	}
 
 	Transfur: {

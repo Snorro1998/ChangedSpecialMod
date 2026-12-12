@@ -168,4 +168,146 @@ ChangedSpecialModClientConfig: {
 		Label: 短音乐
 		Tooltip: 如果能在黏液区域播放短小且重复的音乐。
 	}
+
+	LoudFartGunSound: {
+		// Label: Loud Fart Gun Sound
+		// Tooltip: ""
+	}
+
+	ReverbSoundsInCave: {
+		// Label: Reverb Sounds In Cave
+		// Tooltip: ""
+	}
+}
+
+WorldGenerationConfig: {
+	DisplayName: 世界世代
+
+	Headers: {
+		WorldGenerationSteps: "[c/ffeb6e:世界生成阶段]"
+		WorldGeneration: "[c/ffeb6e:世界世代]"
+	}
+
+	WorldGenStepSurfaceLabs: {
+		Label: 实验室
+		Tooltip: 如果实验室应建在地表上。
+	}
+
+	WorldGenStepLatexCaves: {
+		Label: 黏液洞穴
+		Tooltip: 如果地下会生成史莱姆洞穴。
+	}
+
+	WorldGenStepOrangeShrine: {
+		Label: 橙子神龛
+		Tooltip: 如果要在地下建造供奉橙子的神龛。
+	}
+
+	WorldGenStepUndergroundLab: {
+		Label: 地下实验室
+		Tooltip: 如果应当建造一座地下实验室。
+	}
+
+	ForceLastGenerationPass: {
+		Label: 强制将世界生成过程置于最后执行
+		Tooltip:
+			'''
+			若希望在所有其他模组加载完毕后再执行世界生成过程，可启用此选项。 
+			这或许能解决生物群系或结构重叠的问题，但不能保证一定有效。 
+			若启用此选项，世界生成器在最后一步会短暂停滞。
+			[c/ff0000:警告] 仅在必要时启用此项！
+			'''
+	}
+
+	CustomWorldNames: {
+		Label: 新世界名称
+		Tooltip: 生成新世界时，可以选择新名称。
+	}
+
+	NumberOfLabs: {
+		Label: 实验室数量
+		Tooltip:
+			'''
+			世界每边的实验室数量。
+			默认值 1 将在小型和中型世界中生成 1 
+			个实验室，在大型世界中生成 2 个实验室。
+			[c/ff0000:警告]：在小型世界中使用过大的值可能会导致游戏崩溃。
+			'''
+	}
+
+	MaximumFloors: {
+		Label: 最大楼层数
+		Tooltip: 实验室的最大楼层数。
+	}
+
+	MaximumRoomsHorizontal: {
+		Label: 水平方向房间数量最多
+		Tooltip: 实验室在水平方向上最多可以有的房间数。
+	}
+
+	LatexSpread: {
+		Label: 粘液蔓延
+		Tooltip: 如果史莱姆在困难模式下可以蔓延到其他方块上。
+	}
+
+	LatexSpreadChance: {
+		Label: 粘液扩散几率
+		Tooltip: 在困难模式下，史莱姆有 1/X 的概率会蔓延到其他方块上。
+	}
+}
+
+NPCSpawningConfig: {
+	// DisplayName: N P C Spawning Config
+
+	NaturalBossSpawns: {
+		// Label: Natural Boss Spawns
+		// Tooltip: ""
+	}
+
+	SpawnNPCsInExternalBiomes: {
+		// Label: Spawn N P Cs In External Biomes
+		// Tooltip: ""
+	}
+
+	SpawnExternalNPCsInBiomes: {
+		// Label: Spawn External N P Cs In Biomes
+		// Tooltip: ""
+	}
+
+	EvolutionSize: {
+		// Tooltip: ""
+		// Label: Evolution Size
+	}
+
+	Evolution: {
+		// Tooltip: ""
+		// Label: Evolution
+	}
+
+	Headers: {
+		// Evolution: Evolution Header
+		// Spawning: Spawning Header
+		// Transfur: Transfur Header
+		// Shops: Shops Header
+	}
+
+	NPCsCanTransfurPlayer: {
+		// Label: N P Cs Can Transfur Player
+		// Tooltip: ""
+	}
+
+	SellDebugItems: {
+		// Tooltip: ""
+		// Label: Sell Debug Items
+	}
+
+	SellFireworks: {
+		// Tooltip: ""
+		// Label: Sell Fireworks
+	}
+
+	SellFruitsAndHerbs: {
+		// Tooltip: ""
+		// Label: Sell Fruits And Herbs
+	}
 }

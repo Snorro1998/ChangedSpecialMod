@@ -1,4 +1,5 @@
 ﻿using ChangedSpecialMod.Common.Systems;
+using ChangedSpecialMod.Common.Systems.ModSupport;
 using ChangedSpecialMod.Common.WorldGeneration.Passes;
 using ChangedSpecialMod.Content.Items.Food;
 using ChangedSpecialMod.Content.Items.Weapons;
@@ -93,7 +94,7 @@ namespace ChangedSpecialMod.Content.Structures
 
             // Move further inward if Calamity is enabled so it won't end up in the abyss
             // We might have to also add something for the sunken sea under the desert
-            if (ModSupportSystem.IsModActive("CalamityMod"))
+            if (ModSupportSystem.IsModActive(ModTitles.Calamity))
                 distFromBorderX = 400;
 
             int distFromBorderY = 300;
@@ -257,7 +258,7 @@ namespace ChangedSpecialMod.Content.Structures
                 // Spirit reforged doesn't check and just crashes the world generation
                 // So we just lower the number of items if that mod is enabled.
                 var nItemsChest = 40;
-                if (ModSupportSystem.IsModActive("SpiritReforged"))
+                if (ModSupportSystem.IsModActive(ModTitles.SpiritReforged))
                     nItemsChest = 30;
 
 

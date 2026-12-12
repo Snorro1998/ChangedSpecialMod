@@ -1,6 +1,5 @@
 ﻿using ChangedSpecialMod.Content.NPCs;
 using ChangedSpecialMod.Content.NPCs.TownPets;
-using System;
 using Terraria.Localization;
 using Terraria.ModLoader;
 

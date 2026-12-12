@@ -70,7 +70,7 @@ ChangedSpecialModClientConfig: {
 
 	DebugItems: {
 		Label: Itens de depuração
-		Tooltip: Se ativado, o Dr. K. venderá itens de depuração.
+		Tooltip: Se ativado, o Dr. K venderá itens de depuração.
 	}
 
 	NPCsCanTransfurPlayer: {
@@ -167,5 +167,147 @@ ChangedSpecialModClientConfig: {
 	ShortMusic: {
 		Label: Música curta
 		Tooltip: Se uma música curta e repetitiva puder tocar nas zonas de lodo.
+	}
+
+	LoudFartGunSound: {
+		// Label: Loud Fart Gun Sound
+		// Tooltip: ""
+	}
+
+	ReverbSoundsInCave: {
+		// Label: Reverb Sounds In Cave
+		// Tooltip: ""
+	}
+}
+
+WorldGenerationConfig: {
+	DisplayName: Geração Mundial
+
+	Headers: {
+		WorldGenerationSteps: "[c/ffeb6e:Etapas de Geração de Mundo]"
+		WorldGeneration: "[c/ffeb6e:Geração Mundial]"
+	}
+
+	WorldGenStepSurfaceLabs: {
+		Label: Laboratórios
+		Tooltip: Se laboratórios devem ser construídos na superfície.
+	}
+
+	WorldGenStepLatexCaves: {
+		Label: Cavernas de Limo
+		Tooltip: Se cavernas de limo devessem ser geradas no subsolo.
+	}
+
+	WorldGenStepOrangeShrine: {
+		Label: Santuários ou laranjas
+		Tooltip: Se santuários ou laranjas tiverem de ser construídos no subsolo.
+	}
+
+	WorldGenStepUndergroundLab: {
+		Label: Laboratório subterrâneo
+		Tooltip: Caso um laboratório subterrâneo venha a ser construído.
+	}
+
+	ForceLastGenerationPass: {
+		Label: Forçar a geração do mundo ao final
+		Tooltip:
+			'''
+			Se a geração do mundo deve ser realizada após todos os outros mods. 
+			Isso pode — embora não seja garantido — corrigir problemas de sobreposição de biomas e estruturas. 
+			Se esta opção estiver ativada, o gerador de mundos ficará travado por um breve momento durante a última etapa.
+			[c/ff0000:AVISO] Ative isso apenas se for necessário!
+			'''
+	}
+
+	CustomWorldNames: {
+		Label: Novos nomes do mundo
+		Tooltip: Ao gerar um novo mundo, novos nomes podem ser selecionados.
+	}
+
+	NumberOfLabs: {
+		Label: Número de laboratórios
+		Tooltip:
+			'''
+			O número de laboratórios em cada lado do mundo.
+			O valor padrão de 1 irá gerar 1 laboratório em mundos de 
+			pequeno e médio porte e 2 laboratórios em mundos grandes.
+			[c/ff0000:AVISO]: Valores altos em mundos pequenos podem causar o travamento do seu jogo.
+			'''
+	}
+
+	MaximumFloors: {
+		Label: Número máximo de andares
+		Tooltip: O número máximo de andares que um laboratório pode ter.
+	}
+
+	MaximumRoomsHorizontal: {
+		Label: Número máximo de quartos na horizontal
+		Tooltip: O número máximo de salas que um laboratório pode ter na direção horizontal.
+	}
+
+	LatexSpread: {
+		Label: Propagação de gosma
+		Tooltip: Se a gosma puder se espalhar para outros blocos no modo difícil.
+	}
+
+	LatexSpreadChance: {
+		Label: Chance de propagação de gosma
+		Tooltip: A probabilidade de a gosma se espalhar para outros blocos no modo difícil é de 1 em X.
+	}
+}
+
+NPCSpawningConfig: {
+	// DisplayName: N P C Spawning Config
+
+	NaturalBossSpawns: {
+		// Label: Natural Boss Spawns
+		// Tooltip: ""
+	}
+
+	SpawnNPCsInExternalBiomes: {
+		// Label: Spawn N P Cs In External Biomes
+		// Tooltip: ""
+	}
+
+	SpawnExternalNPCsInBiomes: {
+		// Label: Spawn External N P Cs In Biomes
+		// Tooltip: ""
+	}
+
+	EvolutionSize: {
+		// Tooltip: ""
+		// Label: Evolution Size
+	}
+
+	Evolution: {
+		// Tooltip: ""
+		// Label: Evolution
+	}
+
+	Headers: {
+		// Evolution: Evolution Header
+		// Spawning: Spawning Header
+		// Transfur: Transfur Header
+		// Shops: Shops Header
+	}
+
+	NPCsCanTransfurPlayer: {
+		// Label: N P Cs Can Transfur Player
+		// Tooltip: ""
+	}
+
+	SellDebugItems: {
+		// Tooltip: ""
+		// Label: Sell Debug Items
+	}
+
+	SellFireworks: {
+		// Tooltip: ""
+		// Label: Sell Fireworks
+	}
+
+	SellFruitsAndHerbs: {
+		// Tooltip: ""
+		// Label: Sell Fruits And Herbs
 	}
 }

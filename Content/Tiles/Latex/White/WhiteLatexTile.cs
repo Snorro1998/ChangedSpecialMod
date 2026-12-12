@@ -1,7 +1,6 @@
 ﻿using ChangedSpecialMod.Content.Items.Placeable.Latex.White;
 using ChangedSpecialMod.Utilities;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace ChangedSpecialMod.Content.Tiles.Latex.White
@@ -20,8 +19,6 @@ namespace ChangedSpecialMod.Content.Tiles.Latex.White
             Main.tileBlockLight[Type] = true;
             Main.tileLighted[Type] = true;
             ItemDrop = ModContent.ItemType<WhiteLatexBlock>();
-
-            //VanillaFallbackOnModDeletion = TileID.Dirt;
         }
     }
 }

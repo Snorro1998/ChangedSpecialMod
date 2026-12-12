@@ -23,6 +23,81 @@ namespace ChangedSpecialMod.Content.Items.Debug
 
         public override bool? UseItem(Player player)
         {
+            //PrintModTileNames("PuroCompanion");
+            //SayTileUnderPlayer(player);
+            DumpChatKeywords();
+            return true;
+        }
+
+        private void PrintModTileNames(string modName)
+        {
+            if (modName == null || modName.Length == 0)
+                return;
+
+            if (ModLoader.TryGetMod(modName, out Mod mod))
+            {
+                foreach (ModTile tile in mod.GetContent<ModTile>())
+                {
+                    if (Main.tileSolid[tile.Type])
+                    {
+                        ChangedSpecialMod.Instance.Logger.Info($"{tile.Name}, {tile.Type}");
+                    }
+                }
+            }
+        }
+
+        private void DumpChatKeywords()
+        {
+            var npc = Main.npc.FirstOrDefault(x => x.active);
+            if (npc == null)
+                return;
+            var str = "";
+            var keywords = NPCChatTagSystem.GetChatKeyWords(npc);
+            foreach (var keyword in keywords )
+            {
+
+                if (keyword.Key != null)
+                    str += keyword.Key;
+                if (keyword.Value != null && keyword.Value != string.Empty)
+                {
+                    str += "|" + keyword.Value;
+                }
+                str += ", ";
+            }
+
+            var logger = ChangedSpecialMod.Instance.Logger;
+            logger.Info("Dumping chat keywords:");
+            logger.Info(str);
+        }
+
+        private void SayTileUnderPlayer(Player player)
+        {
+            var pos = player.Center.ToTileCoordinates();
+
+            for (var y = pos.Y; y < pos.Y + 20; y++)
+            {
+                var tile = Framing.GetTileSafely(pos.X, y);
+                if (tile.HasTile)
+                {
+                    Main.NewText($"tiletype under player: {tile.TileType}");
+                    return;
+                }
+            }
+        }
+
+        private void GetNearestPainting(Player player)
+        {
+            var pos = player.Center.ToTileCoordinates();
+            var paintingName = ChangedUtils.GetNearestPaintingName(pos.X, pos.Y);
+
+            if (paintingName != null)
+            {
+                Main.NewText($"nearest painting: {paintingName}");
+            }
+        }
+
+        private void MakeTownNPCsBlink()
+        {
             for (int i = 0; i < Main.maxNPCs; i++)
             {
                 var npc = Main.npc[i];
@@ -41,8 +116,6 @@ namespace ChangedSpecialMod.Content.Items.Debug
                 npc.localAI[3] = 0;
 
             }
-
-            return true;
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using ChangedSpecialMod.Content.Items.Food;
+using ChangedSpecialMod.Content.Items.Material;
 using ChangedSpecialMod.Content.Projectiles;
 using Terraria;
 using Terraria.ID;

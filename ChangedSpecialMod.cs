@@ -1,13 +1,12 @@
+using ChangedSpecialMod.Common;
 using ChangedSpecialMod.Common.Systems;
 using ChangedSpecialMod.Content.Biomes;
 using ChangedSpecialMod.Utilities;
+using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.DataStructures;
-using Microsoft.Xna.Framework;
 using Terraria.ModLoader;
-using ChangedSpecialMod.Common;
 
 namespace ChangedSpecialMod
 {
@@ -61,21 +60,48 @@ namespace ChangedSpecialMod
                         ChangedUtils.SpawnAllTown(null);
                         return true;
                     case "addavoidtile":
-                        if (argsLength < 2)
-                            return new ArgumentNullException("ERROR: Argument 1 (TileType) must be provided.");
-                        bool isNumber = int.TryParse(args[1]?.ToString(), out int tileType);
-                        if (!isNumber)
-                            return new ArgumentException("ERROR: Argument 1 (TileType) must be a number.");
-                        ModSupportSystem.AvoidTiles.Add(tileType);
-                        return true;
+                        {
+                            if (argsLength < 2)
+                                return new ArgumentNullException("ERROR: Argument 1 (TileType) must be provided.");
+                            bool isNumber = int.TryParse(args[1]?.ToString(), out int tileType);
+                            if (!isNumber)
+                                return new ArgumentException("ERROR: Argument 1 (TileType) must be a number.");
+                            ModSupportSystem.AvoidTiles.Add(tileType);
+                            return true;
+                        }
                     case "setnpcevo":
-                        ChangedUtils.SpawnAllTown(null);
-                        bool isNumber1 = int.TryParse(args[1]?.ToString(), out int evoFrom);
-                        bool isNumber2 = int.TryParse(args[1]?.ToString(), out int evoTo);
-                        if (!isNumber1 || !isNumber2)
-                            return new ArgumentException("ERROR: Invalid input.");
-                        ChangedSets.EvolveType[evoFrom] = evoTo;
-                        return true;
+                        {
+                            bool isNumber1 = int.TryParse(args[1]?.ToString(), out int evoFrom);
+                            bool isNumber2 = int.TryParse(args[1]?.ToString(), out int evoTo);
+                            if (!isNumber1 || !isNumber2)
+                                return new ArgumentException("ERROR: Invalid input.");
+                            ChangedSets.EvolveType[evoFrom] = evoTo;
+                            return true;
+                        }
+                    case "addblackspawntile":
+                        {
+                            if (argsLength < 2)
+                                return new ArgumentNullException("ERROR: Argument 1 (TileType) must be provided.");
+                            bool isNumber1 = int.TryParse(args[1]?.ToString(), out int tileType);
+                            if (!isNumber1)
+                                return new ArgumentException("ERROR: Argument 1 (TileType) must be a number.");
+                            if (tileType < 0 || tileType >= TileLoader.TileCount)
+                                return new ArgumentException("ERROR: Invalid TileType.");
+                            ChangedSets.ValidSpawnTileForBlackLatex[tileType] = true;
+                            return true;
+                        }
+                    case "addwhitespawntile":
+                        {
+                            if (argsLength < 2)
+                                return new ArgumentNullException("ERROR: Argument 1 (TileType) must be provided.");
+                            bool isNumber1 = int.TryParse(args[1]?.ToString(), out int tileType);
+                            if (!isNumber1)
+                                return new ArgumentException("ERROR: Argument 1 (TileType) must be a number.");
+                            if (tileType < 0 || tileType >= TileLoader.TileCount)
+                                return new ArgumentException("ERROR: Invalid TileType.");
+                            ChangedSets.ValidSpawnTileForWhiteLatex[tileType] = true;
+                            return true;
+                        }
                 }
             }
             catch (Exception e)

@@ -13,7 +13,7 @@ The mod is highly configurable, allowing you to change or disable content howeve
 - Many furniture items
 - Transfur mechanic
 - Custom liquids (optional, requires Modliquid Library)
-- NEW: An underground laboratory, which is like a mini playthrough of Changed
+- An underground laboratory, which is like a mini playthrough of Changed
 
 
 ------ Special Seeds -------
@@ -40,6 +40,7 @@ The world generator tries to avoid placing things close to structures and biomes
 - Calamity
 - Coralite
 - Mod of Redemption
+- Rocketerraria
 - Spirit and Spirit Reforged
 - Spooky Mod
 - Thorium
@@ -48,11 +49,10 @@ The world generator tries to avoid placing things close to structures and biomes
 In addition, town NPCs can sell herbs and fruit from the previously listed mods. 
 
 Modliquid Library
-If you want to have custom liquids in caves, you need to enable Modliquid Library manually, unless 
-another mod requires it and already did this. The reason it is disabled by default is because 
-it has a visual bug with waterfalls. If you enable it, the best thing you can do is to restart Terraria 
-so you won't run into any strange issues such as the liquids not generating in a new world or them looking 
-like normal water.
+If you want to have the custom liquids, you need to manually enable Modliquid Library, unless 
+another mod requires it and already did this. The reason it is disabled by default is because Modliquid 
+can be a bit unstable (visual bugs with waterfalls and game crashes). If the liquids appear as normal
+water or don't generate in new worlds, you need to restart Terraria instead of force reloading mods.
 
 MrPlague's Authentic Races
 Any race mod that depends on it will work, but their visuals are overwritten if you are transfurred.
@@ -107,47 +107,52 @@ Other
 --------- Changelog ---------
 
 
-0.5.8.1
+0.5.8.2
 
-This update adds liquid latex, fireworks, a new magic weapon and resprites a couple of things.
-
-Items
-- Buffed Shredder and Mega Mauler by giving them a bleeding effect
-- Added Carton of Orange Juice. It is a magic weapon that creates waves of orange juice
-- Added fireworks rockets with shapes of vanilla and mod NPCs
-
-Liquid latex
-- Added black and white liquid latex in the underground. These liquids are optional and require you to enable "modliquid library". 
-- The reason they are not enabled by default is because there is still a bug modliquid library that can break waterfall animations.
-- Can be collected with a bucket or soaked up with an ultra absorbant sponge
-- Buckets can be upgraded to bottomless variants with hallowed bars
-- A bucket with black liquid can be shimmered into one with white liquid and vice versa
-- It can infect blocks that are in direct contact with it
-- Latex beasts move much quicker in liquids that are the same color as they are
-- Players are slowed down by it like honey
-
-Resprited
-- Dr K. Also added all his missing animations (attack, sitting, talking, blinking and shaking hands)
-- Crimclaw and its upgrades
-- Dreadhorn and its upgrades
-- Snow Leopard (a little bit of cleanup)
+More dialogue and improvements to special world seeds.
 
 NPCs
-- Dr K sells fireworks during a party
+- Puro, Prototype and Dr K can talk about some wall decorations if they are near them
+- This means that Prototype can finally say things, instead of only making robot noises
+- They will only talk about the one closest to them
+- Things they will react to: Cheesy Pizza poster, Wall skeletons, Guide picasso, Sunflowers, The cursed man, Waldo, Yuuma the blue tiger
+- Increased drop change and amount for black and white goo
 
-World generation
-- World generator will try to avoid the area near spawn, unless it could not find any suitable place elsewhere
-- Chest in shrines can no longer contain a mace. Instead they can contain the new magic weapon
-- Underground labs try to generate in normal caves and will only generate in the desert, jungle or snow if it could not find a suitable place.
+Config
+- Seperated world generation and NPC spawning options into their own menus
+- Some options can now only be changed by the server in multiplayer. This does not affect singleplayer.
+
+- Seperated world generation and NPC spawning options into their own menus. You might need to reconfigure some things due to this.
+- Modified some config options so only the server can chance them in multiplayer
+
+Special world seeds
+- Changed spawning behavior of all NPCs so it works with the Don't Dig Up and Zenith world seeds
+- These changes do not affect normal worlds
+- NPCs that spawn on the surface can spawn in the cavern layer too
+- NPCs that spawn in the cavern layer will instead spawn in the dirt layer
+- White Tail can appear naturally underground
+- Laboratory placement remains unchanged, meaning you have to dig up to the surface to fight the Wolf King and Behemoth, unless you use their boss summon items.
+
+Items
+- Increased drop chance of books you can give to Puro for a reward (1 in 500 -> 1 in 400)
+- The titles of these books should be a bit less repetitive
 
 Fixed
-- Labs could sometimes generate deep down in corruption shafts
-- Town NPCs could talk about the same NPC that they were talking to
-- Slipping sound played for all players instead of the local player (your own character)
-- Underground latex biomes could generate anywhere and did not check for biomes or structures from other mods.
+- Black Latex could get stuck trying to chase a player
+- The debug NPC "Squid Dog Tentacle Head" could spawn if the player was drunk
+- You could use lab tiles and caution blocks on an extractinator to get gems and ores
+- Some blocks did not merge properly
 
-Mod calls
-- Added "SetNPCEvo". You can use this to make two of the same NPCs merge into something else, like the goops do
+Mods
+- Expanded support for the Rocketerraria mod (previously Puro would only say something funny if you had the Puro summon from that mod active)
+- The two black latex beasts from Rocketerraria can spawn in the biomes from this mod and vice versa
 
-Other
-- Updated the wiki
+
+Mod calls (technical)
+- AddBlackSpawnTile: allows you to add a tile where black latecis can spawn on
+- AddWhiteSpawnTile: allows you to add a tile where white latecis can spawn on
+
+TODO
+
+- Renamed "Document Paper" to just "Document"
+

@@ -1,3 +1,4 @@
+using ChangedSpecialMod.Common;
 using ChangedSpecialMod.Content.Biomes;
 using ChangedSpecialMod.Content.Items.Placeable.Banners;
 using ChangedSpecialMod.Content.NPCs.AIStyles;
@@ -17,6 +18,7 @@ namespace ChangedSpecialMod.Content.NPCs
         public override void SetStaticDefaults() 
 		{
 			Main.npcFrameCount[Type] = Main.npcFrameCount[NPCID.Zombie];
+            ChangedSets.CanSpawnInOtherMods[Type] = true;
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
                 Velocity = 1f,
@@ -37,9 +39,9 @@ namespace ChangedSpecialMod.Content.NPCs
             NPC.DeathSound = SoundID.NPCDeath1;
 			NPC.value = 60f;
 			NPC.knockBackResist = 0.5f;
-			NPC.aiStyle = NPCAIStyleID.Fighter;
 
-			AIType = NPCID.GoblinScout;
+			NPC.aiStyle = -1;
+			AIType = NPCID.None;
 			AnimationType = NPCID.Zombie;
             SpawnModBiomes = new int[] { ModContent.GetInstance<BlackLatexSurfaceBiome>().Type };
 
@@ -56,7 +58,7 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.CanHaveBeer = true;
             changedNPC.BeerXOffset = -16;
             changedNPC.DoOnSpawnExtra = true;
-            changedNPC.spawnDepth = SpawnDepth.Everywhere;
+            changedNPC.spawnLayer = SpawnLayer.Everywhere;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -69,8 +71,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            return ChangedUtils.GetSurfaceSpawnChance(spawnInfo, changedNPC, NPC.type);
+            return ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

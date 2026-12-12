@@ -11,13 +11,6 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
     {
         public string name = "object";
         public string namePlural = null;
-
-        public string nameFrench = null;
-        public string nameSpanish = null;
-        public string nameItalian = null;
-        public string nameBrazilianPortuguese = null;
-        public string nameRussian = null;
-        public string nameChinese = null;
         
         public string color = "none";
         public bool canPickColor = false;
@@ -32,6 +25,9 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
 
         public bool hasPersonality = false;
 
+        public bool canBeEaten = false;
+        public bool canBeCrushed = false;
+
         public string tagCategory = null;
 
         public override string ToString()
@@ -44,7 +40,7 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
             if (tagCategory == null)
                 return name;
 
-            var nname = ChangedUtils.ToPascalCase(name);
+            var nname = StringUtils.ToPascalCase(name);
             var path = $"Mods.ChangedSpecialMod.Tags.{tagCategory}.{nname}";
             if (Language.Exists(path))
                 return Language.GetTextValue(path);
@@ -58,7 +54,7 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
             // If not, continue with the old logic after this block
             if (tagCategory != null)
             {
-                var nname = ChangedUtils.ToPascalCase(name) + "s";
+                var nname = StringUtils.ToPascalCase(name) + "s";
                 var path = $"Mods.ChangedSpecialMod.Tags.{tagCategory}.{nname}";
                 if (Language.Exists(path))
                     return Language.GetTextValue(path);
@@ -155,12 +151,18 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
             return word + "s";
         }
 
-        public string GetArticle()
+        public string GetNameWithArt()
         {
-            if (string.IsNullOrWhiteSpace(name))
+            var tmpName = GetName();
+            return $"{GetArticle(tmpName)} {tmpName}"; 
+        }
+
+        public string GetArticle(string tmpName)
+        {
+            if (string.IsNullOrWhiteSpace(tmpName))
                 return "a";
 
-            var word = name.Trim().ToLowerInvariant();
+            var word = tmpName.Trim().ToLowerInvariant();
 
             // Words that begin with a vowel sound despite starting with a consonant.
             if (word.StartsWith("honest") ||

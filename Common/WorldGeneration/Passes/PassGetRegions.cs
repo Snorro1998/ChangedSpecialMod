@@ -19,7 +19,7 @@ namespace ChangedSpecialMod.Common.WorldGeneration.Passes
 
         public override bool Enabled()
         {
-            var config = ChangedSpecialModClientConfig.Instance;
+            var config = WorldGenerationConfig.Instance;
             return config.WorldGenStepOrangeShrine || config.WorldGenStepLatexCaves || 
                 config.WorldGenStepSurfaceLabs || config.WorldGenStepUndergroundLab;
         }

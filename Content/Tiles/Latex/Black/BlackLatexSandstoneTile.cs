@@ -1,6 +1,5 @@
 ﻿using ChangedSpecialMod.Utilities;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace ChangedSpecialMod.Content.Tiles.Latex.Black
@@ -16,8 +15,6 @@ namespace ChangedSpecialMod.Content.Tiles.Latex.Black
             Main.tileLavaDeath[Type] = true;
             Main.tileBlockLight[Type] = true;
             Main.tileLighted[Type] = true;
-
-            //VanillaFallbackOnModDeletion = TileID.Sandstone;
         }
     }
 }

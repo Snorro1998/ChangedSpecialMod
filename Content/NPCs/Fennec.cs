@@ -1,4 +1,4 @@
-using ChangedSpecialMod.Content.Biomes;
+using ChangedSpecialMod.Common;
 using ChangedSpecialMod.Content.Items.Placeable.Furniture;
 using ChangedSpecialMod.Content.NPCs.AIStyles;
 using ChangedSpecialMod.Utilities;
@@ -19,6 +19,7 @@ namespace ChangedSpecialMod.Content.NPCs
         public override void SetStaticDefaults() 
 		{
             Main.npcFrameCount[Type] = Main.npcFrameCount[NPCID.Zombie];
+            ChangedSets.NoDupes[Type] = true;
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
                 Velocity = 1f,
@@ -42,12 +43,6 @@ namespace ChangedSpecialMod.Content.NPCs
             NPC.aiStyle = -1;
             AIType = 0;
             AnimationType = NPCID.Zombie;
-            /*SpawnModBiomes = new int[]
-            {
-                ModContent.GetInstance<WhiteLatexSurfaceDesertBiome>().Type,
-                ModContent.GetInstance<BlackLatexSurfaceDesertBiome>().Type
-            };
-            */
 
             var changedNPC = NPC.Changed();
             changedNPC.AdjustStatScaling(NPC);
@@ -60,6 +55,7 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.DefaultHitEffect = true;
             changedNPC.DoOnSpawnExtra = true;
             changedNPC.GooColor = new Color(255, 255, 149);
+            changedNPC.spawnRequirement = SpawnRequirement.WhiteTail;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -73,13 +69,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            if (!ChangedUtils.CommonCanSpawn(spawnInfo, changedNPC))
-                return 0f;
-
-            var vanillaChance = spawnInfo.Player.ZoneDesert && spawnInfo.Player.townNPCs < 3 ? 0.2f : 0;
-            var changedChance = ChangedUtils.GetDesertSpawnChance(spawnInfo, changedNPC);
-            return Math.Max(vanillaChance, changedChance);
+            return ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         private void UpdateHatPosition(int frameHeight)

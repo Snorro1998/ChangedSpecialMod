@@ -56,8 +56,8 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.DefaultOnHitPlayer = true;
             changedNPC.DefaultHitEffect = true;
             changedNPC.DoOnSpawnExtra = true;
-            //changedNPC.spawnRequirement = SpawnRequirement.WhiteTail;
             changedNPC.GooColor = new Color(150, 150, 150);
+            changedNPC.spawnRequirement = SpawnRequirement.WhiteTail;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -81,13 +81,7 @@ namespace ChangedSpecialMod.Content.NPCs
         // ChangedUtils.GetSurfaceSpawnChance(spawnInfo, changedNPC, NPC.type);
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            var spawnTileIsWater = spawnInfo.Water;
-
-            if (spawnInfo.Player.ZoneBeach && spawnTileIsWater && ChangedUtils.CanSpawn(changedNPC.spawnRequirement))
-                return 0.25f;
-
-            return 0f;
+            return 0.25f * ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

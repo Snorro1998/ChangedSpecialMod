@@ -529,6 +529,9 @@ Mods: {
 				DisplayName: Cucciolo di Yufeng
 				Description: Una melma nera mutata a cui sono spuntate le ali, che gli permettono di volare ovunque.
 			}
+
+			// CrystalDragonBoss.DisplayName: Crystal Dragon Boss
+			// YufengCubTurbo.DisplayName: Yufeng Cub Turbo
 		}
 
 		Emotes: {
@@ -574,6 +577,7 @@ Mods: {
 			}
 
 			Elevator: Ascensore
+			// ElastiteTile.MapEntry: Elastite Tile
 		}
 
 		Keybinds.TransfurAttack.DisplayName: Capacità

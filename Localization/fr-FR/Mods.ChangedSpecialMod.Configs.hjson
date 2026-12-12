@@ -70,7 +70,7 @@ ChangedSpecialModClientConfig: {
 
 	DebugItems: {
 		Label: Articles de débogage
-		Tooltip: Si cette option est activée, le Dr K. vendra des articles de débogage.
+		Tooltip: Si cette option est activée, le Dr. K vendra des articles de débogage.
 	}
 
 	NPCsCanTransfurPlayer: {
@@ -167,5 +167,147 @@ ChangedSpecialModClientConfig: {
 	ShortMusic: {
 		Label: Chansons courtes
 		Tooltip: Si des chansons courts et répétitifs peuvent être diffusés dans les zones de slime.
+	}
+
+	LoudFartGunSound: {
+		// Label: Loud Fart Gun Sound
+		// Tooltip: ""
+	}
+
+	ReverbSoundsInCave: {
+		// Label: Reverb Sounds In Cave
+		// Tooltip: ""
+	}
+}
+
+WorldGenerationConfig: {
+	DisplayName: Génération mondiale
+
+	Headers: {
+		WorldGenerationSteps: "[c/ffeb6e:Étapes de génération du monde]"
+		WorldGeneration: "[c/ffeb6e:Génération mondiale]"
+	}
+
+	WorldGenStepSurfaceLabs: {
+		Label: Laboratoires
+		Tooltip: Si des laboratoires devaient être construits en surface.
+	}
+
+	WorldGenStepLatexCaves: {
+		Label: Grottes de slime
+		Tooltip: Si des grottes à slimes devaient se générer sous terre.
+	}
+
+	WorldGenStepOrangeShrine: {
+		Label: Sanctuaires d'oranges
+		Tooltip: Si des sanctuaires d'oranges devaient se générer sous terre.
+	}
+
+	WorldGenStepUndergroundLab: {
+		Label: Laboratoire souterrain
+		Tooltip: Si un laboratoire souterrain devait être construit.
+	}
+
+	ForceLastGenerationPass: {
+		Label: Forcer la génération du monde à la fin
+		Tooltip:
+			'''
+			Si la génération du monde doit être effectuée après tous les autres mods. 
+			Cela pourrait — sans garantie — résoudre des problèmes de chevauchement entre biomes et structures. 
+			Si cette option est activée, le générateur de monde restera bloqué pendant un court instant lors de la dernière étape.
+			[c/ff0000:ATTENTION] N'activez ceci que si nécessaire !
+			'''
+	}
+
+	CustomWorldNames: {
+		Label: Nouveaux noms du monde
+		Tooltip: Lors de la génération d'un nouveau monde, de nouveaux noms peuvent être sélectionnés.
+	}
+
+	NumberOfLabs: {
+		Label: Nombre de laboratoires
+		Tooltip:
+			'''
+			Le nombre de laboratoires par côté du monde.
+			La valeur par défaut 1 générera 1 laboratoire sur les mondes de 
+			petite et moyenne taille et 2 laboratoires sur les grands mondes.
+			[c/ff0000:ATTENTION]: Des valeurs élevées sur des mondes de petite taille peuvent faire planter votre jeu.
+			'''
+	}
+
+	MaximumFloors: {
+		Label: Nombre maximal d'étages
+		Tooltip: Le nombre maximal d'étages qu'un laboratoire peut comporter.
+	}
+
+	MaximumRoomsHorizontal: {
+		Label: Nombre maximal de chambres horizontales
+		Tooltip: Le nombre maximal de pièces qu'un laboratoire peut comporter dans le sens horizontal.
+	}
+
+	LatexSpread: {
+		Label: l'expansion de la Gelée
+		Tooltip: Si la gelée peut se propager à d'autres blocs en mode difficile.
+	}
+
+	LatexSpreadChance: {
+		Label: Chance de l'expansion de la Gelée
+		Tooltip: La probabilité de 1 sur X que la gelée se propage à d'autres blocs en mode difficile.
+	}
+}
+
+NPCSpawningConfig: {
+	// DisplayName: N P C Spawning Config
+
+	NaturalBossSpawns: {
+		// Label: Natural Boss Spawns
+		// Tooltip: ""
+	}
+
+	SpawnNPCsInExternalBiomes: {
+		// Label: Spawn N P Cs In External Biomes
+		// Tooltip: ""
+	}
+
+	SpawnExternalNPCsInBiomes: {
+		// Label: Spawn External N P Cs In Biomes
+		// Tooltip: ""
+	}
+
+	EvolutionSize: {
+		// Tooltip: ""
+		// Label: Evolution Size
+	}
+
+	Evolution: {
+		// Tooltip: ""
+		// Label: Evolution
+	}
+
+	Headers: {
+		// Evolution: Evolution Header
+		// Spawning: Spawning Header
+		// Transfur: Transfur Header
+		// Shops: Shops Header
+	}
+
+	NPCsCanTransfurPlayer: {
+		// Label: N P Cs Can Transfur Player
+		// Tooltip: ""
+	}
+
+	SellDebugItems: {
+		// Tooltip: ""
+		// Label: Sell Debug Items
+	}
+
+	SellFireworks: {
+		// Tooltip: ""
+		// Label: Sell Fireworks
+	}
+
+	SellFruitsAndHerbs: {
+		// Tooltip: ""
+		// Label: Sell Fruits And Herbs
 	}
 }

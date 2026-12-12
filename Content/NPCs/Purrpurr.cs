@@ -1,6 +1,5 @@
 using ChangedSpecialMod.Common;
 using ChangedSpecialMod.Common.Configs;
-using ChangedSpecialMod.Content.Biomes;
 using ChangedSpecialMod.Content.Items.Weapons;
 using ChangedSpecialMod.Utilities;
 using Microsoft.Xna.Framework;
@@ -25,6 +24,7 @@ namespace ChangedSpecialMod.Content.NPCs
         {
 			Main.npcFrameCount[Type] = 4;
             ChangedSets.CanMeowOnHurt[Type] = true;
+            ChangedSets.NoDupes[Type] = true;
 
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
@@ -51,14 +51,12 @@ namespace ChangedSpecialMod.Content.NPCs
             NPC.rarity = 2;
             AIType = NPCID.GoblinScout;
 			AnimationType = NPCID.Zombie;
-            //SpawnModBiomes = new int[] { ModContent.GetInstance<CityRuinsSurfaceBiome>().Type };
             
             Banner = Type;
             BannerItem = ModContent.ItemType<Items.Placeable.Banners.PurrpurrBanner>();
             ItemID.Sets.KillsToBanner[BannerItem] = 25;
 
             var changedNPC = NPC.Changed();
-            //changedNPC.BaseScaleMultiplier = 0.9f;
             changedNPC.AdjustStatScaling(NPC);
             changedNPC.SetNPCName(NPC);
             changedNPC.HatYOffset = -28;
@@ -71,6 +69,7 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.ChangeHatPosition(ItemID.GhostMask, new int[] { 2, 10 });
             changedNPC.ChangeHatPosition(ItemID.WitchHat, new int[] { 4, 6 });
             changedNPC.DoOnSpawnExtra = true;
+            changedNPC.spawnRequirement = SpawnRequirement.WolfKing;
             changedNPC.GooColor = new Color(196, 110, 233);
         }
 
@@ -81,18 +80,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            if (!ChangedUtils.CommonCanSpawn(spawnInfo, changedNPC))
-                return 0f;
-
-            if (!ChangedUtils.CanSpawn(SpawnRequirement.WolfKing) || NPC.AnyNPCs(ModContent.NPCType<Purrpurr>()))
-                return 0;
-
-            var spawnTileType = spawnInfo.SpawnTileType;
-            if (TileID.Sets.CorruptCountCollection.Contains(spawnTileType))
-                return 0.15f;
-
-            return 0;
+            return 0.15f * ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         private void UpdateHatPosition(int frameHeight)

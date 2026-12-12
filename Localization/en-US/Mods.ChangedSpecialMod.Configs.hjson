@@ -70,7 +70,7 @@ ChangedSpecialModClientConfig: {
 
 	DebugItems: {
 		Label: Debug Items
-		Tooltip: If enabled, Dr K. will sell debug items.
+		Tooltip: If enabled, Dr. K will sell debug items.
 	}
 
 	NPCsCanTransfurPlayer: {
@@ -167,5 +167,147 @@ ChangedSpecialModClientConfig: {
 	ShortMusic: {
 		Label: Short Music Tracks
 		Tooltip: If short and repetitive music can play in the slime zones.
+	}
+
+	LoudFartGunSound: {
+		Label: Loud Fart Gun Sound
+		Tooltip: ""
+	}
+
+	ReverbSoundsInCave: {
+		Label: Reverb Sounds In Cave
+		Tooltip: ""
+	}
+}
+
+WorldGenerationConfig: {
+	DisplayName: World Generation
+
+	Headers: {
+		WorldGenerationSteps: "[c/ffeb6e:World Generation Passes]"
+		WorldGeneration: "[c/ffeb6e:World Generation]"
+	}
+
+	WorldGenStepSurfaceLabs: {
+		Label: Laboratories
+		Tooltip: If laboratories should be built on the surface.
+	}
+
+	WorldGenStepLatexCaves: {
+		Label: Slime Caves
+		Tooltip: If slime caves should generate underground.
+	}
+
+	WorldGenStepOrangeShrine: {
+		Label: Orange Shrines
+		Tooltip: If Orange Shrines should be built underground.
+	}
+
+	WorldGenStepUndergroundLab: {
+		Label: Underground laboratory
+		Tooltip: If an underground laboratory should be built.
+	}
+
+	ForceLastGenerationPass: {
+		Label: Force world generation at the end
+		Tooltip:
+			'''
+			If the world generation should be done after all other mods.
+			This might, but is not guaranteed to fix issues with overlapping biomes and structures.
+			If this option is enabled, the world generator will get stuck for a bit on the last step.
+			[c/ff0000:WARNING] Only enable this if necessary!
+			'''
+	}
+
+	CustomWorldNames: {
+		Label: New World Names
+		Tooltip: When generating a new world, new names can be selected.
+	}
+
+	NumberOfLabs: {
+		Label: Number Of Labs
+		Tooltip:
+			'''
+			The number of labs per side of the world. 
+			The default value of 1 will generate 1 laboratory on small 
+			and medium-sized worlds and 2 laboratories on large worlds.
+			[c/ff0000:WARNING] Large values on small worlds can crash your game.
+			'''
+	}
+
+	MaximumFloors: {
+		Label: Maximum Floors
+		Tooltip: The maximum number of floors a lab can have.
+	}
+
+	MaximumRoomsHorizontal: {
+		Label: Maximum Rooms Horizontal
+		Tooltip: The maximum number of rooms a lab can have in the horizontal direction.
+	}
+
+	LatexSpread: {
+		Label: Latex Spread
+		Tooltip: If latex can spread to other blocks in hardmode.
+	}
+
+	LatexSpreadChance: {
+		Label: Latex Spread Chance
+		Tooltip: The chance of 1 in X that latex can spread to other blocks in hardmode.
+	}
+}
+
+NPCSpawningConfig: {
+	DisplayName: N P C Spawning Config
+
+	NaturalBossSpawns: {
+		Label: Natural Boss Spawns
+		Tooltip: ""
+	}
+
+	SpawnNPCsInExternalBiomes: {
+		Label: Spawn N P Cs In External Biomes
+		Tooltip: ""
+	}
+
+	SpawnExternalNPCsInBiomes: {
+		Label: Spawn External N P Cs In Biomes
+		Tooltip: ""
+	}
+
+	EvolutionSize: {
+		Tooltip: ""
+		Label: Evolution Size
+	}
+
+	Evolution: {
+		Tooltip: ""
+		Label: Evolution
+	}
+
+	Headers: {
+		Evolution: Evolution Header
+		Spawning: Spawning Header
+		Transfur: Transfur Header
+		Shops: Shops Header
+	}
+
+	NPCsCanTransfurPlayer: {
+		Label: N P Cs Can Transfur Player
+		Tooltip: ""
+	}
+
+	SellDebugItems: {
+		Tooltip: ""
+		Label: Sell Debug Items
+	}
+
+	SellFireworks: {
+		Tooltip: ""
+		Label: Sell Fireworks
+	}
+
+	SellFruitsAndHerbs: {
+		Tooltip: ""
+		Label: Sell Fruits And Herbs
 	}
 }

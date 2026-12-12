@@ -70,7 +70,7 @@ ChangedSpecialModClientConfig: {
 
 	DebugItems: {
 		Label: Elementy debugowania
-		Tooltip: Jeśli włączone, Dr K. będzie sprzedawać przedmioty debugowe.
+		Tooltip: Jeśli włączone, Dr. K będzie sprzedawać przedmioty debugowe.
 	}
 
 	NPCsCanTransfurPlayer: {
@@ -167,5 +167,147 @@ ChangedSpecialModClientConfig: {
 	ShortMusic: {
 		Label: Krótkie piosenki
 		Tooltip: W strefach ze szlamem może być odtwarzana krótka i powtarzalna muzyka.
+	}
+
+	LoudFartGunSound: {
+		// Label: Loud Fart Gun Sound
+		// Tooltip: ""
+	}
+
+	ReverbSoundsInCave: {
+		// Label: Reverb Sounds In Cave
+		// Tooltip: ""
+	}
+}
+
+WorldGenerationConfig: {
+	DisplayName: Generacja świata
+
+	Headers: {
+		WorldGenerationSteps: "[c/ffeb6e:Etapy generowania świata]"
+		WorldGeneration: "[c/ffeb6e:Generacja świata]"
+	}
+
+	WorldGenStepSurfaceLabs: {
+		Label: Laboratoria
+		Tooltip: Czy laboratoria powinny być budowane na powierzchni?
+	}
+
+	WorldGenStepLatexCaves: {
+		Label: Śluzowe jaskinie
+		Tooltip: Jeśli jaskinie ze szlamem miałyby generować się pod ziemią.
+	}
+
+	WorldGenStepOrangeShrine: {
+		Label: Sanktuaria pomarańczy
+		Tooltip: Jeśli sanktuaria pomarańczy miałyby powstać pod ziemią.
+	}
+
+	WorldGenStepUndergroundLab: {
+		Label: Podziemne laboratorium
+		Tooltip: Gdyby miało powstać podziemne laboratorium.
+	}
+
+	ForceLastGenerationPass: {
+		Label: Wymuś generowanie świata na końcu
+		Tooltip:
+			'''
+			Określa, czy generowanie świata ma odbywać się po załadowaniu wszystkich pozostałych modów. 
+			Może to – choć nie daje gwarancji – rozwiązać problemy z nakładającymi się biomami i strukturami. 
+			Włączenie tej opcji spowoduje, że na ostatnim etapie generowania świata proces ten na chwilę „zawiesi się”.
+			[c/ff0000:OSTRZEŻENIE] Włączaj to tylko wtedy, gdy jest to konieczne!
+			'''
+	}
+
+	CustomWorldNames: {
+		Label: Nowe nazwy świata
+		Tooltip: Podczas generowania nowego świata można wybrać nowe nazwy.
+	}
+
+	NumberOfLabs: {
+		Label: Liczba laboratoriów
+		Tooltip:
+			'''
+			Liczba laboratoriów po każdej stronie świata.
+			Domyślna wartość 1 spowoduje wygenerowanie 1 laboratorium w 
+			małych i średnich światach oraz 2 laboratoriów w dużych światach.
+			[c/ff0000:OSTRZEŻENIE] Duże wartości w małych światach mogą spowodować zawieszenie gry.
+			'''
+	}
+
+	MaximumFloors: {
+		Label: Maksymalna liczba pięter
+		Tooltip: Maksymalna liczba pięter, jaką może mieć laboratorium.
+	}
+
+	MaximumRoomsHorizontal: {
+		Label: Maksymalna liczba pomieszczeń poziomych
+		Tooltip: Maksymalna liczba pomieszczeń, jakie laboratorium może mieć w kierunku poziomym.
+	}
+
+	LatexSpread: {
+		Label: Rozprzestrzenianie się szlamu
+		Tooltip: Czy szlam może rozprzestrzeniać się na inne bloki w trybie hardmode?
+	}
+
+	LatexSpreadChance: {
+		Label: Szansa na rozprzestrzenianie się śluzu
+		Tooltip: Prawdopodobieństwo 1 do X, że szlam rozprzestrzeni się na inne bloki w trybie hardmode.
+	}
+}
+
+NPCSpawningConfig: {
+	// DisplayName: N P C Spawning Config
+
+	NaturalBossSpawns: {
+		// Label: Natural Boss Spawns
+		// Tooltip: ""
+	}
+
+	SpawnNPCsInExternalBiomes: {
+		// Label: Spawn N P Cs In External Biomes
+		// Tooltip: ""
+	}
+
+	SpawnExternalNPCsInBiomes: {
+		// Label: Spawn External N P Cs In Biomes
+		// Tooltip: ""
+	}
+
+	EvolutionSize: {
+		// Tooltip: ""
+		// Label: Evolution Size
+	}
+
+	Evolution: {
+		// Tooltip: ""
+		// Label: Evolution
+	}
+
+	Headers: {
+		// Evolution: Evolution Header
+		// Spawning: Spawning Header
+		// Transfur: Transfur Header
+		// Shops: Shops Header
+	}
+
+	NPCsCanTransfurPlayer: {
+		// Label: N P Cs Can Transfur Player
+		// Tooltip: ""
+	}
+
+	SellDebugItems: {
+		// Tooltip: ""
+		// Label: Sell Debug Items
+	}
+
+	SellFireworks: {
+		// Tooltip: ""
+		// Label: Sell Fireworks
+	}
+
+	SellFruitsAndHerbs: {
+		// Tooltip: ""
+		// Label: Sell Fruits And Herbs
 	}
 }

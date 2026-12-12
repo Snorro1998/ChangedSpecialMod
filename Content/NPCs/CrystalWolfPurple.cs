@@ -51,7 +51,7 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.CanHaveBeer = true;
             changedNPC.BeerXOffset = -16;
             changedNPC.DoOnSpawnExtra = true;
-            changedNPC.spawnDepth = SpawnDepth.Cave;
+            changedNPC.spawnLayer = SpawnLayer.Cavern;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -69,8 +69,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            return ChangedUtils.GetSurfaceSpawnChance(spawnInfo, changedNPC, NPC.type);
+            return ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

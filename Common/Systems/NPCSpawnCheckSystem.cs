@@ -173,7 +173,19 @@ namespace ChangedSpecialMod.Common.Systems
             for (int i = 0; i < Main.maxPlayers; i++)
             {
                 var player = Main.player[i];
-                if (!player.active || !BiomeChecks.InChangedSurfaceBiome(player))
+                if (!player.active)
+                {
+                    playerChanges.Add(0);
+                    continue;
+                }
+
+                if (!Main.remixWorld && !BiomeChecks.InChangedSurfaceBiome(player))
+                {
+                    playerChanges.Add(0);
+                    continue;
+                }
+
+                if (Main.remixWorld && !BiomeChecks.InChangedBiome(player))
                 {
                     playerChanges.Add(0);
                     continue;

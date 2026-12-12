@@ -103,11 +103,11 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 // Monaco
                 // Montenegro
                 // Netherlands
-                new CityTagObject() { name = "Amersfoort" },
+                //new CityTagObject() { name = "Amersfoort" },
                 new CityTagObject() { name = "Amsterdam" },
-                new CityTagObject() { name = "Gouda", famousFood = "cheese" },
+                //new CityTagObject() { name = "Gouda", famousFood = "cheese" },
                 new CityTagObject() { name = "Rotterdam" },
-                new CityTagObject() { name = "Soesterberg" },
+                //new CityTagObject() { name = "Soesterberg" },
                 new CityTagObject() { name = "The Hague" },
                 new CityTagObject() { name = "Utrecht", landmark = "Dom Tower of Utrecht" },
                 // North Macedonia
@@ -150,11 +150,12 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 new CityTagObject() { name = "Glasgow" },
                 // Sweden
                 new CityTagObject() { name = "Gothenburg" },
-                new CityTagObject() { name = "Malmo" },
+                new CityTagObject() { name = "Malmö" },
                 new CityTagObject() { name = "Stockholm" },
                 new CityTagObject() { name = "Uppsala" },
                 // Switzerland
                 // Turkey
+                new CityTagObject() { name = "Istanbul" },
                 // Ukraine
                 new CityTagObject() { name = "Charkov" },
                 new CityTagObject() { name = "Kiev" },
@@ -163,29 +164,29 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 // United Kingdom
                 // Vatican City
             };
-
+            
             var citiesAfrica = new List<CityTagObject>()
             {
                 // Algeria
                 new CityTagObject() { name = "Algiers" },
-                new CityTagObject() { name = "Oran" },
-                new CityTagObject() { name = "Constantine" },
-                new CityTagObject() { name = "Annaba" },
+                //new CityTagObject() { name = "Oran" },
+                //new CityTagObject() { name = "Constantine" },
+                //new CityTagObject() { name = "Annaba" },
                 // Angola
                 new CityTagObject() { name = "Luanda" },
-                new CityTagObject() { name = "Huambo" },
-                new CityTagObject() { name = "Lobito" },
-                new CityTagObject() { name = "Benguela" },
+                //new CityTagObject() { name = "Huambo" },
+                //new CityTagObject() { name = "Lobito" },
+                //new CityTagObject() { name = "Benguela" },
                 // Benin
-                new CityTagObject() { name = "Cotonou" },
+                //new CityTagObject() { name = "Cotonou" },
                 new CityTagObject() { name = "Porto-Novo" },
-                new CityTagObject() { name = "Abomey-Calavi" },
-                new CityTagObject() { name = "Parakou" },
+                //new CityTagObject() { name = "Abomey-Calavi" },
+                //new CityTagObject() { name = "Parakou" },
                 // Botswana
                 new CityTagObject() { name = "Gaborone" },
-                new CityTagObject() { name = "Francistown" },
-                new CityTagObject() { name = "Molepolole" },
-                new CityTagObject() { name = "Maun" },
+                //new CityTagObject() { name = "Francistown" },
+                //new CityTagObject() { name = "Molepolole" },
+                //new CityTagObject() { name = "Maun" },
                 // Burkina Faso
                 // Burundi
                 // Cabo Verde
@@ -212,14 +213,15 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 // Liberia
                 // Libya
                 // Madagascar
+                new CityTagObject() { name = "Antananarivo" },
                 // Malawi
                 // Mali
                 // Mauritania
                 // Mauritius
                 new CityTagObject() { name = "Port Louis" },
-                new CityTagObject() { name = "Rose-Belle" },
-                new CityTagObject() { name = "Vacoas-Phoenix" },
-                new CityTagObject() { name = "Curepipe" },
+                //new CityTagObject() { name = "Rose-Belle" },
+                //new CityTagObject() { name = "Vacoas-Phoenix" },
+                //new CityTagObject() { name = "Curepipe" },
                 // Morocco
                 // Mozambique
                 // Namibia

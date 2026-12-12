@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using ChangedSpecialMod.Common;
+using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -8,6 +9,7 @@ namespace ChangedSpecialMod.Content.Walls
     {
         public override void SetStaticDefaults()
         {
+            ChangedSets.IsUndergroundLabWall[Type] = true;
             DustType = DustID.Asphalt;
             AddMapEntry(new Color(5, 5, 5));
         }

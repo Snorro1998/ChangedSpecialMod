@@ -20,6 +20,7 @@ namespace ChangedSpecialMod.Content.NPCs
         {
             Main.npcFrameCount[Type] = 10;
             ChangedSets.CanMeowOnHurt[Type] = true;
+            ChangedSets.NoDupes[Type] = true;
 
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
@@ -54,6 +55,7 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.DefaultHitEffect = true;
             changedNPC.RemoveAllHats();
             changedNPC.DoOnSpawnExtra = true;
+            changedNPC.spawnRequirement = SpawnRequirement.WolfKing;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -67,36 +69,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            if (!ChangedUtils.CommonCanSpawn(spawnInfo, changedNPC))
-                return 0f;
-
-            var correctTime = Main.IsItDay() || Main.remixWorld;
-            if (!ChangedUtils.CanSpawn(SpawnRequirement.WolfKing) || !correctTime || Main.eclipse || NPC.AnyNPCs(ModContent.NPCType<TabbyCat>()))
-                return 0;
-
-            var spawnChance = 0.05f; //8
-            var spawnTileType = spawnInfo.SpawnTileType;
-            var player = spawnInfo.Player;
-            var validTileTypes = new List<int>()
-            {
-                TileID.Grass,
-                ModContent.TileType<DryDirtGrassTile>()
-            };
-
-            if (validTileTypes.Contains(spawnTileType))
-            {
-                if (BiomeChecks.InChangedBiome(player))
-                {
-                    return spawnChance;
-                }
-                else if (spawnInfo.Player.townNPCs <= 2)
-                {
-                    return spawnChance;
-                }
-            }
-
-            return 0;
+            return 0.05f * ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         public override void FindFrame(int frameHeight)

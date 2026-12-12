@@ -26,7 +26,7 @@ namespace ChangedSpecialMod.Common.WorldGeneration.Passes
 
         public override bool Enabled()
         {
-            return ChangedSpecialModClientConfig.Instance.WorldGenStepSurfaceLabs;
+            return WorldGenerationConfig.Instance.WorldGenStepSurfaceLabs;
         }
 
         public override void Generate()
@@ -52,7 +52,7 @@ namespace ChangedSpecialMod.Common.WorldGeneration.Passes
                     break;
             }
 
-            var configNLabs = ChangedSpecialModClientConfig.Instance.NumberOfLabs;
+            var configNLabs = WorldGenerationConfig.Instance.NumberOfLabs;
             if (configNLabs != 1)
                 nBuildings = configNLabs;
 

@@ -1,5 +1,9 @@
-﻿using ChangedSpecialMod.Content.Biomes;
+﻿using ChangedSpecialMod.Common.Systems;
+using ChangedSpecialMod.Common.Systems.ModSupport;
+using ChangedSpecialMod.Content.Biomes;
+using System.Linq;
 using Terraria;
+using Terraria.ModLoader;
 
 namespace ChangedSpecialMod.Utilities
 {
@@ -56,6 +60,34 @@ namespace ChangedSpecialMod.Utilities
         public static bool InChangedBiome(Player player)
         {
             return InCityRuinsBiome(player) || InBlackLatexBiome(player) || InWhiteLatexBiome(player);
+        }
+
+        public static bool InOtherModBlackBiome(NPCSpawnInfo spawnInfo)
+        {
+            if (!ModSupportSystem.externalMods.Any())
+                return false;
+
+            var spawnTileType = spawnInfo.SpawnTileType;
+            var rocketMod = ModSupportSystem.GetMod(ModTitles.PuroCompanion);
+
+            if (rocketMod != null)
+            {
+                rocketMod.TryFind("FranchiseBiome0", out ModBiome modBiome);
+
+                if (modBiome != null)
+                {
+                    if (spawnInfo.Player.InModBiome(modBiome))
+                        return true;
+                }
+            }
+
+            return false;
+        }
+
+        // Not implemented and used yet
+        public static bool InOtherModWhiteBiome(NPCSpawnInfo spawnInfo)
+        {
+            return false;
         }
     }
 }

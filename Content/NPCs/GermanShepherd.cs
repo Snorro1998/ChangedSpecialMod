@@ -1,3 +1,4 @@
+using ChangedSpecialMod.Common;
 using ChangedSpecialMod.Content.Items.Placeable.Banners;
 using ChangedSpecialMod.Content.Tiles;
 using ChangedSpecialMod.Utilities;
@@ -18,6 +19,7 @@ namespace ChangedSpecialMod.Content.NPCs
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[Type] = 4;
+            ChangedSets.NoDupes[Type] = true;
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
                 Velocity = 1f,
@@ -58,14 +60,13 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.DefaultHitEffect = true;
             changedNPC.DoOnSpawnExtra = true;
             changedNPC.GooColor = new Color(209, 133, 68);
+            changedNPC.spawnRequirement = SpawnRequirement.WolfKing;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
-            //bestiaryEntry.Info.RemoveAt(2);
             bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
             {
-                //new NPCPortraitInfoElement(3),
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.DayTime,
                 new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.ChangedSpecialMod.NPCs.GermanShepherd.Description")),
@@ -82,36 +83,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            if (!ChangedUtils.CommonCanSpawn(spawnInfo, changedNPC))
-                return 0f;
-
-            var correctTime = Main.IsItDay() || Main.remixWorld;
-            if (!ChangedUtils.CanSpawn(SpawnRequirement.WolfKing) || !correctTime || Main.eclipse || NPC.AnyNPCs(ModContent.NPCType<GermanShepherd>()))
-                return 0;
-
-            var spawnChance = 0.05f; //8
-            var spawnTileType = spawnInfo.SpawnTileType;
-            var player = spawnInfo.Player;
-            var validTileTypes = new List<int>()
-            {
-                TileID.Grass,
-                ModContent.TileType<DryDirtGrassTile>()
-            };
-
-            if (validTileTypes.Contains(spawnTileType))
-            {
-                if (BiomeChecks.InChangedBiome(player))
-                {
-                    return spawnChance;
-                }
-                else if (spawnInfo.Player.townNPCs <= 2)
-                {
-                    return spawnChance;
-                }
-            }
-
-            return 0;
+            return 0.05f * ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

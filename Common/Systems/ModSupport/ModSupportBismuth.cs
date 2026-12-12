@@ -1,7 +1,4 @@
-﻿using ChangedSpecialMod.Content.Items.Weapons;
-using log4net;
-using System.Collections.Generic;
-using Terraria.ModLoader;
+﻿using Terraria.ModLoader;
 
 namespace ChangedSpecialMod.Common.Systems.ModSupport
 {

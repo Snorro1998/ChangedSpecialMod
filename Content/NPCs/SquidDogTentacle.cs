@@ -47,15 +47,12 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.DefaultHitEffect = true;
             changedNPC.HitEffectScale = 3;
             changedNPC.RemoveAllHats();
-            changedNPC.spawnDepth = SpawnDepth.Everywhere;
+            changedNPC.spawnLayer = SpawnLayer.Everywhere;
         }
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            if (spawnInfo.Player.townNPCs > 0 || !ChangedUtils.IsDrunk(spawnInfo.Player))
-                return 0;
-            var changedNPC = NPC.Changed();
-            return ChangedUtils.GetSurfaceSpawnChance(spawnInfo, changedNPC, NPC.type);
+            return 0;
         }
 
         public override void Init()

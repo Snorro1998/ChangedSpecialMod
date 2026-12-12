@@ -529,6 +529,9 @@ Mods: {
 				DisplayName: Szczeniak Yufeng
 				Description: Zmutowany czarny szlam, któremu wyrosły skrzydła, pozwalające mu latać gdziekolwiek.
 			}
+
+			// CrystalDragonBoss.DisplayName: Crystal Dragon Boss
+			// YufengCubTurbo.DisplayName: Yufeng Cub Turbo
 		}
 
 		Emotes: {
@@ -574,6 +577,7 @@ Mods: {
 			}
 
 			Elevator: Winda
+			// ElastiteTile.MapEntry: Elastite Tile
 		}
 
 		Keybinds.TransfurAttack.DisplayName: Umiejętność

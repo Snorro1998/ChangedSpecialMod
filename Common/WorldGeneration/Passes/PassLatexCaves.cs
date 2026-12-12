@@ -24,7 +24,7 @@ namespace ChangedSpecialMod.Common.WorldGeneration.Passes
 
         public override bool Enabled()
         {
-            return ChangedSpecialModClientConfig.Instance.WorldGenStepLatexCaves;
+            return WorldGenerationConfig.Instance.WorldGenStepLatexCaves;
         }
 
         public override void Generate()
@@ -118,17 +118,7 @@ namespace ChangedSpecialMod.Common.WorldGeneration.Passes
                     }
                 }
 
-                var liquidId = -1;
-                try
-                {
-                    if (ModSupportSystem.IsModActive("ModLiquidLib"))
-                        GetLiquidType(poolType);
-                }
-                catch (Exception ex)
-                {
-                    // Log it, and just carry on. This will keep the liquid in the pool unchanged (lava or water)
-                    ChangedSpecialMod.Instance.Logger.Error($"PassLatexCaves: Error with ModLiquidLibrary: {ex.Message}");
-                }
+                var liquidId = WorldGenerator.GetLiquidType(poolType);
 
                 if (liquidId != -1)
                 {
@@ -147,15 +137,6 @@ namespace ChangedSpecialMod.Common.WorldGeneration.Passes
                 labelSkip:
                 var dummy = 0;
             }
-        }
-
-        [JITWhenModsEnabled("ModLiquidLib")]
-        public int GetLiquidType(GooType gooType)
-        {
-            if (gooType == GooType.White)
-                return LiquidLoader.LiquidType<WhiteLatexLiquid>();
-            else
-                return LiquidLoader.LiquidType<BlackLatexLiquid>();
         }
 
         private static void MakeBiomeAroundPool(Rectangle bounds, int paddingX, int paddingY, GooType gooType)

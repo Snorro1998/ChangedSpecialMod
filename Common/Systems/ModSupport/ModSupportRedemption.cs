@@ -12,7 +12,6 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
         public override void Init()
         {
             // Everything happens after "Final Cleanup"
-            // VanillaPassAfterBiomeGeneration = Utilities.WorldPass.AfterFinalCleanup;
 
             bossProgressionList = new DownedBossObjectList()
             {

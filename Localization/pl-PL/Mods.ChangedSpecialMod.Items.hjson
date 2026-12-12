@@ -1228,3 +1228,43 @@ WhiteLatexLiquidBucket: {
 	DisplayName: Wiadro białego szlamu
 	Tooltip: ""
 }
+
+ElastiteHelmet: {
+	// Tooltip: ""
+	// DisplayName: Elastite Helmet
+}
+
+ElastiteBreastplate: {
+	// Tooltip: ""
+	// DisplayName: Elastite Breastplate
+}
+
+GoopGun: {
+	// Tooltip: ""
+	// DisplayName: Goop Gun
+}
+
+ElastiteBlock: {
+	// Tooltip: ""
+	// DisplayName: Elastite Block
+}
+
+PolymerPress: {
+	// DisplayName: Polymer Press
+	// Tooltip: ""
+}
+
+Press: {
+	// DisplayName: Press
+	// Tooltip: Used to make paper and material rolls
+}
+
+ElastiteRoll: {
+	// Tooltip: ""
+	// DisplayName: Elastite Roll
+}
+
+BlackLatexWood: {
+	// Tooltip: ""
+	// DisplayName: Black Latex Wood
+}

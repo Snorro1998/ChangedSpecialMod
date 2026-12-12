@@ -11,8 +11,6 @@ using ChangedSpecialMod.Content.Tiles;
 using ChangedSpecialMod.Content.Tiles.Furniture;
 using ChangedSpecialMod.Content.Tiles.Latex.Black;
 using ChangedSpecialMod.Content.Tiles.Latex.White;
-using ChangedSpecialMod.Content.Walls;
-using Microsoft.VisualBasic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -27,6 +25,7 @@ using Terraria.GameContent.UI.States;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ObjectData;
 using static ChangedSpecialMod.ChangedSpecialMod;
 
 
@@ -95,117 +94,100 @@ namespace ChangedSpecialMod.Utilities
 
                 SnowDustsPreviousFrame = snowDusts;
             }
-            /*
-            if (Main.remixWorld || Main.netMode == NetmodeID.Server)
-            {
-                return;
-            }
-            Vector2 scaledSize = Main.Camera.ScaledSize;
-            Vector2 scaledPosition = Main.Camera.ScaledPosition;
-
-            var nSnowBlack = TileCountSystem.BlackLatexSnowBlockCount;
-            //var nSnowWhite = TileCountSystem.WhiteLatexSnowBlockCount;
-            //var nSnowVanilla = Main.SceneMetrics.SnowTileCount;
-            //var nSnowTotal = nSnowBlack + nSnowWhite;// + nSnowVanilla;
-            //var mostOccuringSnow = 0; // 0: vanilla, 1: black, 2: white
-            var color = Color.Black;
-
-            //if (nSnowBlack >= nSnowWhite)
-            //    color = Color.Black;
-
-            if (Main.gamePaused || nSnowBlack <= 0 || (!((double)Main.player[Main.myPlayer].position.Y < Main.worldSurface * 16.0) && (!Main.remixWorld || !((double)Main.player[Main.myPlayer].position.Y > Main.worldSurface * 16.0))))
-            {
-                return;
-            }
-            float num = (float)nSnowBlack / (float)SceneMetrics.SnowTileMax;
-            num *= num;
-            num *= num;
-            float num2 = Main.Camera.ScaledSize.X / (float)Main.maxScreenW;
-            int num3 = (int)(500f * num2);
-            num3 = (int)((float)num3 * (1f + 2f * Main.cloudAlpha));
-            float num4 = 1f + 50f * Main.cloudAlpha;
-            bool flag = NPC.IsADeerclopsNearScreen();
-            if (flag)
-            {
-                num /= 20f;
-                num3 /= 3;
-            }
-            for (int i = 0; (float)i < num4; i++)
-            {
-                try
-                {
-                    if (!((float)Main.snowDust < (float)num3 * (Main.gfxQuality / 2f + 0.5f) + (float)num3 * 0.1f))
-                    {
-                        break;
-                    }
-                    if (!(Main.rand.NextFloat() < num))
-                    {
-                        continue;
-                    }
-                    int num5 = Main.rand.Next((int)scaledSize.X + 1500) - 750;
-                    int num6 = (int)scaledPosition.Y - Main.rand.Next(50);
-                    if (Main.player[Main.myPlayer].velocity.Y > 0f)
-                    {
-                        num6 -= (int)Main.player[Main.myPlayer].velocity.Y;
-                    }
-                    if (Main.rand.Next(5) == 0)
-                    {
-                        num5 = Main.rand.Next(500) - 500;
-                    }
-                    else if (Main.rand.Next(5) == 0)
-                    {
-                        num5 = Main.rand.Next(500) + (int)scaledSize.X;
-                    }
-                    if (num5 < 0 || (float)num5 > scaledSize.X)
-                    {
-                        num6 += Main.rand.Next((int)((double)scaledSize.Y * 0.8)) + (int)((double)scaledSize.Y * 0.1);
-                    }
-                    num5 += (int)scaledPosition.X;
-                    int num7 = num5 / 16;
-                    int num8 = num6 / 16;
-                    if (WorldGen.InWorld(num7, num8) && Main.tile[num7, num8] != null && !Main.tile[num7, num8].HasUnactuatedTile && Main.tile[num7, num8].WallType == WallID.None)
-                    {
-                        int num9 = Dust.NewDust(new Vector2(num5, num6), 10, 10, DustID.Snow);
-                        var dust = Main.dust[num9];
-                        dust.scale += Main.cloudAlpha * 0.2f;
-                        dust.color = color;
-                        dust.velocity.Y = 3f + (float)Main.rand.Next(30) * 0.1f;
-                        dust.velocity.Y *= dust.scale;
-                        if (!Main.raining)
-                        {
-                            dust.velocity.X = Main.windSpeedCurrent + (float)Main.rand.Next(-10, 10) * 0.1f;
-                            dust.velocity.X += Main.windSpeedCurrent * 15f;
-                        }
-                        else
-                        {
-                            dust.velocity.X = (float)Math.Sqrt(Math.Abs(Main.windSpeedCurrent)) * (float)Math.Sign(Main.windSpeedCurrent) * (Main.cloudAlpha + 0.5f) * 10f + Main.rand.NextFloat() * 0.2f - 0.1f;
-                            dust.velocity.Y *= 0.5f;
-                        }
-                        dust.velocity.Y *= 1f + 0.3f * Main.cloudAlpha;
-                        dust.scale += Main.cloudAlpha * 0.2f;
-                        if (flag)
-                        {
-                            dust.scale -= 0.5f;
-                        }
-                        dust.velocity *= 1f + Main.cloudAlpha * 0.5f;
-                    }
-                }
-                catch
-                {
-                }
-            }
-            */
         }
 
-        public static bool IsLabWall(int wallType)
+        public static string GetNearestPaintingName(int i, int j, NPC npc = null)
         {
-            return
-            wallType == ModContent.WallType<LabWall>() ||
-            wallType == ModContent.WallType<LabCrystalRoomWall>() ||
-            wallType == ModContent.WallType<LabVentsRoomWall>() ||
-            wallType == ModContent.WallType<LabGasRoomWall>() ||
-            wallType == ModContent.WallType<LabLibraryRoomWall>() ||
-            wallType == ModContent.WallType<LabWaterRoomWall>();
+            int searchRadiusX = 20;
+            int searchRadiusY = 10;
+
+            int startX = i - searchRadiusX;
+            int endX = i + searchRadiusX - 1;
+            int startY = j - searchRadiusY;
+            int endY = j + searchRadiusY - 1;
+
+            int nearestDistance = int.MaxValue;
+            string nearestPaintingName = null;
+
+            // Prevent checking the same painting multiple times.
+            HashSet<Point16> checkedPaintings = new();
+
+            for (int x = startX; x <= endX; x++)
+            {
+                for (int y = startY; y <= endY; y++)
+                {
+                    if (!WorldGen.InWorld(x, y))
+                        continue;
+
+                    Tile tile = Main.tile[x, y];
+
+                    if (!tile.HasTile)
+                        continue;
+
+                    var paintingTileIDs = new HashSet<int>()
+                    {
+                        TileID.Painting3X3,
+                        TileID.Painting4X3,
+                        TileID.Painting6X4,
+                        TileID.Painting2X3,
+                        TileID.Painting3X2
+                    };
+
+                    // Check whether this is a painting.
+                    if (!paintingTileIDs.Contains(tile.TileType))
+                        continue;
+
+                    // Get the top-left tile of the painting.
+                    Point16 topLeft = TileObjectData.TopLeft(x, y);
+
+                    // Skip if we have already checked this painting.
+                    if (!checkedPaintings.Add(topLeft))
+                        continue;
+
+                    // Retrieve the painting's placement style.
+                    int style = TileObjectData.GetTileStyle(tile);
+
+                    if (style < 0)
+                        continue;
+
+                    // Retrieve the item associated with this painting.
+                    int itemType = TileLoader.GetItemDropFromTypeAndStyle(
+                        tile.TileType,
+                        style
+                    );
+
+                    if (itemType <= ItemID.None)
+                        continue;
+
+                    // Calculate distance from the search position.
+                    int dx = topLeft.X - i;
+                    int dy = topLeft.Y - j;
+                    int distance = dx * dx + dy * dy;
+
+                    var npcName = "Puro";
+                    if (npc != null)
+                    {
+                        if (npc.type == ModContent.NPCType<Scientist>())
+                            npcName = "Scientist";
+                        else if (npc.type == ModContent.NPCType<Prototype>())
+                            npcName = "Prototype";
+                    }
+
+                    if (distance < nearestDistance)
+                    {
+                        //nearestPaintingName = Lang.GetItemNameValue(itemType);
+                        var paintingName = ContentSamples.ItemsByType[itemType].Name;
+                        paintingName = StringUtils.GetAlphaNumeric(paintingName);
+                        if (npc == null || Language.Exists($"Mods.ChangedSpecialMod.NPCs.Dialogue.{npcName}.{paintingName}"))
+                        {
+                            nearestDistance = distance;
+                            nearestPaintingName = paintingName;
+                        }
+                    }
+                }
+            }
+
+            return nearestPaintingName;
         }
 
         private static string Hook_GetDryadWorldStatusDialog(On_Lang.orig_GetDryadWorldStatusDialog orig, out bool worldIsEntirelyPure)
@@ -496,7 +478,7 @@ namespace ChangedSpecialMod.Utilities
 
         private static void Hook_AssignRandomWorldName(On_UIWorldCreation.orig_AssignRandomWorldName orig, UIWorldCreation self)
         {
-            if (!ModContent.GetInstance<ChangedSpecialModClientConfig>().CustomWorldNames)
+            if (!ModContent.GetInstance<WorldGenerationConfig>().CustomWorldNames)
             {
                 orig(self);
                 return;
@@ -921,30 +903,6 @@ namespace ChangedSpecialMod.Utilities
                     projectile.ai[2] = i % 3;
                 }
             }
-
-            /*
-            if (Main.expertMode)
-            {
-                if (player == null)
-                    player = ChangedUtils.GetClosestPlayer(x, y);
-
-                if (player == null)
-                    return;
-
-                var boulderProjectileID = Projectile.NewProjectile(source, x * 16, y * 16, 0, 0, ProjectileID.RollingCactus, 0, 0, -1, 0f, 0f);
-                if (boulderProjectileID != -1)
-                {
-                    var boulderProjectile = Main.projectile[boulderProjectileID];
-                    var playerPosX = player.position.X;
-                    var boulderPosX = boulderProjectile.position.X;
-                    var direction = 1;
-                    if (playerPosX < boulderPosX)
-                        direction = -1;
-
-                    boulderProjectile.velocity = new Vector2(direction * 3, -3);
-                }
-            }
-            */
         }
 
         public static void DrawProjectileCentered(Projectile proj, Color lightColor, Texture2D texture = null, bool drawCentered = true, float yOffset = 0)
@@ -1093,26 +1051,6 @@ namespace ChangedSpecialMod.Utilities
 
         public static bool PillarZone(Player player) => player.ZoneTowerStardust || player.ZoneTowerSolar || player.ZoneTowerVortex || player.ZoneTowerNebula;
 
-        public static bool CorrectDepth(ChangedNPC npc, Player player)
-        {
-            if (npc == null || player == null)
-                return false;
-
-            var underground = player.ZoneDirtLayerHeight || player.ZoneRockLayerHeight || player.ZoneUnderworldHeight;
-
-            switch(npc.spawnDepth)
-            {
-                case SpawnDepth.Everywhere:
-                    return true;
-                case SpawnDepth.Surface:
-                    return !underground;
-                case SpawnDepth.Cave:
-                    return underground;
-            }
-
-            return false;
-        }
-
         public static bool CanSpawnExtraStrong()
         {
             // Skeletron or others if you skipped him
@@ -1193,73 +1131,9 @@ namespace ChangedSpecialMod.Utilities
             return (!eventOngoing && !nearMeteor && !bossAlive);
         }
 
-        public static bool NoInvasionOrEvent()
-        {
-            return Main.invasionType == 0 && !(Main.CurrentFrameFlags.AnyActiveBossNPC && !NPC.LunarApocalypseIsUp);
-        }
-
         public static bool IsItWindy()
         {
             return Main.windSpeedCurrent < -0.4 || Main.windSpeedCurrent  > 0.4;
-        }
-
-        public static float GetWeatherSpawnChance(ElementType elementType)
-        {
-            var isRaining = Main.IsItRaining;
-            var isWindy = IsItWindy();
-
-            //if (elementType == ElementType.Water)
-            //    return isRaining ? 2 : 0.8f;
-
-            if (elementType == ElementType.Wind)
-                return isWindy ? 3 : 1; //4 : 1
-
-            //if (elementType == ElementType.Normal)
-            //    return (isRaining || isWindy) ? 0.8f : 1;
-
-            return 1;
-        }
-
-        /// <summary>
-        /// Used by strong monsters that can rarely spawn, or much more commonly when close or inside the world evil biome
-        /// </summary>
-        /// <param name="spawnInfo"></param>
-        /// <param name="npc"></param>
-        /// <param name="NPCType"></param>
-        /// <param name="crimson"></param>
-        /// <returns></returns>
-        public static float GetWorldEvilSpawnChance(NPCSpawnInfo spawnInfo, NPC npc, int NPCType, bool crimson = false)
-        {
-            if (!CanSpawn(SpawnRequirement.WolfKing) || NPC.AnyNPCs(NPCType))
-                return 0;
-
-            if (!CorrectDepth(npc.Changed(), spawnInfo.Player))
-                return 0;
-
-            var multiplier = 0.2f;
-            var multiplierRightEvilBiomeLow = 0.2f;
-            var multiplierRightEvilBiomeHigh = 0.4f;
-            var multiplierWrongEvilBiomeLow = 0.1f;
-            var multiplierWrongEvilBiomeHigh = 0.2f;
-
-            // If the player made an artificial evil biome that is normally not in the world and is now in both evil biomes
-            if (spawnInfo.Player.ZoneCorrupt && spawnInfo.Player.ZoneCrimson)
-                multiplier = multiplierRightEvilBiomeHigh;
-            // Corruption biome
-            else if (spawnInfo.Player.ZoneCorrupt)
-                multiplier = !crimson ? multiplierRightEvilBiomeHigh : multiplierWrongEvilBiomeHigh;
-            // Crimson biome
-            else if (spawnInfo.Player.ZoneCrimson)
-                multiplier = crimson ? multiplierRightEvilBiomeHigh : multiplierWrongEvilBiomeHigh;
-            // Corrupt world and not in an evil biome
-            else if (!WorldGen.crimson)
-                multiplier = !crimson ? multiplierRightEvilBiomeLow : multiplierWrongEvilBiomeLow;
-            // Crimson world and not in an evil biome
-            else
-                multiplier = crimson ? multiplierRightEvilBiomeLow : multiplierWrongEvilBiomeLow;
-
-            var changedNPC = npc.Changed();
-            return multiplier * GetSurfaceSpawnChance(spawnInfo, changedNPC, npc.type);
         }
 
         private static Tile GetTile(NPCSpawnInfo info)
@@ -1267,100 +1141,286 @@ namespace ChangedSpecialMod.Utilities
             return Framing.GetTileSafely(info.SpawnTileX, info.SpawnTileY);
         }
 
-        public static float GetFishSpawnChance(NPCSpawnInfo spawnInfo, ChangedNPC changedNPC, int NPCID)
+        // If the player is near an invasion
+        public static bool IsPlayerNearInvasion(Player player)
         {
-            var result = 0f;
+            if (Main.invasionType == InvasionID.None)
+                return false;
 
-            var commonCanSpawnChance = CommonCanSpawn(spawnInfo, changedNPC);
-            if (!commonCanSpawnChance)
-                return 0;
-
-            if (BiomeChecks.InChangedBiome(spawnInfo.Player))
+            if (player.active && Main.invasionType > 0 && Main.invasionDelay == 0 && Main.invasionSize > 0 && ((double)player.position.Y < Main.worldSurface * 16.0 + (double)NPC.sHeight || Main.remixWorld))
             {
-                result = 2.0f;
-                if (Main.IsItRaining && BiomeChecks.InChangedSurfaceBiome(spawnInfo.Player))
-                    result *= 2;
+                int num7 = 3000;
+                if ((double)player.position.X > Main.invasionX * 16.0 - (double)num7 && (double)player.position.X < Main.invasionX * 16.0 + (double)num7)
+                {
+                    return true;
+                }
+                else if (Main.invasionX >= (double)(Main.maxTilesX / 2 - 5) && Main.invasionX <= (double)(Main.maxTilesX / 2 + 5))
+                {
+                    for (int l = 0; l < Main.maxNPCs; l++)
+                    {
+                        if (Main.npc[l].townNPC && Math.Abs(player.position.X - Main.npc[l].Center.X) < (float)num7)
+                        {
+                            if (Main.rand.Next(3) != 0)
+                                return true;
+                        }
+                    }
+                }
             }
 
-            return result;
+            return false;
         }
 
-        public static float GetSurfaceSpawnChance(NPCSpawnInfo spawnInfo, ChangedNPC changedNPC, int NPCID)
+        public static bool IsOtherEventActive()
         {
-            var commonCanSpawnChance = CommonCanSpawn(spawnInfo, changedNPC);
-            if (!commonCanSpawnChance)
-                return 0;
-
-            var environmentSpawnChance = GetSurfaceEnvironmentSpawnChance(spawnInfo, changedNPC);
-            var weatherSpawnChance = GetWeatherSpawnChance(changedNPC.ElementType);
-            return environmentSpawnChance * weatherSpawnChance;
+            return Main.eclipse || Main.snowMoon || Main.pumpkinMoon;
         }
 
-        public static float GetUndergroundSpawnChance(NPCSpawnInfo spawnInfo, ChangedNPC npc, int NPCID)
+        public static bool IsGoodHeight(NPCSpawnInfo spawnInfo, NPC npc)
         {
-            var canSpawn = CanSpawn(npc.spawnRequirement);
-            if (!canSpawn)
-                return 0;
-
             var player = spawnInfo.Player;
-            var gooType = npc.GooType;
+            var changedNPC = npc.Changed();
+            var spawnLayer = changedNPC.spawnLayer;
+            if ((spawnLayer & SpawnLayer.Everywhere) != 0)
+                return true;
 
-            // Spawn tile checks
-            var tileType = GetTile(spawnInfo).TileType;
-            var spawnTileIsBlackLatexTile = tileType == ModContent.TileType<BlackLatexTile>();
-            var spawnTileIsWhiteLatexTile = tileType == ModContent.TileType<WhiteLatexTile>();
-            var spawnTileIsDryDirt = tileType == ModContent.TileType<DryDirt>();
+            var playerInSurfaceLayer = player.ZoneOverworldHeight;
+            var playerInDirtLayer = player.ZoneDirtLayerHeight;
+            var playerInCavernLayer = player.ZoneRockLayerHeight;
+
+            var canSpawnSurface = (spawnLayer & SpawnLayer.Surface) != 0;
+            var canSpawnDirt = (spawnLayer & SpawnLayer.Underground) != 0;
+            var canSpawnCavern = (spawnLayer & SpawnLayer.Cavern) != 0;
+
+            // Normal world
+            if (!Main.remixWorld)
+            {
+                if (canSpawnSurface && playerInSurfaceLayer)
+                    return true;
+                if (canSpawnDirt && playerInDirtLayer)
+                    return true;
+                if (canSpawnCavern && playerInCavernLayer)
+                    return true;
+            }
+
+            // Upside down world
+            else
+            {
+                if (canSpawnSurface && (playerInSurfaceLayer || playerInCavernLayer))
+                    return true;
+                if (canSpawnDirt && playerInCavernLayer)
+                    return true;
+                if (canSpawnCavern && playerInDirtLayer)
+                    return true;
+            }
+
+            return false;
+        }
+
+        public static float GetSpawnChance(NPCSpawnInfo spawnInfo, NPC npc)
+        {
+            var player = spawnInfo.Player;
+            var changedNPC = npc.Changed();
+            var gooType = changedNPC.GooType;
+
+            if (!CanSpawn(changedNPC.spawnRequirement))
+                return 0f;
+
+            var npcType = npc.type;
+            if (ChangedSets.NoDupes[npcType] && NPC.AnyNPCs(npcType))
+                return 0f;
+
+            if (ChangedSets.IsDrunk[npcType] && !IsDrunk(player))
+                return 0f;
+
+            var isBigWorm = npcType == ModContent.NPCType<PuroWormHead>();
+            if (isBigWorm && spawnInfo.Player.townNPCs > 0)
+                return 0f;
+
+            var spawnTile = GetTile(spawnInfo);
+            var spawnTileType = spawnTile.TileType;
+            var spawnWallType = spawnTile.WallType;
             var spawnTileIsWater = spawnInfo.Water;
-            var correctTileType = false;
 
-            // Player in Changed biome checks
-            var playerIsInBlackGooZone = BiomeChecks.InBlackLatexUndergroundBiome(player);
-            var playerIsInWhiteGooZone = BiomeChecks.InWhiteLatexUndergroundBiome(player);
-            var inBiome = false;
+            var IsBlackTileFromChanged = ChangedSets.ValidSpawnTileForBlackLatex[spawnTileType] && !ChangedSets.IsFromOtherMod[spawnTileType];
+            var IsWhiteTileFromChanged = ChangedSets.ValidSpawnTileForWhiteLatex[spawnTileType] && !ChangedSets.IsFromOtherMod[spawnTileType];
+            var IsBlackTileFromOtherMod = ChangedSets.ValidSpawnTileForBlackLatex[spawnTileType] && ChangedSets.IsFromOtherMod[spawnTileType];
+            var IsWhiteTileFromOtherMod = ChangedSets.ValidSpawnTileForWhiteLatex[spawnTileType] && ChangedSets.IsFromOtherMod[spawnTileType];
 
-            if (gooType == GooType.None)
+            // Ignore depth check if it is a black or white spawn tile from another mod
+            if (!(IsBlackTileFromOtherMod || IsWhiteTileFromOtherMod) && !IsGoodHeight(spawnInfo, npc))
+                return 0f;
+
+            var eventOngoing = IsOtherEventActive();
+            var playerNearInvasion = player.ZoneOldOneArmy || PillarZone(player) || IsPlayerNearInvasion(player);
+
+            if (eventOngoing || playerNearInvasion)
+                return 0f;
+
+            if (ChangedSets.IsUndergroundLabWall[spawnWallType])
+                return 0;
+
+            // Don't spawn fish outside water
+            if (changedNPC.IsFish && !spawnTileIsWater)
+                return 0;
+
+            var isRightTime = true;            
+            var spawnChance = 1;
+
+            // Flying enemies are much more common when it is windy
+            if (changedNPC.ElementType == ElementType.Wind)
+                spawnChance = IsItWindy() ? 3 : 1;
+
+            // Forest: German Shepherd, Raccoon, Ming Cat
+            if (npcType == ModContent.NPCType<GermanShepherd>() || npcType == ModContent.NPCType<Raccoon>() || npcType == ModContent.NPCType<MingCat>() || npcType == ModContent.NPCType<TabbyCat>())
             {
-                inBiome = playerIsInBlackGooZone || playerIsInWhiteGooZone;
-                correctTileType = spawnTileIsBlackLatexTile || spawnTileIsWhiteLatexTile || spawnTileIsDryDirt;
-            }
-            else if (gooType == GooType.Black)
-            {
-                inBiome = playerIsInBlackGooZone;
-                correctTileType = spawnTileIsBlackLatexTile;
-            }
-            else if (gooType == GooType.BlackOnly)
-            {
-                inBiome = playerIsInBlackGooZone;
-                correctTileType = spawnTileIsBlackLatexTile;
-            }
-            else if (gooType == GooType.White)
-            {
-                inBiome = playerIsInWhiteGooZone;
-                correctTileType = spawnTileIsWhiteLatexTile;
-            }
-            else if (gooType == GooType.WhiteOnly)
-            {
-                inBiome = playerIsInWhiteGooZone;
-                correctTileType = spawnTileIsWhiteLatexTile;
+                isRightTime = Main.IsItDay() || Main.remixWorld;
+                if (npcType == ModContent.NPCType<Raccoon>())
+                    isRightTime = !Main.IsItDay();
+
+                if (!isRightTime)
+                    return 0f;
+
+                var validTileTypes = new List<int>()
+                {
+                    TileID.Grass,
+                    ModContent.TileType<DryDirtGrassTile>()
+                };
+
+                if (validTileTypes.Contains(spawnTileType))
+                {
+                    // If the player is in a Changed biome, there is always a chance for him to spawn.
+                    // If not, don't spawn if there are 3 or more town npcs nearby
+                    if (BiomeChecks.InChangedBiome(player) || spawnInfo.Player.townNPCs < 3)
+                    {
+                        return spawnChance;
+                    }
+                }
+
+                return 0;
             }
 
-            // Custom check for fish
-            // It has to be in the water and inside the biome and doesn't have a reduced change to appear elsewhere
-            if (npc.IsFish)
+            // Ocean: Squid Dog, Squid Dog Cub
+            if (npcType == ModContent.NPCType<SquidDog>() || npcType == ModContent.NPCType<SquidDogCub>() || npcType == ModContent.NPCType<TigerShark>())
             {
-                if (inBiome && spawnTileIsWater)
-                    return 4.0f;//1
-                return 0.0f;
+                if (spawnInfo.Player.ZoneBeach && spawnTileIsWater)
+                    return 1f;
+                return 0;
             }
 
-            // Normal chance if inside biome
-            if (inBiome)
-                return 1.0f;
-            // Lower chance if standing at the edge or if one of the biome blocks is close
-            else if (correctTileType)
-                return 0.8f;
+            var typeFennec = ModContent.NPCType<Fennec>();
+            var typeFengYu = ModContent.NPCType<Lion>();
 
-            return 0.0f;
+            // Desert: Fennec, Feng Yu
+            if (npcType == typeFennec || npcType == typeFengYu)
+            {
+                var vanillaChance = spawnInfo.Player.ZoneDesert && spawnInfo.Player.townNPCs < 3 ? 0.2f : 0;
+                if (npcType == typeFengYu && !Main.hardMode)
+                    vanillaChance = 0f;
+                var changedChance = 0f;
+
+                // Player in Changed biome checks
+                var playerIsInBlackGooZone = player.InModBiome<BlackLatexSurfaceDesertBiome>();
+                var playerIsInWhiteGooZone = player.InModBiome<WhiteLatexSurfaceDesertBiome>();
+                var inBiome = false;
+
+                if (gooType == GooType.None)
+                    inBiome = playerIsInBlackGooZone || playerIsInWhiteGooZone;
+                else if (gooType == GooType.Black || gooType == GooType.BlackOnly)
+                    inBiome = playerIsInBlackGooZone;
+                else if (gooType == GooType.White || gooType == GooType.WhiteOnly)
+                    inBiome = playerIsInWhiteGooZone;
+
+                // Normal chance if inside biome
+                if (inBiome)
+                    changedChance = 1f;
+
+                return Math.Max(vanillaChance, changedChance);
+            }
+
+            // Snow: Snow Leopard
+            if (npcType == ModContent.NPCType<Snep>())
+            {
+                var correctTileType = TileID.Sets.IcesSnow[spawnTileType];
+                var vanillaChance = correctTileType && spawnInfo.Player.townNPCs < 3 ? 0.2f : 0;
+                if (npcType == typeFengYu && !Main.hardMode)
+                    vanillaChance = 0f;
+                var changedChance = 0f;
+
+                // Player in Changed biome checks
+                var playerIsInBlackGooZone = player.InModBiome<BlackLatexSurfaceSnowBiome>();
+                var playerIsInWhiteGooZone = player.InModBiome<WhiteLatexSurfaceSnowBiome>();
+                var inBiome = false;
+
+                if (gooType == GooType.None)
+                    inBiome = playerIsInBlackGooZone || playerIsInWhiteGooZone;
+                else if (gooType == GooType.Black || gooType == GooType.BlackOnly)
+                    inBiome = playerIsInBlackGooZone;
+                else if (gooType == GooType.White || gooType == GooType.WhiteOnly)
+                    inBiome = playerIsInWhiteGooZone;
+
+                // Normal chance if inside biome
+                if (inBiome)
+                    changedChance = 1f;
+
+                return Math.Max(vanillaChance, changedChance);
+            }
+
+            // Crimson: Bloodstripe
+            if (npcType == ModContent.NPCType<Bloodstripe>())
+            {
+                if (TileID.Sets.CrimsonCountCollection.Contains(spawnTileType))
+                    return 1;
+                return 0;
+            }
+
+            // Corruption: Purrpurr
+            if (npcType == ModContent.NPCType<Purrpurr>())
+            {
+                if (TileID.Sets.CorruptCountCollection.Contains(spawnTileType))
+                    return 1;
+                return 0;
+            }
+
+            // Normal black latex
+            if (gooType == GooType.Black || gooType == GooType.BlackOnly)
+            {
+                // Can spawn anywhere if inside biome
+                if (BiomeChecks.InBlackLatexBiome(player) || BiomeChecks.InCityRuinsBiome(player))
+                    return spawnChance;
+                // Reduced chance to spawn in other mod biomes or their blocks them appearing much
+                // more often than the NPCs of those mods
+                if (ChangedSets.CanSpawnInOtherMods[npcType] && (BiomeChecks.InOtherModBlackBiome(spawnInfo) || IsBlackTileFromOtherMod))
+                    return 0.8f;
+                // Reduced chance to spawn on biome block if outside the biome
+                if (IsBlackTileFromChanged)
+                    return 0.8f * spawnChance;
+                return 0;
+            }
+
+            // Normal white latex
+            if (gooType == GooType.White || gooType == GooType.WhiteOnly)
+            {
+                // Can spawn anywhere if inside biome
+                if (BiomeChecks.InWhiteLatexBiome(player) || BiomeChecks.InCityRuinsBiome(player))
+                    return spawnChance;
+                // Reduced chance to spawn in other mod biomes or their blocks them appearing much
+                // more often than the NPCs of those mods
+                if (ChangedSets.CanSpawnInOtherMods[npcType] && (BiomeChecks.InOtherModWhiteBiome(spawnInfo) || IsBlackTileFromOtherMod))
+                    return 0.8f;
+                // Reduced chance to spawn on biome block if outside the biome
+                if (IsWhiteTileFromChanged)
+                    return 0.8f * spawnChance;
+                return 0;
+            }
+
+            // Normal latex with type none
+            if (BiomeChecks.InChangedBiome(player))
+                return spawnChance;
+            if (ChangedSets.ValidSpawnTileForBlackLatex[spawnTileType] ||
+                ChangedSets.ValidSpawnTileForWhiteLatex[spawnTileType])
+                return 0.8f * spawnChance;
+
+            return 0;
         }
 
         public static bool CommonCanSpawn(NPCSpawnInfo spawnInfo, ChangedNPC npc)
@@ -1372,8 +1432,8 @@ namespace ChangedSpecialMod.Utilities
             if (!canSpawn)
                 return false;
 
-            if (!CorrectDepth(npc, player))
-                return false;
+            //if (!CorrectDepth(npc, player))
+            //    return false;
 
             var underground = player.ZoneDirtLayerHeight || player.ZoneRockLayerHeight || player.ZoneUnderworldHeight;
             var eventOngoing = (Main.eclipse || Main.snowMoon || Main.pumpkinMoon || Main.invasionType != InvasionID.None || player.ZoneOldOneArmy || PillarZone(player));
@@ -1387,17 +1447,7 @@ namespace ChangedSpecialMod.Utilities
             var wallType = tile.WallType;
             var spawnTileIsWater = spawnInfo.Water;
 
-            var labWalls = new List<int>
-            {
-                ModContent.WallType<LabWall>(),
-                ModContent.WallType<LabCrystalRoomWall>(),
-                ModContent.WallType<LabLibraryRoomWall>(),
-                ModContent.WallType<LabVentsRoomWall>(),
-                ModContent.WallType<LabGasRoomWall>(),
-                ModContent.WallType<LabWaterRoomWall>(),
-            };
-
-            if (labWalls.Contains(wallType))
+            if (ChangedSets.IsUndergroundLabWall[wallType])
                 return false;
 
             // Don't spawn in water if it is not a fish or water type 
@@ -1423,34 +1473,6 @@ namespace ChangedSpecialMod.Utilities
             // Player in Changed biome checks
             var playerIsInBlackGooZone = player.InModBiome<BlackLatexSurfaceDesertBiome>();
             var playerIsInWhiteGooZone = player.InModBiome<WhiteLatexSurfaceDesertBiome>();
-            var inBiome = false;
-
-            if (gooType == GooType.None)
-                inBiome = playerIsInBlackGooZone || playerIsInWhiteGooZone;
-            else if (gooType == GooType.Black || gooType == GooType.BlackOnly)
-                inBiome = playerIsInBlackGooZone;
-            else if (gooType == GooType.White || gooType == GooType.WhiteOnly)
-                inBiome = playerIsInWhiteGooZone;
-
-            // Normal chance if inside biome
-            if (inBiome)
-                return 1;
-
-            return 0;
-        }
-
-        public static float GetSnowSpawnChance(NPCSpawnInfo spawnInfo, ChangedNPC npc)
-        {
-            var commonCanSpawnChance = CommonCanSpawn(spawnInfo, npc);
-            if (!commonCanSpawnChance)
-                return 0;
-
-            var player = spawnInfo.Player;
-            var gooType = npc.GooType;
-
-            // Player in Changed biome checks
-            var playerIsInBlackGooZone = player.InModBiome<BlackLatexSurfaceSnowBiome>();
-            var playerIsInWhiteGooZone = player.InModBiome<WhiteLatexSurfaceSnowBiome>();
             var inBiome = false;
 
             if (gooType == GooType.None)
@@ -2541,18 +2563,6 @@ namespace ChangedSpecialMod.Utilities
 
             if (Main.netMode == NetmodeID.Server)
                 NetMessage.SendData(MessageID.SyncNPC, number: npc.whoAmI);
-        }
-
-        // Converts a string like 'lava shark' to 'LavaShark'
-        public static string ToPascalCase(string input)
-        {
-            if (string.IsNullOrWhiteSpace(input))
-                return null;
-
-            return string.Concat(
-                input.Split(new[] { ' ', '_', '-', '\t' }, StringSplitOptions.RemoveEmptyEntries)
-                     .Select(word => char.ToUpperInvariant(word[0]) + word.Substring(1).ToLowerInvariant())
-            );
         }
     }
 }

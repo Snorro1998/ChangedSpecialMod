@@ -66,6 +66,8 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
         // Tiles
         public List<int> tilesAvoidedByWorldGen = new List<int>();
         public List<int> tilesBiome = new List<int>();
+        public List<int> tilesBlackSpawn = new List<int>();
+        public List<int> tilesWhiteSpawn = new List<int>();
 
         // Items
         public Dictionary<string, ExternalModItem> items = new Dictionary<string, ExternalModItem>();
@@ -73,6 +75,8 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
         // IDs
         public Dictionary<string, int> tileTypes = new Dictionary<string, int>();
         public Dictionary<string, int> townNPCIds = new Dictionary<string, int>();
+        public Dictionary<string, int> NPCIds = new Dictionary<string, int>();
+        public Dictionary<string, int> projectileTypes = new Dictionary<string, int>();
 
         public DownedBossObjectList bossProgressionList;
 
@@ -104,8 +108,37 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
         public virtual void AddItemsFruit() { }
         public virtual void AddItemsHerb() { }
         public virtual void AddItemsSeed() { }
+        public virtual void AddChatKeywords() { }
 
-        public void AddTileType(string name, bool avoidedByWorldGen = false, bool biome = false)
+        public int GetTileType(string tileName)
+        {
+            if (tileTypes.ContainsKey(tileName))
+                return tileTypes[tileName];
+            return -1;
+        }
+
+        public bool PlayerHasProjectile(Player player, string projectileName, int? ai1 = null)
+        {
+            var projectileID = -1;
+            if (projectileTypes != null && projectileTypes.ContainsKey(projectileName))
+                projectileID = projectileTypes[projectileName];
+            
+            if (projectileID == -1)
+                return false;
+
+            var projectiles = Main.projectile.Where(x => x.active && x.type == projectileID && x.owner == player.whoAmI).ToList();
+            
+            if (projectiles.Any())
+            {
+                if (ai1 != null)
+                    return projectiles.Any(x => x.ai[1] == ai1);
+                return true;
+            }
+
+            return false;
+        }
+
+        public void AddTileType(string name, bool avoidedByWorldGen = false, bool isBiomeTile = false, bool blackSpawn = false, bool whiteSpawn = false)
         {
             if (tileTypes == null)
                 tileTypes = new Dictionary<string, int>();
@@ -115,12 +148,17 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
 
             if (mod.TryFind(name, out ModTile modTile))
             {
-                var itemType = modTile.Type;
-                tileTypes.Add(name, itemType);
+                var tileType = modTile.Type;
+                tileTypes.Add(name, tileType);
+                ChangedSets.IsFromOtherMod[tileType] = true;
                 if (avoidedByWorldGen)
-                    tilesAvoidedByWorldGen.Add(itemType);
-                if (biome)
-                    tilesBiome.Add(itemType);
+                    tilesAvoidedByWorldGen.Add(tileType);
+                if (isBiomeTile)
+                    tilesBiome.Add(tileType);
+                if (blackSpawn)
+                    ChangedSets.ValidSpawnTileForBlackLatex[tileType] = true;
+                if (whiteSpawn)
+                    ChangedSets.ValidSpawnTileForWhiteLatex[tileType] = true;
             }
         }
 
@@ -136,6 +174,38 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
             {
                 var npcType = modNPC.Type;
                 townNPCIds.Add(localizationName, npcType);
+            }
+        }
+
+        public void AddNPC(string internalName, string localizationName)
+        {
+            if (NPCIds == null)
+                NPCIds = new Dictionary<string, int>();
+
+            if (mod == null || NPCIds.ContainsKey(internalName))
+                return;
+
+            if (mod.TryFind(internalName, out ModNPC modNPC))
+            {
+                var npcType = modNPC.Type;
+                NPCIds.Add(localizationName, npcType);
+                ModSupportSystem.BlackNPCFromOtherMods.Add(npcType);
+                ChangedSets.BlackFromOtherMod[npcType] = true;
+            }
+        }
+
+        public void AddProjectile(string name)
+        {
+            if (projectileTypes == null)
+                projectileTypes = new Dictionary<string, int>();
+
+            if (mod == null || projectileTypes.ContainsKey(name))
+                return;
+
+            if (mod.TryFind(name, out ModProjectile modProjectile))
+            {
+                var projectileType = modProjectile.Type;
+                projectileTypes.Add(name, projectileType);
             }
         }
 

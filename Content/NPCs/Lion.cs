@@ -1,3 +1,4 @@
+using ChangedSpecialMod.Common;
 using ChangedSpecialMod.Content.Items.Placeable.Banners;
 using ChangedSpecialMod.Content.Items.Placeable.Furniture;
 using ChangedSpecialMod.Content.NPCs.AIStyles;
@@ -19,6 +20,7 @@ namespace ChangedSpecialMod.Content.NPCs
         public override void SetStaticDefaults() 
         {
 			Main.npcFrameCount[Type] = 4;
+            ChangedSets.NoDupes[Type] = true;
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
                 Velocity = 1f,
@@ -79,16 +81,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            var changedNPC = NPC.Changed();
-            if (!ChangedUtils.CommonCanSpawn(spawnInfo, changedNPC))
-                return 0f;
-
-            if (NPC.AnyNPCs(ModContent.NPCType<Lion>()))
-                return 0;
-
-            var vanillaChance = (spawnInfo.Player.ZoneDesert && Main.hardMode && spawnInfo.Player.townNPCs < 3) ? 0.2f : 0;
-            var changedChance = ChangedUtils.GetDesertSpawnChance(spawnInfo, changedNPC);
-            return Math.Max(vanillaChance, changedChance);
+            return ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

@@ -167,4 +167,84 @@ ChangedSpecialModClientConfig: {
 		Label: 短い音楽
 		Tooltip: スライム地帯では、短く反復的な音楽が流れるようにする。
 	}
+
+	LoudFartGunSound: {
+		// Label: Loud Fart Gun Sound
+		// Tooltip: ""
+	}
+}
+
+WorldGenerationConfig: {
+	DisplayName: ワールド生成
+
+	Headers: {
+		WorldGenerationSteps: "[c/ffeb6e:ワールド生成のステップ]"
+		WorldGeneration: "[c/ffeb6e:ワールド生成]"
+	}
+
+	WorldGenStepSurfaceLabs: {
+		Label: 研究所
+		Tooltip: もし研究所を地表に建設すべきだとしたら。
+	}
+
+	WorldGenStepLatexCaves: {
+		Label: スライムの洞窟
+		Tooltip: もし地下にスライムの洞窟が生成されるとしたら。
+	}
+
+	WorldGenStepOrangeShrine: {
+		Label: オレンジの祠
+		Tooltip: もしオレンジの祠を地下に建設するとしたら。
+	}
+
+	WorldGenStepUndergroundLab: {
+		Label: 地下研究所
+		Tooltip: もし地下研究所が建設されるとしたら。
+	}
+
+	ForceLastGenerationPass: {
+		Label: ワールド生成が最後に実行されるように強制する
+		Tooltip:
+			'''
+			ワールド生成を他のすべてのMODの処理が終わった後に行うように設定します。 
+			これにより、バイオームや構造物の重複といった問題が解消される可能性があります（ただし、必ず解消されるとは限りません）。 
+			このオプションを有効にすると、ワールド生成の最終段階で処理がしばらく停止したような状態になります。
+			[c/ff0000:警告] 必要な場合にのみ有効にしてください！
+			'''
+	}
+
+	CustomWorldNames: {
+		Label: 新しい世界名
+		Tooltip: 新しく作成された世界には、追加の名前が付くことがある。
+	}
+
+	NumberOfLabs: {
+		Label: 研究室の数
+		Tooltip:
+			'''
+			半球あたりの研究所の数。
+			デフォルト値の1を設定すると、小規模および中規模のワールドには1つの研究所が、大規模なワールドには2つの研究所が生成されます。
+			[c/ff0000:警告]：小さなワールドで大きな値を設定すると、ゲームがクラッシュする可能性があります。
+			'''
+	}
+
+	MaximumFloors: {
+		Label: 階数
+		Tooltip: 研究施設が持つことのできる階数の最大値。
+	}
+
+	MaximumRoomsHorizontal: {
+		Label: 水平方向の最大部屋数
+		Tooltip: 研究室が水平方向に持つことのできる部屋の最大数。
+	}
+
+	LatexSpread: {
+		Label: スライムが広がる
+		Tooltip: ハードモードにおいて、スライムが他のブロックに広がる可能性がある場合。
+	}
+
+	LatexSpreadChance: {
+		Label: スライムが広がる確率
+		Tooltip: ハードモードにおいて、スライムが他のブロックに広がる確率は1/Xである。
+	}
 }

@@ -1,4 +1,5 @@
-﻿using ChangedSpecialMod.Common.Systems;
+﻿using ChangedSpecialMod.Common;
+using ChangedSpecialMod.Common.Systems;
 using ChangedSpecialMod.Content.Biomes;
 using ChangedSpecialMod.Utilities;
 using Microsoft.Xna.Framework;
@@ -22,6 +23,7 @@ namespace ChangedSpecialMod.Content.NPCs.Drunk
 
         public override void SetStaticDefaults()
         {
+            ChangedSets.IsDrunk[Type] = true;
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
                 Velocity = 1f,
@@ -56,7 +58,7 @@ namespace ChangedSpecialMod.Content.NPCs.Drunk
             changedNPC.DefaultHitEffect = true;
             changedNPC.HitEffectScale = 3;
             changedNPC.RemoveAllHats();
-            changedNPC.spawnDepth = SpawnDepth.Everywhere;
+            changedNPC.spawnLayer = SpawnLayer.Everywhere;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -69,10 +71,7 @@ namespace ChangedSpecialMod.Content.NPCs.Drunk
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            if (spawnInfo.Player.townNPCs > 0 || !ChangedUtils.IsDrunk(spawnInfo.Player))
-                return 0;
-            var changedNPC = NPC.Changed();
-            return ChangedUtils.GetSurfaceSpawnChance(spawnInfo, changedNPC, NPC.type);
+            return ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         public override void Init()
@@ -202,6 +201,7 @@ namespace ChangedSpecialMod.Content.NPCs.Drunk
         public override string Texture => "ChangedSpecialMod/Content/NPCs/Drunk/PuroWormBody";
         public override void SetStaticDefaults()
         {
+            ChangedSets.IsDrunk[Type] = true;
             ChangedUtils.HideFromBestiary(this);
             NPCID.Sets.RespawnEnemyID[Type] = ModContent.NPCType<PuroWormHead>();
         }
@@ -247,6 +247,7 @@ namespace ChangedSpecialMod.Content.NPCs.Drunk
         public override string Texture => "ChangedSpecialMod/Content/NPCs/Drunk/PuroWormTail";
         public override void SetStaticDefaults()
         {
+            ChangedSets.IsDrunk[Type] = true;
             ChangedUtils.HideFromBestiary(this);
             NPCID.Sets.RespawnEnemyID[Type] = ModContent.NPCType<PuroWormHead>();
         }

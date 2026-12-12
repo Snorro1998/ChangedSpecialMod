@@ -20,7 +20,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Text.RegularExpressions;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -69,11 +68,16 @@ namespace ChangedSpecialMod.Content.NPCs
         Hardmode
     }
 
-    public enum SpawnDepth
+    [Flags]
+    public enum SpawnLayer
     {
-        Everywhere,
-        Surface,
-        Cave,
+        None = 0,
+        Sky = 1,
+        Surface = 2,
+        Underground = 4,
+        Cavern = 8,
+        Hell = 16,
+        Everywhere = 32
     }
 
     public enum HatType
@@ -239,9 +243,9 @@ namespace ChangedSpecialMod.Content.NPCs
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Orange>(), 50));
 
                 if (GooType == GooType.Black)
-                    npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<BlackGoo>(), 4));
+                    npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<BlackGoo>(), 2, 1, 2));
                 else if (GooType == GooType.White)
-                    npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WhiteGoo>(), 4));
+                    npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WhiteGoo>(), 2, 1, 2));
             }
         }
 
@@ -254,7 +258,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
             var changedNPC = npc.Changed();
             if (changedNPC.GooType != GooType.Invalid)
-                dropChance = 500;
+                dropChance = 400;
 
             if (Main.netMode != NetmodeID.MultiplayerClient && !npc.boss &&
                 Main.rand.NextBool(dropChance) && puroPresent && !isCritter)
@@ -325,7 +329,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         // Spawn params
         public SpawnRequirement spawnRequirement = SpawnRequirement.None;
-        public SpawnDepth spawnDepth = SpawnDepth.Surface;
+        public SpawnLayer spawnLayer = SpawnLayer.Surface;
 
         public override bool InstancePerEntity => true;
 
@@ -333,7 +337,7 @@ namespace ChangedSpecialMod.Content.NPCs
         public override void SetDefaults(NPC entity)
         {
             base.SetDefaults(entity);
-            if (ModSupportSystem.IsModActive("ModLiquidLib"))
+            if (ModSupportSystem.IsModActive(ModTitles.ModLiquidLib))
                 SetupModLiquidMovementSpeed(entity);
         }
 
@@ -346,12 +350,23 @@ namespace ChangedSpecialMod.Content.NPCs
             if (changedNPC == null || modLiquidNPC == null)
                 return;
 
+            var blackID = LiquidLoader.LiquidType<BlackLatexLiquid>();
+            var whiteID = LiquidLoader.LiquidType<WhiteLatexLiquid>();
+
+            // White Tail is not slowed down and also doesn't receive a speed boost
+            if (entity.type == ModContent.NPCType<WhiteTail>())
+            {
+                modLiquidNPC.moddedLiquidMovementSpeed[blackID - LiquidID.Count] = 1f;
+                modLiquidNPC.moddedLiquidMovementSpeed[whiteID - LiquidID.Count] = 1f;
+                return;
+            }
+
             var liquidID = -1;
 
             if (changedNPC.GooType == GooType.Black)
-                liquidID = LiquidLoader.LiquidType<BlackLatexLiquid>();
+                liquidID = blackID;
             else if (changedNPC.GooType == GooType.White)
-                liquidID = LiquidLoader.LiquidType<WhiteLatexLiquid>();
+                liquidID = whiteID;
 
             if (liquidID != -1)
                 modLiquidNPC.moddedLiquidMovementSpeed[liquidID - LiquidID.Count] = 1.5f;
@@ -384,8 +399,20 @@ namespace ChangedSpecialMod.Content.NPCs
             if (BiomeChecks.InChangedBiome(spawnInfo.Player) && ChangedUtils.ShouldDisableVanillaSpawn(spawnInfo.Player))
             {
                 pool[0] = 0f;
+
+                if (BiomeChecks.InBlackLatexBiome(spawnInfo.Player))
+                {
+                    foreach (var npcType in ModSupportSystem.BlackNPCFromOtherMods)
+                    {
+                        if (ChangedSets.BlackFromOtherMod[npcType])
+                        {
+                            pool[npcType] = 1;
+                        }
+                    }
+                }
             }
         }
+
         public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
         {
             var position = player.Center.ToTileCoordinates();
@@ -393,17 +420,9 @@ namespace ChangedSpecialMod.Content.NPCs
             var tileLeft = Framing.GetTileSafely(position.X - 1, position.Y);
             var tileRight = Framing.GetTileSafely(position.X + 1, position.Y);
 
-            var labWalls = new List<int>
-            {
-                ModContent.WallType<LabWall>(),
-                ModContent.WallType<LabCrystalRoomWall>(),
-                ModContent.WallType<LabLibraryRoomWall>(),
-                ModContent.WallType<LabVentsRoomWall>(),
-                ModContent.WallType<LabGasRoomWall>(),
-                ModContent.WallType<LabWaterRoomWall>(),
-            };
-
-            if (labWalls.Contains(tile.WallType) || labWalls.Contains(tileLeft.WallType) || labWalls.Contains(tileRight.WallType))
+            if (ChangedSets.IsUndergroundLabWall[tile.WallType] || 
+                ChangedSets.IsUndergroundLabWall[tileLeft.WallType] ||
+                ChangedSets.IsUndergroundLabWall[tileRight.WallType])
             {
                 spawnRate = 0;
                 maxSpawns = 0;
@@ -671,7 +690,7 @@ namespace ChangedSpecialMod.Content.NPCs
                 return;
 
             var npcIdentifier = npcIdentifiers[npc.type];
-            var keywords = GetChatKeyWords();
+            var keywords = GetChatKeyWords(npc);
 
             var transfur = changedPlayer.TransfurTypeCurrent;
             string tmpChat = null;
@@ -796,15 +815,6 @@ namespace ChangedSpecialMod.Content.NPCs
             return npcIdentifiers;
         }
 
-
-        public static string RemoveColorTag(string text)
-        {
-            if (string.IsNullOrEmpty(text))
-                return text;
-
-            return Regex.Replace(text, @"\[c/[0-9A-Fa-f]{6}:(.*?)\]", "$1");
-        }
-
         public static string RemovePrefix(string name)
         {
             if (string.IsNullOrEmpty(name))
@@ -831,7 +841,7 @@ namespace ChangedSpecialMod.Content.NPCs
                 return null;
 
             // Remove color tag so the text doesn't appear in a different color
-            name = RemoveColorTag(name);
+            name = StringUtils.RemoveColorTag(name);
             name = name.ToLower();
             name = RemovePrefix(name);
             name = name.Trim();
@@ -869,7 +879,7 @@ namespace ChangedSpecialMod.Content.NPCs
                     break;
             }
 
-            var localizationName = ChangedUtils.ToPascalCase(name);
+            var localizationName = StringUtils.ToPascalCase(name);
             if (localizationName != null)
             {
                 var categories = new List<string>()
@@ -972,405 +982,9 @@ namespace ChangedSpecialMod.Content.NPCs
             }
         }
 
-        public Dictionary<string, string> GetChatKeyWords()
+        public Dictionary<string, string> GetChatKeyWords(NPC npc)
         {
-            var keyWords = new Dictionary<string, string>() { };
-
-            try
-            {
-                var npcIdentifiers = ModSupportSystem.NPCIdentifiers;
-
-                // It is a bit silly to call this with the condition to true, but
-                // there was once a bug that the chatbox would not appear, because
-                // it tried to insert a duplicate key, making it crash
-                // That was a serious bug and I don't want it to happen again
-                void AddIf(bool condition, string key, string value = "")
-                {
-                    if (condition && !keyWords.ContainsKey(key))
-                        keyWords.Add(key, value);
-                }
-
-                // Check which NPCs on the list are present and add keywords for them
-                var npcIDs = npcIdentifiers.Keys.ToList();
-                foreach (var npcID in npcIDs)
-                {
-                    var npcIndex = NPC.FindFirstNPC(npcID);
-                    if (npcIndex != -1)
-                    {
-                        var npcIdentifier = npcIdentifiers[npcID];
-                        var tmpNPC = Main.npc[npcIndex];
-                        AddIf(true, $"Name{npcIdentifier}", tmpNPC.GivenName);
-                        AddIf(true, $"{npcIdentifier}Present", string.Empty);
-                    }
-                }
-
-                // Get vanilla and mod bosses slain
-                var bossProgressionLists = BossProgressionSystem.bossProgressionLists;
-                if (bossProgressionLists != null && bossProgressionLists.Count > 0)
-                {
-                    // Old. It only has Vanilla and Changed bosses now
-                    foreach (var bossList in BossProgressionSystem.bossProgressionLists)
-                    {
-                        var prefix = bossList.modName != null && bossList.modName != "Terraria" ? $"Mod{bossList.modName}" : string.Empty;
-                        var bosses = bossList.bosses;
-                        if (bosses != null && bosses.Count > 0)
-                        {
-                            var bossesDowned = bosses.Where(x => x.downed).ToList();
-                            foreach (var boss in bossesDowned)
-                            {
-                                if (!string.IsNullOrEmpty(boss.bossName))
-                                    AddIf(true, $"{prefix}Downed{boss.bossName}");
-                            }
-                            var bossesNotDowned = bosses.Where(x => !x.downed).ToList();
-                        }
-                    }
-                }
-
-                var externalMods = ModSupportSystem.externalMods;
-                if (externalMods != null && externalMods.Count > 0)
-                {
-                    foreach (var mod in ModSupportSystem.externalMods)
-                    {
-                        if (mod == null)
-                            continue;
-
-                        var bossList = mod.bossProgressionList;
-                        if (bossList == null)
-                            continue;
-
-                        var prefix = bossList.modName != null && bossList.modName != "Terraria" ? $"Mod{bossList.modName}" : string.Empty;
-                        var bosses = bossList.bosses;
-                        if (bosses != null && bosses.Count > 0)
-                        {
-                            var bossesDowned = bosses.Where(x => x.downed).ToList();
-                            foreach (var boss in bossesDowned)
-                            {
-                                if (!string.IsNullOrEmpty(boss.bossName))
-                                    AddIf(true, $"{prefix}Downed{boss.bossName}");
-                            }
-                            var bossesNotDowned = bosses.Where(x => !x.downed).ToList();
-                        }
-                    }
-                }
-
-                if (GameSupportSystem.games != null && GameSupportSystem.games.Count > 0)
-                {
-                    var gamesFactory = new List<string>();
-                    var gamesFarming = new List<string>();
-                    var gamesHorror = new List<string>();
-                    var gamesParty = new List<string>();
-
-                    var namesFactory = new List<string>()
-                    {
-                        "Factorio",
-                        "Satisfactory"
-                    };
-
-                    var namesFarming = new List<string>()
-                    {
-                        "Farming Simulator",
-                        "Fields of Mistria",
-                        "Stardew Valley"
-                    };
-
-                    var namesHorror = new List<string>()
-                    {
-                        "Slender Man",
-                        "Five Nights at Freddy's",
-                        "Hello Neighbor",
-                        "Poppy Playtime",
-                        "Garten of Banban"
-                    };
-
-                    var namesParty = new List<string>()
-                    {
-                        "Jackbox",
-                        "Among Us"
-                    };
-
-                    foreach (var game in GameSupportSystem.games)
-                    {
-                        if (namesFactory.Contains(game))
-                            gamesFactory.Add(game);
-                        else if (namesFarming.Contains(game))
-                            gamesFarming.Add(game);
-                        else if (namesHorror.Contains(game))
-                            gamesHorror.Add(game);
-                        else if (namesParty.Contains(game))
-                            gamesParty.Add(game);
-
-                        // Remove spaces and other characters from the name
-                        var gameName = Regex.Replace(game, @"[^a-zA-Z0-9]", "");
-                        AddIf(true, $"HasGame{gameName}");
-                    }
-
-                    if (gamesFactory.Count > 0)
-                        AddIf(true, $"GameNameFactory", Utils.SelectRandom(Main.rand, gamesFactory.Distinct().ToArray()));
-                    if (gamesFarming.Count > 0)
-                        AddIf(true, $"GameNameFarming", Utils.SelectRandom(Main.rand, gamesFarming.Distinct().ToArray()));
-                    if (gamesHorror.Count > 0)
-                        AddIf(true, $"GameNameHorror", Utils.SelectRandom(Main.rand, gamesFarming.Distinct().ToArray()));
-                    if (gamesParty.Count > 0)
-                        AddIf(true, $"GameNameParty", Utils.SelectRandom(Main.rand, gamesParty.Distinct().ToArray()));
-                }
-
-                // Dr K can talk about the underground lab (TeoChrome)
-                if (ModSupportSystem.IsModActive("Redemption"))
-                    AddIf(true, "ModRedemption", string.Empty);
-
-                // If you play with Rocket's Summons mod (previously called Puro Summon), check which summon the player has
-                var modPuroCompanion = ModSupportSystem.GetModSupportData("PuroCompanion") as ModSupportPuroSummon;
-                if (modPuroCompanion != null)
-                {
-                    // Player has Puro as a companion
-                    // Puro can say things like: I didn't know I had a twin brother
-                    AddIf(modPuroCompanion.PlayerHasPuroSummon(Main.LocalPlayer), "PuroCompanionModPlayerHasPuro", string.Empty);
-                    AddIf(modPuroCompanion.PlayerHasLoonaSummon(Main.LocalPlayer), "PuroCompanionModPlayerHasLoona", string.Empty);
-                }
-
-                // If playing with TerraGuardian, get the names of all companions in the world.
-                var tgSystem = ModSupportSystem.GetModSupportData("terraguardians") as ModSupportTerraGuardian;
-                if (tgSystem != null)
-                {
-                    AddIf(true, "ModTG", string.Empty);
-
-                    var companions = tgSystem.GetAllTerraGuardians();
-                    var companionsInParty = companions.Where(x => x.inPlayerParty).ToList();
-                    var companionsCanTalkAbout = companions.Where(x => x.inPlayerParty || x.hasBeenMet).ToList();
-
-                    if (companionsInParty.Count() > 0)
-                    {
-                        AddIf(true, $"PlayerHasTerraGuardian", string.Empty);
-                        var nCompanionsInParty = companionsInParty.Count();
-                        var furries = companionsInParty.Where(x => x.IsFurry());
-                        var nFurries = furries.Count();
-
-                        var bigFurries = furries.Where(x => x.IsNormalSized());
-                        var bigFurryMen = bigFurries.Where(x => x.male);
-                        var bigFurryWomen = bigFurries.Where(x => !x.male);
-
-                        var nBigFurries = bigFurries.Count();
-                        var nBigFurryMen = bigFurryMen.Count();
-                        var nBigFurryWomen = bigFurryWomen.Count();
-
-                        var smallFurries = furries.Where(x => x.IsSmall());
-                        var smallFurryMen = smallFurries.Where(x => x.male);
-                        var smallFurryWomen = smallFurries.Where(x => !x.male);
-
-                        var nSmallFurries = smallFurries.Count();
-                        var nSmallFurryMen = smallFurryMen.Count();
-                        var nSmallFurryWomen = smallFurryWomen.Count();
-
-                        // Dr K can tease you by saying: You like (big) furries, dont you?
-                        if (nFurries > 2)
-                        {
-                            // Big furries
-                            if (nBigFurries >= nSmallFurries)
-                            {
-                                if (nBigFurryMen >= 2 * nBigFurryWomen && nBigFurryMen > 2)
-                                    AddIf(true, "PlayerPartyBigFurryMen", string.Empty);
-                                else if (nBigFurryWomen >= 2 * nBigFurryMen && nBigFurryWomen > 2)
-                                    AddIf(true, "PlayerPartyBigFurryWomen", string.Empty);
-                                else
-                                    AddIf(true, "PlayerPartyBigFurries", string.Empty);
-                            }
-                            // Small furries
-                            else
-                            {
-                                if (nSmallFurryMen >= 2 * nSmallFurryWomen && nSmallFurryMen > 2)
-                                    AddIf(true, "PlayerPartySmallFurryMen", string.Empty);
-                                else if (nSmallFurryWomen >= 2 * nSmallFurryMen && nSmallFurryWomen > 2)
-                                    AddIf(true, "PlayerPartySmallFurryWomen", string.Empty);
-                                else
-                                    AddIf(true, "PlayerPartySmallFurries", string.Empty);
-
-                                if (nSmallFurries == nFurries)
-                                    AddIf(true, "PlayerPartyAllShrunkenFurries", string.Empty);
-                            }
-                        }
-                    }
-
-                    if (companionsCanTalkAbout.Count > 0)
-                    {
-                        foreach (var companion in companionsCanTalkAbout)
-                        {
-                            var companionName = companion.name;
-                            var companionNickName = companion.nickname;
-
-                            if (companion.IsFurry())
-                            {
-                                var macroFurryMan = companion.IsMacro() && companion.male;
-                                var macroFurryWoman = companion.IsMacro() && !companion.male;
-
-                                AddIf(macroFurryMan, "MacroFurryManPresent", string.Empty);
-                                AddIf(macroFurryWoman, "MacroFurryWomanPresent", string.Empty);
-                                AddIf(macroFurryMan || macroFurryWoman, "MacroTerraGuardianName", companionNickName);
-                            }
-
-                            AddIf(true, $"TerraGuardian{companionName}Present", string.Empty);
-                            AddIf(true, $"TerraGuardian{companionName}Name", companionNickName);
-                        }
-                    }
-                }
-
-                // Bosses slain
-                if (DownedBossSystem.DownedBehemoth)
-                    AddIf(true, "Behemoth", string.Empty);
-
-                var player = Main.LocalPlayer;
-                if (player != null)
-                {
-                    // Check if playing with any race from MrPlagues mod, or a race mod dependant from it.
-                    // If so, call the player by the race name, instead of 'human'
-                    var raceName = GetMrPlaguesRaceDisplayName(player);
-                    if (raceName == null)
-                        raceName = Language.GetTextValue("Mods.ChangedSpecialMod.Races.Other.Human");
-                    AddIf(true, "PlayerRace", raceName);
-
-                    var changedPlayer = player.ChangedPlayer();
-                    AddIf(true, "NamePlayer", player.name);
-
-                    var hasNormalBook = player.HasItem(ItemID.Book);
-                    var hasBookOfSkulls = player.HasItem(ItemID.BookofSkulls);
-                    var hasWaterBolt = player.HasItem(ItemID.WaterBolt);
-                    var hasDemonScythe = player.HasItem(ItemID.DemonScythe);
-
-                    var hasCrystalStorm = player.HasItem(ItemID.CrystalStorm);
-                    var hasCursedFlames = player.HasItem(ItemID.CursedFlames);
-                    var hasGoldenShower = player.HasItem(ItemID.GoldenShower);
-                    var hasRazorblade = player.HasItem(ItemID.RazorbladeTyphoon);
-                    var hasMagnetSphere = player.HasItem(ItemID.MagnetSphere);
-                    var hasLunarFlare = player.HasItem(ItemID.LunarFlareBook);
-
-                    var hasAnyBook = (hasNormalBook || hasBookOfSkulls || hasWaterBolt || hasDemonScythe || hasCrystalStorm || hasCursedFlames ||
-                        hasGoldenShower || hasRazorblade || hasMagnetSphere || hasLunarFlare);
-
-                    AddIf(hasAnyBook, "PlayerHasBook");
-                    AddIf(hasBookOfSkulls, "PlayerHasBookOfSkulls");
-                    AddIf(hasWaterBolt, "PlayerHasWaterBolt");
-                    AddIf(hasGoldenShower, "PlayerHasGoldenShower");
-
-                    var orangeItem = player.inventory.FirstOrDefault(x => x.type == ModContent.ItemType<Orange>());
-                    if (orangeItem != null)
-                    {
-                        AddIf(true, "PlayerHasOrange", string.Empty);
-                        if (orangeItem.stack >= 20)
-                            AddIf(true, "PlayerHasManyOranges", string.Empty);
-                    }
-
-                    var hasFartGun = player.HasItem(ModContent.ItemType<FartGun>());
-                    AddIf(hasFartGun, "PlayerHasFartGun", string.Empty);
-
-                    var wearingPartyHat = player.armor.Any(item => item.type == ItemID.PartyHat);
-                    if (!wearingPartyHat)
-                        AddIf(true, "PlayerHasNoPartyHat", string.Empty);
-                    if (ChangedUtils.PlayerIsWearingBalloon(player))
-                        AddIf(true, "PlayerIsWearingBalloon", string.Empty);
-                    if (ChangedUtils.PlayerIsWearingWeddingDress(player))
-                        AddIf(true, "PlayerIsWearingWeddingDress", string.Empty);
-
-                    AddIf(NPC.boughtDog, "HasDogLicense");
-
-                    // Transfur
-                    var playerTransfur = changedPlayer.TransfurTypeCurrent;
-
-                    if (playerTransfur != null)
-                    {
-                        var transfurBlackGoop = playerTransfur.npcType == ModContent.NPCType<BlackGoop>();
-                        var transfurWhiteGoop = playerTransfur.npcType == ModContent.NPCType<WhiteGoop>();
-                        var transfurBlackCub = playerTransfur.npcType == ModContent.NPCType<DarkLatexCub>();
-                        var transfurWhiteCub = playerTransfur.npcType == ModContent.NPCType<WhiteLatexCub>();
-
-                        if (transfurBlackGoop)
-                        {
-                            AddIf(true, "TransfurGoop", string.Empty);
-                            AddIf(true, "TransfurBlackGoop", string.Empty);
-                        }
-                        else if (transfurWhiteGoop)
-                        {
-                            AddIf(true, "TransfurGoop", string.Empty);
-                            AddIf(true, "TransfurWhiteGoop", string.Empty);
-                        }
-                        else if (transfurBlackCub)
-                        {
-                            AddIf(true, "TransfurCub", string.Empty);
-                            AddIf(true, "TransfurBlackCub", string.Empty);
-                        }
-                        else if (transfurWhiteCub)
-                        {
-                            AddIf(true, "TransfurCub", string.Empty);
-                            AddIf(true, "TransfurWhiteCub", string.Empty);
-                        }
-                    }
-
-                    // Iterate projectile list
-                    foreach (var projectile in Main.ActiveProjectiles)
-                    {
-                        if (projectile.type == ModContent.ProjectileType<PurrpurrStaffProjectile>() && projectile.owner == Main.myPlayer)
-                        {
-                            AddIf(true, "PlayerHasPurrpurr", string.Empty);
-                            break;
-                        }
-                    }
-                }
-
-                // World evil
-                var hasCrimson = WorldGen.tBlood > 0;
-                var hasCorruption = WorldGen.tEvil > 0;
-                var bothWorldEvils = hasCrimson && hasCorruption;
-
-                AddIf(hasCrimson, "Crimson");
-                AddIf(hasCorruption, "Corruption");
-                AddIf(bothWorldEvils, "BothWorldEvils1");
-                AddIf(!bothWorldEvils, "SingleWorldEvil");
-
-                var hasLatex = WorldTileCountSystem.tLatex > 0;
-                AddIf(hasLatex, "Latex");
-                AddIf(!hasLatex, "NoLatex");
-
-                AddIf(WorldGen.tGood > 0, "Hallow");
-                AddIf(WorldTileCountSystem.WorldIsPure(), "Pure");
-
-                // Weather
-                AddIf(Main.IsItRaining, "Rain");
-                AddIf(Main.IsItStorming, "Thunder");
-                AddIf(ChangedUtils.IsItWindy(), "Windy");
-
-                // Seasons
-                if (ChangedSpecialModClientConfig.Instance.Holidays)
-                {
-                    string seasonKeyWord = null;
-                    switch (SeasonSystem.season)
-                    {
-                        case SeasonalEvent.Valentine:
-                            seasonKeyWord = "Valentine";
-                            break;
-                        case SeasonalEvent.Easter:
-                            seasonKeyWord = "Easter";
-                            break;
-                        case SeasonalEvent.Oktoberfest:
-                            seasonKeyWord = "Oktoberfest";
-                            break;
-                        case SeasonalEvent.Halloween:
-                            seasonKeyWord = "Halloween";
-                            break;
-                        case SeasonalEvent.XMas:
-                            seasonKeyWord = "Xmas";
-                            break;
-                    }
-                    if (seasonKeyWord != null)
-                    {
-                        AddIf(true, seasonKeyWord, string.Empty);
-                    }
-                }
-
-                return keyWords;
-            }
-            catch(Exception e)
-            {
-                Mod.Logger.Error("GetChatKeywords crashed: " + e.Message);
-                return keyWords;
-            }
+            return NPCChatTagSystem.GetChatKeyWords(npc);
         }
 
         public void SetNPCName(NPC npc, string overwriteName = null)
@@ -1865,15 +1479,16 @@ namespace ChangedSpecialMod.Content.NPCs
                 if (player.Distance(npc.Center) < 160 && Main.rand.NextBool(200))
                 {
                     var emoteId = -1;
-
+                    var duration = 90;
+                    
                     if (npc.HasBuff(BuffID.Lovestruck))
-                        emoteId = ChangedUtils.Choose(0, 88);   // 0 = love, 88 = kiss
+                        emoteId = ChangedUtils.Choose(EmoteID.EmotionLove, EmoteID.EmoteKiss);
 
                     else if (modPlayer.HasDisguiseSet())
-                        emoteId = 87; // confused
+                        emoteId = EmoteID.EmoteConfused;
 
                     if (emoteId != -1)
-                        EmoteBubble.NewBubble(emoteId, new WorldUIAnchor(npc), 90);
+                        EmoteBubble.NewBubble(emoteId, new WorldUIAnchor(npc), duration);
                 }
             }
         }
@@ -1883,21 +1498,16 @@ namespace ChangedSpecialMod.Content.NPCs
             if (npc == null || Main.netMode == NetmodeID.MultiplayerClient)
                 return;
 
-            var changedNPC = npc.Changed();
             var evolveType = ChangedSets.EvolveType[npc.type];
-
             if (evolveType == NPCID.None)
                 return;
-            
-            //if (changedNPC == null || !changedNPC.CanEvolve)
-            //    return;
 
             foreach (var tmpNpc in Main.npc)
             {
                 if (tmpNpc == null || !tmpNpc.active || tmpNpc.type != npc.type || tmpNpc.whoAmI == npc.whoAmI)
                     continue;
 
-                if (npc.Distance(tmpNpc.Center) < 16)
+                if (npc.DistanceSQ(tmpNpc.Center) < 16 * 16)
                 {
                     TransfurSystem.TransfurEffect(npc);
                     var npcIndex = NPC.NewNPC(new EntitySource_WorldEvent(), (int)npc.Center.X, (int)npc.Bottom.Y, evolveType, 0, 0);

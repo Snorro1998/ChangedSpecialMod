@@ -170,4 +170,147 @@ ChangedSpecialModClientConfig: {
 		Label: Короткая музыка
 		Tooltip: В зонах со слизью может звучать короткая, повторяющаяся музыка.
 	}
+
+	LoudFartGunSound: {
+		// Label: Loud Fart Gun Sound
+		// Tooltip: ""
+	}
+
+	ReverbSoundsInCave: {
+		// Label: Reverb Sounds In Cave
+		// Tooltip: ""
+	}
+}
+
+WorldGenerationConfig: {
+	DisplayName: Генерация мира
+
+	Headers: {
+		WorldGenerationSteps: "[c/ffeb6e:Этапы генерации мира]"
+		WorldGeneration: "[c/ffeb6e:Генерация мира]"
+	}
+
+	WorldGenStepSurfaceLabs: {
+		Label: Лаборатории
+		Tooltip: Следует ли строить лаборатории на поверхности?
+	}
+
+	WorldGenStepLatexCaves: {
+		Label: Слизневые пещеры
+		Tooltip: Если в подземной части мира должны генерироваться пещеры со слаймами.
+	}
+
+	WorldGenStepOrangeShrine: {
+		Label: Святилища из апельсинов
+		Tooltip: Если бы под землёй следовало возводить святилища из апельсинов.
+	}
+
+	WorldGenStepUndergroundLab: {
+		Label: Подземная лаборатория
+		Tooltip: Если предстоит построить подземную лабораторию.
+	}
+
+	ForceLastGenerationPass: {
+		Label: Принудительно запустить генерацию мира в конце
+		Tooltip:
+			'''
+			Если генерация мира должна выполняться после всех остальных модов. 
+			Это может — хотя и не гарантирует — решить проблемы с наложением биомов и структур друг на друга. 
+			Если эта опция включена, генератор мира на некоторое время «зависнет» на последнем этапе.
+			[c/ff0000:ПРЕДУПРЕЖДЕНИЕ] Включайте это, только если необходимо!
+			'''
+	}
+
+	CustomWorldNames: {
+		Label: новые мировые имена
+		Tooltip: При создании нового мира можно выбрать новые имена.
+	}
+
+	NumberOfLabs: {
+		Label: Количество лабораторий
+		Tooltip:
+			'''
+			Количество лабораторий на каждой стороне мира.
+			Значение по умолчанию, равное 1, создаёт одну лабораторию
+			в маленьких и средних мирах и две лаборатории в больших мирах.
+			[c/ff0000:ПРЕДУПРЕЖДЕНИЕ]: Большие значения на маленьких мирах могут
+			привести к вылету игры.
+			'''
+	}
+
+	MaximumFloors: {
+		Label: Максимум этажей
+		Tooltip: Максимальное количество этажей в лаборатории.
+	}
+
+	MaximumRoomsHorizontal: {
+		Label: Максимум комнат по горизонтали
+		Tooltip: Максимальное количество комнат лаборатории по горизонтали.
+	}
+
+	LatexSpread: {
+		Label: Распространение слизи
+		Tooltip: Может ли слизь распространяться на другие блоки в сложном режиме.
+	}
+
+	LatexSpreadChance: {
+		Label: Распространение слизи Chance
+		Tooltip: Шанс 1 из X, что слизь распространится на другие блоки в сложном режиме.
+	}
+}
+
+NPCSpawningConfig: {
+	// DisplayName: N P C Spawning Config
+
+	NaturalBossSpawns: {
+		// Label: Natural Boss Spawns
+		// Tooltip: ""
+	}
+
+	SpawnNPCsInExternalBiomes: {
+		// Label: Spawn N P Cs In External Biomes
+		// Tooltip: ""
+	}
+
+	SpawnExternalNPCsInBiomes: {
+		// Label: Spawn External N P Cs In Biomes
+		// Tooltip: ""
+	}
+
+	EvolutionSize: {
+		// Tooltip: ""
+		// Label: Evolution Size
+	}
+
+	Evolution: {
+		// Tooltip: ""
+		// Label: Evolution
+	}
+
+	Headers: {
+		// Evolution: Evolution Header
+		// Spawning: Spawning Header
+		// Transfur: Transfur Header
+		// Shops: Shops Header
+	}
+
+	NPCsCanTransfurPlayer: {
+		// Label: N P Cs Can Transfur Player
+		// Tooltip: ""
+	}
+
+	SellDebugItems: {
+		// Tooltip: ""
+		// Label: Sell Debug Items
+	}
+
+	SellFireworks: {
+		// Tooltip: ""
+		// Label: Sell Fireworks
+	}
+
+	SellFruitsAndHerbs: {
+		// Tooltip: ""
+		// Label: Sell Fruits And Herbs
+	}
 }

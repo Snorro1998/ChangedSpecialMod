@@ -12,7 +12,6 @@ using ChangedSpecialMod.Content.Projectiles;
 using ChangedSpecialMod.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -92,6 +91,18 @@ namespace ChangedSpecialMod.Content.NPCs
                 new DialogueElement("Emotion4"),
                 new DialogueElement("Emotion5"),
                 new DialogueElement("Emotion6", "Naughty"),
+
+                new DialogueElement("NearPainting.CheesyPizzaPoster"),
+                new DialogueElement("NearPainting.HangingSkeleton"),
+                new DialogueElement("NearPainting.GuidePicasso"),
+                new DialogueElement("NearPainting.Sunflowers"),
+                new DialogueElement("NearPainting.TheCursedMan"),
+                new DialogueElement("NearPainting.Waldo"),
+                new DialogueElement("NearPainting.WallSkeleton"),
+                new DialogueElement("NearPainting.YuumaTheBlueTiger"),
+
+                new DialogueElement("ModLoonaNPC.LeashPaintingPlaced"),
+                new DialogueElement("ModLoonaNPC.LoonaPresentAndLoonaCompanion"),
             }
         );
 
@@ -231,13 +242,16 @@ namespace ChangedSpecialMod.Content.NPCs
                 "XJ-9",     // Jenny Wakeman, also a blue robot
                 "H4Y-D3N",  // Hayden
                 "SH1-Z1",   // Shizi
+                "C-3PO",    // Star Wars
+                "R2-D2",    // Star Wars
+                "WALL-E",   // WALL-E
             };
 		}
 
 		public override string GetChat() 
 		{
             var changedNPC = NPC.Changed();
-            var keyWords = changedNPC.GetChatKeyWords();
+            var keyWords = changedNPC.GetChatKeyWords(NPC);
             dialogueCurrent = DialogueNormal;
 
             if (NPC.life <= 0.3f * NPC.lifeMax)

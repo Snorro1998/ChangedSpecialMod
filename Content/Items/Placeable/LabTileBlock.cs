@@ -9,7 +9,6 @@ namespace ChangedSpecialMod.Content.Items.Placeable
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 100;
-            ItemID.Sets.ExtractinatorMode[Item.type] = Item.type;
         }
 
         public override void SetDefaults()

@@ -13,61 +13,6 @@ using Terraria.WorldBuilding;
 
 namespace ChangedSpecialMod.Common.Systems
 {
-    public class ExternalModData
-    {
-        public Mod mod;
-        // Tiles
-        public Dictionary<string, int> tileTypes = new Dictionary<string, int>();
-        public List<int> tilesInfectedSnow = new List<int>();
-        public List<int> tilesAvoidedByOrangeShrines = new List<int>();
-
-        public Dictionary<string, int> townNPCIds = new Dictionary<string, int>();
-        
-        public bool isActive => mod != null;
-
-        public ExternalModData(Mod mod) 
-        {
-            this.mod = mod;
-        }
-
-        public void AddTileType(string name, bool avoidedByWorldGen = false)
-        {
-            if (tileTypes == null)
-                tileTypes = new Dictionary<string, int>();
-
-            if (mod == null || tileTypes.ContainsKey(name))
-                return;
-
-            if (mod.TryFind(name, out ModTile modTile))
-            {
-                var itemType = modTile.Type;
-                tileTypes.Add(name, itemType);
-                if (avoidedByWorldGen)
-                    tilesAvoidedByOrangeShrines.Add(itemType);
-            }
-        }
-
-        public void AddTownNPC(string internalName, string localizationName)
-        {
-            if (townNPCIds == null)
-                townNPCIds = new Dictionary<string, int>();
-
-            if (mod == null || townNPCIds.ContainsKey(localizationName))
-                return;
-
-            if (mod.TryFind(internalName, out ModNPC modNPC))
-            {
-                var npcType = modNPC.Type;
-                townNPCIds.Add(localizationName, npcType);
-            }
-        }
-
-        public bool ShouldAvoidTileType(int tileType)
-        {
-            return tilesAvoidedByOrangeShrines.Contains(tileType);
-        }
-    }
-
     public class ModSupportSystem : ModSystem
     {
         public static ChangedSpecialMod changedMod = null;
@@ -89,6 +34,7 @@ namespace ChangedSpecialMod.Common.Systems
         public static Dictionary<int, string> NPCIdentifiers;
 
         public static List<int> AvoidTiles = new List<int>();
+        public static List<int> BlackNPCFromOtherMods = new List<int>();
 
         public override void Load()
         {
@@ -96,7 +42,7 @@ namespace ChangedSpecialMod.Common.Systems
             externalMods = new List<ModSupportData>();
 
             // Informational
-            AddExternalModSupport("BossChecklist", (mod, name) => new ModSupportBossChecklist(mod, name));
+            AddExternalModSupport(ModTitles.BossChecklist, (mod, name) => new ModSupportBossChecklist(mod, name));
             AddExternalModSupport("MusicDisplay", (mod, name) => new ModSupportMusicDisplay(mod, name));
             AddExternalModSupport("Census", (mod, name) => new ModSupportCensus(mod, name));
             AddExternalModSupport("Wikithis", (mod, name) => new ModSupportWikiThis(mod, name));
@@ -105,27 +51,28 @@ namespace ChangedSpecialMod.Common.Systems
             AddExternalModSupport("Fargowiltas", (mod, name) => new ModSupportFargosMutant(mod, name));
 
             // Content mods
-            AddExternalModSupport("AAModClassic", (mod, name) => new ModSupportAncientsAwakened(mod, name));
-            AddExternalModSupport("Bismuth", (mod, name) => new ModSupportBismuth(mod, name));
-            AddExternalModSupport("CalamityMod", (mod, name) => new ModSupportCalamity(mod, name));
-            AddExternalModSupport("Coralite", (mod, name) => new ModSupportCoralite(mod, name));
+            AddExternalModSupport(ModTitles.AncientsAwakened, (mod, name) => new ModSupportAncientsAwakened(mod, name));
+            AddExternalModSupport(ModTitles.Bismuth, (mod, name) => new ModSupportBismuth(mod, name));
+            AddExternalModSupport(ModTitles.Calamity, (mod, name) => new ModSupportCalamity(mod, name));
+            AddExternalModSupport(ModTitles.Coralite, (mod, name) => new ModSupportCoralite(mod, name));
             AddExternalModSupport("Redemption", (mod, name) => new ModSupportRedemption(mod, name));
             AddExternalModSupport("SpiritMod", (mod, name) => new ModSupportSpirit(mod, name));
             AddExternalModSupport("SpiritReforged", (mod, name) => new ModSupportSpiritReforged(mod, name));
             AddExternalModSupport("Spooky", (mod, name) => new ModSupportSpooky(mod, name));
             AddExternalModSupport("StarsModPack", (mod, name) => new ModSupportStarsModPack(mod, name));
-            AddExternalModSupport("ThoriumMod", (mod, name) => new ModSupportThorium(mod, name));
+            AddExternalModSupport(ModTitles.Thorium, (mod, name) => new ModSupportThorium(mod, name));
             AddExternalModSupport("Ultranium", (mod, name) => new ModSupportUltranium(mod, name));
 
             // Race
             modMrPlagueRaces = GetMod("MrPlagueRaces");
 
-            // Other
-            modBoulderBackport = GetMod("BoulderBackport");
-            AddExternalModSupport("terraguardians", (mod, name) => new ModSupportTerraGuardian(mod, name));
-
-            // Changed
+            // Companions
+            AddExternalModSupport(ModTitles.Terraguardians, (mod, name) => new ModSupportTerraGuardian(mod, name));
             AddExternalModSupport("PuroCompanion", (mod, name) => new ModSupportPuroSummon(mod, name));
+
+            // Other
+            AddExternalModSupport(ModTitles.LoonaNPC, (mod, name) => new ModSupportLoonaNPC(mod, name));
+            modBoulderBackport = GetMod("BoulderBackport");
 
             //GameSupportSystem.LoadGames();
 
@@ -151,18 +98,10 @@ namespace ChangedSpecialMod.Common.Systems
                 externalMods.Add(createSupport(mod, modName));
         }
 
-        private static Mod GetMod(string name)
+        public static Mod GetMod(string name)
         {
             ModLoader.TryGetMod(name, out Mod mod);
                 return mod;
-        }
-
-        public static ModSupportData GetModSupportData(string name)
-        {
-            if (externalMods == null || externalMods.Count == 0)
-                return null;
-
-            return externalMods.FirstOrDefault(x => x.modName == name);
         }
 
         public static bool IsModActive(string name)
@@ -184,6 +123,7 @@ namespace ChangedSpecialMod.Common.Systems
                 externalMods.Clear();
 
             AvoidTiles = new List<int>();
+            BlackNPCFromOtherMods = new List<int>();
 
             if (Platform.Current.Type == PlatformType.Windows)
                 RemoveExtraTitles();
@@ -212,19 +152,6 @@ namespace ChangedSpecialMod.Common.Systems
                 SetupExtraTitles();
                 TryUpdateTitle();
             }
-        }
-
-        public static List<int> GetAvoidTiles()
-        {
-            var list = new List<int>();
-
-            if (externalMods != null)
-            {
-                foreach (var mod in externalMods)
-                    list.AddRange(mod.tilesAvoidedByWorldGen);
-            }
-
-            return list;
         }
 
         public static string GetHighestWorldGenerationPassIndex(List<GenPass> passes)

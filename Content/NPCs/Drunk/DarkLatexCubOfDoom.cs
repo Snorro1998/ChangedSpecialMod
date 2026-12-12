@@ -1,3 +1,4 @@
+using ChangedSpecialMod.Common;
 using ChangedSpecialMod.Content.Achievements;
 using ChangedSpecialMod.Content.Biomes;
 using ChangedSpecialMod.Utilities;
@@ -16,6 +17,8 @@ namespace ChangedSpecialMod.Content.NPCs.Drunk
         public override void SetStaticDefaults() 
 		{
             Main.npcFrameCount[Type] = Main.npcFrameCount[NPCID.Zombie];
+            ChangedSets.NoDupes[Type] = true;
+            ChangedSets.IsDrunk[Type] = true;
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
                 Velocity = 1f,
@@ -65,10 +68,7 @@ namespace ChangedSpecialMod.Content.NPCs.Drunk
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            if (!ChangedUtils.IsDrunk(spawnInfo.Player) || NPC.AnyNPCs(NPC.type))
-                return 0;
-            var changedNPC = NPC.Changed();
-            return 0.4f * ChangedUtils.GetSurfaceSpawnChance(spawnInfo, changedNPC, NPC.type);
+            return 0.4f * ChangedUtils.GetSpawnChance(spawnInfo, NPC);
         }
 
         private void UpdateHatPosition(int frameHeight)

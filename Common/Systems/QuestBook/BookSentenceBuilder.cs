@@ -11,6 +11,102 @@ namespace ChangedSpecialMod.Common.Systems.QuestBook
             return ChangedUtils.Choose(items);
         }
 
+        // Not all tribes, but to easily organize them
+        public string GetTribeName()
+        {
+            return Choose(
+                "Awá",
+                "Korubo",
+                "Yanomami",
+                "Piripkura",
+                "Kawahiva",
+                "Nukak",
+                "Ayoreo",
+                "Tagaeri",
+                "Taromenane",
+                "Rukai",
+
+                // Brazil
+                "Awá-Guajá",
+                "Akuntsu",
+                "Hi-Merimã",
+                "Kanoê",
+                "Katawixi",
+                "Pirititi",
+                "Zo’é",
+                "Kulina",
+                "Matsés",
+                "Marubo",
+                "Matis",
+                "Tukano",
+                //"Pirahã",
+                //"Waimiri-Atroari",
+                "Yanomami",
+
+                // Peru
+                "Mashco Piro",
+                "Isconahua",
+                "Murunahua",
+                "Chitonahua",
+                "Mastanahua",
+                "Nanti",
+                "Matsigenka",
+                "Amahuaca",
+                "Kakataibo",
+                "Yora",
+                "Yine",
+                "Sharanahua",
+                "Yaminahua",
+                "Kapanawa",
+                "Iquito",
+                "Arabela",
+                "Asháninka",
+
+                // Ecuador
+                "Waorani",
+                "Dugakaeri",
+
+                // Colombia
+                "Yuri",
+                "Carabayo",
+
+                // Bolivia
+                "Toromona",
+                "Pacahuara",
+                "Yuqui",
+                "Chacobo",
+                "Ese Ejja",
+                "Araona",
+                "Tsimane",
+                "Mosetén",
+
+                // Paraguay
+                "Mbyá Guaraní",
+                "Aché",
+
+                // Venezuela
+                "Hoti",
+                "Piaroa",
+
+                // Taiwan
+                "Amis",
+                "Atayal",
+                "Paiwan",
+                "Bunun",
+                "Tsou",
+                "Puyuma",
+                "Thao",
+                "Saisiyat",
+                "Tao",
+                "Kavalan",
+                "Truku",
+                "Rukai",
+                "Sakizaya",
+                "Seediq",
+                "Yami"
+            );
+        }
+
         public abstract string GetSillyTitle(BookTitleContext context);
 
         public abstract string GetUndergroundAdventure(string location, bool isCountry = false);

@@ -1,3 +1,4 @@
+using ChangedSpecialMod.Common;
 using ChangedSpecialMod.Content.Biomes;
 using ChangedSpecialMod.Content.Items.Placeable.Banners;
 using ChangedSpecialMod.Utilities;
@@ -27,6 +28,7 @@ namespace ChangedSpecialMod.Content.NPCs
                 Velocity = 1f,
             };
             NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
+            ChangedSets.CanSpawnInOtherMods[Type] = true;
         }
 
         public override void SetDefaults()
@@ -53,6 +55,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
             var changedNPC = NPC.Changed();
             changedNPC.GooType = GooType.None;
+            changedNPC.spawnLayer = SpawnLayer.Everywhere;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -83,20 +86,26 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            if (BiomeChecks.InChangedBiome(spawnInfo.Player))
+            var inChangedBiome = BiomeChecks.InChangedSurfaceBiome(spawnInfo.Player);
+            var inModBiome = BiomeChecks.InOtherModBlackBiome(spawnInfo);
+
+            if (Main.remixWorld)
+                inChangedBiome = BiomeChecks.InChangedBiome(spawnInfo.Player);
+
+            if (inChangedBiome || inModBiome)
             {
                 var nSweepers = Main.npc.Where(x => x.active && x.type == Type).Count();
                 if (nSweepers < 2)
                 {
                     var changedNPC = NPC.Changed();
-                    var monsterChance = ChangedUtils.GetSurfaceSpawnChance(spawnInfo, changedNPC, NPC.type);
+                    var monsterChance = ChangedUtils.GetSpawnChance(spawnInfo, NPC);
                     var critterChance = new float[]
                     {
-                    SpawnCondition.OverworldDayGrassCritter.Chance,
-                    SpawnCondition.OverworldDaySandCritter.Chance,
-                    SpawnCondition.OverworldDaySnowCritter.Chance,
-                    SpawnCondition.TownJungleCritter.Chance,
-                    SpawnCondition.TownCritter.Chance
+                        SpawnCondition.OverworldDayGrassCritter.Chance,
+                        SpawnCondition.OverworldDaySandCritter.Chance,
+                        SpawnCondition.OverworldDaySnowCritter.Chance,
+                        SpawnCondition.TownJungleCritter.Chance,
+                        SpawnCondition.TownCritter.Chance
                     }.Max() * 2;
                     return new float[] { monsterChance, critterChance }.Max();
                 }

@@ -35,10 +35,13 @@ namespace ChangedSpecialMod.Content.NPCs
                 new DialogueElement("NPCStarsModPackFarmer", "Happy"),
 
                 // Puro Companion Mod
-                new DialogueElement("PuroCompanionMod.PlayerHasPuro1", "Derp"),
-                new DialogueElement("PuroCompanionMod.PlayerHasLoona1"),
+                new DialogueElement("PuroCompanionMod.PlayerHasPuro", "Derp"),
+                new DialogueElement("PuroCompanionMod.PlayerHasLoona"),
 
-                
+                // Loona NPC Mod
+                new DialogueElement("ModLoonaNPC.LeashPaintingPlaced", "Shocked"),
+                new DialogueElement("ModLoonaNPC.LoonaPresentAndLoonaCompanion", "Derp"),
+
                 // Terra Guardians
                 new DialogueElement("ModTerraGuardian.PlayerHasTerraGuardian"),
                 new DialogueElement("ModTerraGuardian.Alex", "Shocked"),
@@ -68,7 +71,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
 				// Normal
 				new DialogueElement("Normal1", "Happy"),
-				new DialogueElement("Normal2", "Happy"),
+                new DialogueElement("Normal2", "Happy"),
 
 				// World Evil
                 new DialogueElement("Crimson1"),
@@ -129,7 +132,16 @@ namespace ChangedSpecialMod.Content.NPCs
                 //Transfurs
                 new DialogueElement("TransfurCub"),
 
-                /*
+                // Near paintings
+                new DialogueElement("NearPainting.CheesyPizzaPoster"),
+                new DialogueElement("NearPainting.HangingSkeleton"),
+                new DialogueElement("NearPainting.GuidePicasso"),
+                new DialogueElement("NearPainting.Sunflowers"),
+                new DialogueElement("NearPainting.TheCursedMan"),
+                new DialogueElement("NearPainting.Waldo"),
+                new DialogueElement("NearPainting.WallSkeleton"),
+                new DialogueElement("NearPainting.YuumaTheBlueTiger"),
+
                 //Game
                 new DialogueElement("Game.CookieClicker"),
                 new DialogueElement("Game.DragnWash"),
@@ -138,7 +150,6 @@ namespace ChangedSpecialMod.Content.NPCs
                 new DialogueElement("Game.GameHorror"),
                 new DialogueElement("Game.GameParty"),
                 new DialogueElement("Game.Nekojishi")
-                */
             }
         );
 
