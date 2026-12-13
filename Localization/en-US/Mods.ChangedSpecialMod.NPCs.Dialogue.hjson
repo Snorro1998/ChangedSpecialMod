@@ -142,10 +142,10 @@ Puro: {
 		HangingSkeleton: "{NearPaintingHangingSkeleton}Who is that on the wall? Is he just hanging out?"
 		GuidePicasso: "{NearPaintingGuidePicasso}Is that a painting of {NameGuide}? Hehehe he looks so stupid."
 		Sunflowers: "{NearPaintingSunflowers}That's a nice painting. I like sunflowers."
-		TheCursedMan: "{NearPaintingTheCursedMan}Human, who is the man in that painting? Is it Santa Claus?"
-		Waldo: "{NearPaintingWaldo}Human! I found Waldo! He is right here!"
+		TheCursedMan: "{NearPaintingTheCursedMan}{PlayerRace}, who is the man in that painting? Is it Santa Claus?"
+		Waldo: "{NearPaintingWaldo}{PlayerRace}! I found Waldo! He is right here!"
 		WallSkeleton: "{NearPaintingWallSkeleton}Who is that on the wall? Is he just hanging out?"
-		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}Human, why is that tiger looking at me like that?"
+		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}{PlayerRace}, why is that tiger looking at me like that?"
 	}
 
 	PuroCompanionMod: {

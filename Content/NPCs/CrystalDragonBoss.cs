@@ -1,8 +1,10 @@
 using ChangedSpecialMod.Assets;
 using ChangedSpecialMod.Content.Biomes;
+using ChangedSpecialMod.Content.Projectiles;
 using ChangedSpecialMod.Utilities;
 using Microsoft.Xna.Framework;
 using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -13,7 +15,8 @@ using Terraria.ModLoader;
 namespace ChangedSpecialMod.Content.NPCs
 {
     [LegacyName("Spike")]
-	public class CrystalDragonBoss : ModNPC
+    [AutoloadBossHead]
+    public class CrystalDragonBoss : ModNPC
 	{
         private enum ActionState
         {
@@ -49,15 +52,15 @@ namespace ChangedSpecialMod.Content.NPCs
         {
 			NPC.width = 96;
 			NPC.height = 96;
-            NPC.damage = 0;
-            NPC.defense = 12;
-            NPC.lifeMax = 80;
-            NPC.HitSound = SoundID.NPCHit6;
+            NPC.damage = 40;
+            NPC.defense = 20;
+            NPC.lifeMax = 20000;
+            NPC.HitSound = SoundID.NPCHit1;
 			NPC.DeathSound = SoundID.NPCDeath1;
 			NPC.value = 60f;
-			NPC.knockBackResist = 0.5f;
+			NPC.knockBackResist = 0f;
             NPC.aiStyle = -1;
-            NPC.dontTakeDamage = true;
+            NPC.boss = true;
             NPC.noGravity = true;
             AIType = NPCID.None;
 			AnimationType = NPCID.None;
@@ -170,9 +173,9 @@ namespace ChangedSpecialMod.Content.NPCs
                 else if (AIAttackCounter == 1)
                 {
                     AIAttackCounter++;
-                    SwitchState(ActionState.CircleShards); //CircleYufeng
+                    SwitchState(ActionState.CircleYufeng); //CircleYufeng
                 }
-                if (AIAttackCounter == 2)
+                else if (AIAttackCounter == 2)
                 {
                     AIAttackCounter++;
                     SwitchState(ActionState.MoveAbovePlayer);
@@ -353,6 +356,18 @@ namespace ChangedSpecialMod.Content.NPCs
                     Main.gore[num6].velocity *= 0.4f;
                 }
 
+                // Make goo globs
+                var pos = NPC.Center;
+                var nGlobs = 10;
+                var anglePerGlob = Math.PI / nGlobs;
+
+                for (int i = 0; i < nGlobs; i++)
+                {
+                    var xSpeed = (float)Math.Cos(i * anglePerGlob);
+                    var ySpeed = (float)Math.Sin(i * anglePerGlob);
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, new Vector2(xSpeed, ySpeed) * -10, ModContent.ProjectileType<WhiteLatexProjectile>(), 10, 0f, Main.myPlayer, 0f);
+                }
+
                 // Deerclops screen shake
                 PunchCameraModifier modifier4 = new PunchCameraModifier(NPC.Center, new Vector2(0f, -1f), 20f, 6f, 30, 1000f, "Deerclops");
                 Main.instance.CameraModifiers.Add(modifier4);
@@ -374,7 +389,13 @@ namespace ChangedSpecialMod.Content.NPCs
 
             if (NPC.ai[1] == 0)
             {
-                SoundEngine.PlaySound(Sounds.SoundPlush, NPC.Center);
+                if (Main.npc.Where(x => x.active && x.type == ModContent.NPCType<YufengCubTurbo>()).ToList().Count >= 10)
+                {
+                    SwitchState(ActionState.CircleShards);
+                    return;
+                }
+
+                SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
             }
 
             if (NPC.ai[1] > 120)
@@ -387,7 +408,8 @@ namespace ChangedSpecialMod.Content.NPCs
             {
                 var pos = NPC.Center;
                 var tile = Framing.GetTileSafely(pos);
-                if (!tile.HasUnactuatedTile)
+                var b = tile.HasTile;
+                if (!tile.HasTile || !Main.tileSolid[tile.TileType])
                 {
                     var entitySource = new EntitySource_SpawnNPC("ChangedUtils");
                     NPC.NewNPC(entitySource, (int)pos.X, (int)pos.Y, ModContent.NPCType<YufengCubTurbo>());
@@ -424,7 +446,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
             if (NPC.ai[1] == 0)
             {
-                SoundEngine.PlaySound(Sounds.SoundPlush, NPC.Center);
+                SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
             }
 
             if (NPC.ai[1] > 120)

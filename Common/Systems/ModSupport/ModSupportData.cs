@@ -177,7 +177,7 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
             }
         }
 
-        public void AddNPC(string internalName, string localizationName)
+        public void AddNPC(string internalName, string localizationName, bool isBlack = false, bool isWhite = false)
         {
             if (NPCIds == null)
                 NPCIds = new Dictionary<string, int>();
@@ -189,8 +189,18 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
             {
                 var npcType = modNPC.Type;
                 NPCIds.Add(localizationName, npcType);
-                ModSupportSystem.BlackNPCFromOtherMods.Add(npcType);
-                ChangedSets.BlackFromOtherMod[npcType] = true;
+                
+                if (isBlack)
+                {
+                    ModSupportSystem.BlackNPCFromOtherMods.Add(npcType);
+                    ChangedSets.BlackFromOtherMod[npcType] = true;
+                }
+
+                if (isWhite)
+                {
+                    ModSupportSystem.WhiteNPCFromOtherMods.Add(npcType);
+                    ChangedSets.WhiteFromOtherMod[npcType] = true;
+                }
             }
         }
 

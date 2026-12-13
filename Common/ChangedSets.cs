@@ -12,6 +12,7 @@ namespace ChangedSpecialMod.Common
 
         #region NPCs
         public static bool[] BlackFromOtherMod = NPCFactory.CreateBoolSet(false);
+        public static bool[] WhiteFromOtherMod = NPCFactory.CreateBoolSet(false);
         public static bool[] CanSpawnInOtherMods = NPCFactory.CreateBoolSet(false);
         public static bool[] IsDrunk = NPCFactory.CreateBoolSet(false);
 

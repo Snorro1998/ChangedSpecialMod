@@ -1,15 +1,10 @@
-using ChangedSpecialMod.Common;
 using ChangedSpecialMod.Content.Biomes;
-using ChangedSpecialMod.Content.Items.Mounts;
-using ChangedSpecialMod.Content.Items.Placeable.Banners;
 using ChangedSpecialMod.Content.NPCs.AIStyles;
 using ChangedSpecialMod.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.GameContent.Bestiary;
-using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -21,7 +16,7 @@ namespace ChangedSpecialMod.Content.NPCs
         public override void SetStaticDefaults() 
         {
 			Main.npcFrameCount[Type] = Main.npcFrameCount[NPCID.Slimer];
-            ChangedSets.CanSpawnInOtherMods[Type] = true;
+            //ChangedSets.CanSpawnInOtherMods[Type] = true;
             //ChangedUtils.HideFromBestiary(this);
         }
 
@@ -62,7 +57,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            return ChangedUtils.GetSpawnChance(spawnInfo, NPC);
+            return 0f;
         }
 
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

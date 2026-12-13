@@ -35,6 +35,7 @@ namespace ChangedSpecialMod.Common.Systems
 
         public static List<int> AvoidTiles = new List<int>();
         public static List<int> BlackNPCFromOtherMods = new List<int>();
+        public static List<int> WhiteNPCFromOtherMods = new List<int>();
 
         public override void Load()
         {
@@ -124,6 +125,7 @@ namespace ChangedSpecialMod.Common.Systems
 
             AvoidTiles = new List<int>();
             BlackNPCFromOtherMods = new List<int>();
+            WhiteNPCFromOtherMods = new List<int>();
 
             if (Platform.Current.Type == PlatformType.Windows)
                 RemoveExtraTitles();

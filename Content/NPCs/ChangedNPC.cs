@@ -410,6 +410,16 @@ namespace ChangedSpecialMod.Content.NPCs
                         }
                     }
                 }
+                if (BiomeChecks.InWhiteLatexBiome(spawnInfo.Player))
+                {
+                    foreach (var npcType in ModSupportSystem.WhiteNPCFromOtherMods)
+                    {
+                        if (ChangedSets.WhiteFromOtherMod[npcType])
+                        {
+                            pool[npcType] = 1;
+                        }
+                    }
+                }
             }
         }
 

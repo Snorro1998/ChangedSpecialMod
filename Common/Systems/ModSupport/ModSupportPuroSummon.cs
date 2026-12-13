@@ -15,8 +15,10 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
                 return;
 
             AddTownNPC("DrK", "PuroCompanionDrK"); //NPCDrK
-            AddNPC("LatexLeaper", "PuroCompanionLatexLeaper");
-            AddNPC("LatexCeilingHunter", "PuroCompanionLatexCeilingHunter");
+            AddNPC("LatexLeaper", "PuroCompanionLatexLeaper", true);
+            AddNPC("LatexCeilingHunter", "PuroCompanionLatexCeilingHunter", true);
+            AddNPC("CrystalBurrower", "PuroCompanionCrystalBurrower", false, true);
+            AddNPC("PolymerSpitter", "PuroCompanionPolymerSpitter", false, true);
 
             // Structure tiles. The first one is the Changed lab.
             // This is currently the only tile from another mod that black latecis can spawn on

@@ -7,7 +7,7 @@ The mod is highly configurable, allowing you to change or disable content howeve
 - 3 Town NPCs
 - 22 normal monsters
 - Some extra monsters on the drunk world
-- 3 Bosses
+- 4 Bosses
 - 9 normal weapons and 5 upgradable weapons
 - 4 mounts
 - Many furniture items
@@ -109,9 +109,11 @@ Other
 
 0.5.8.2
 
+This update adds the Crystal Dragon boss. He is missing some sprites, but you can at least try out the fight.
 More dialogue and improvements to special world seeds.
 
 NPCs
+- Added Crystal Dragon Boss
 - Puro, Prototype and Dr K can talk about some wall decorations if they are near them
 - This means that Prototype can finally say things, instead of only making robot noises
 - They will only talk about the one closest to them
@@ -121,9 +123,6 @@ NPCs
 Config
 - Seperated world generation and NPC spawning options into their own menus
 - Some options can now only be changed by the server in multiplayer. This does not affect singleplayer.
-
-- Seperated world generation and NPC spawning options into their own menus. You might need to reconfigure some things due to this.
-- Modified some config options so only the server can chance them in multiplayer
 
 Special world seeds
 - Changed spawning behavior of all NPCs so it works with the Don't Dig Up and Zenith world seeds
@@ -137,22 +136,21 @@ Items
 - Increased drop chance of books you can give to Puro for a reward (1 in 500 -> 1 in 400)
 - The titles of these books should be a bit less repetitive
 
+Resprited
+- Shark Plushie
+- Infected dirt and mud blocks
+
 Fixed
+- Some items used the wrong sprites
 - Black Latex could get stuck trying to chase a player
 - The debug NPC "Squid Dog Tentacle Head" could spawn if the player was drunk
 - You could use lab tiles and caution blocks on an extractinator to get gems and ores
 - Some blocks did not merge properly
 
 Mods
-- Expanded support for the Rocketerraria mod (previously Puro would only say something funny if you had the Puro summon from that mod active)
-- The two black latex beasts from Rocketerraria can spawn in the biomes from this mod and vice versa
-
+- Expanded support for Rocketerraria (previously Puro would only say something funny if you had the Puro summon from that mod active)
+- The 4 latex beasts from Rocketerraria can spawn in the biomes from this mod and vice versa
 
 Mod calls (technical)
 - AddBlackSpawnTile: allows you to add a tile where black latecis can spawn on
 - AddWhiteSpawnTile: allows you to add a tile where white latecis can spawn on
-
-TODO
-
-- Renamed "Document Paper" to just "Document"
-

@@ -1,5 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 
@@ -10,6 +12,39 @@ namespace ChangedSpecialMod.Content.NPCs.AIStyles
         public static void Update(NPC npc)
         {
             npc.noGravity = true;
+
+            var others = new List<NPC>();
+            others = Main.npc.Where(x => x.active && x.type == npc.type).OrderBy(x => x.whoAmI).ToList();
+            var othersBeforeMe = others.Where(x => x.whoAmI < npc.whoAmI).ToList();
+
+            if (othersBeforeMe.Any())
+            {
+                foreach (var otherBeforeMe in othersBeforeMe)
+                {
+                    var distSqr = Vector2.DistanceSquared(otherBeforeMe.Center, npc.Center);
+                    if (distSqr < 16 * 16)
+                    {
+                        npc.velocity *= 0.8f;
+                        return;
+                    }
+                    if (distSqr < 32 * 32)
+                    {
+                        npc.velocity *= 0.85f;
+                        return;
+                    }
+                    if (distSqr < 48 * 48)
+                    {
+                        npc.velocity *= 0.9f;
+                        return;
+                    }
+                    if (distSqr < 64 * 64)
+                    {
+                        npc.velocity *= 0.95f;
+                        return;
+                    }
+                }
+            }
+
             if (npc.collideX)
             {
                 npc.velocity.X = npc.oldVelocity.X * -0.5f;
@@ -586,6 +621,7 @@ namespace ChangedSpecialMod.Content.NPCs.AIStyles
                     npc.ai[2] = -300f;
                 }
             }
+
             if (Main.netMode == 1)
             {
                 return;
