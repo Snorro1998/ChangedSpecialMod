@@ -16,8 +16,7 @@ namespace ChangedSpecialMod.Content.NPCs
         public override void SetStaticDefaults() 
         {
 			Main.npcFrameCount[Type] = Main.npcFrameCount[NPCID.Slimer];
-            //ChangedSets.CanSpawnInOtherMods[Type] = true;
-            //ChangedUtils.HideFromBestiary(this);
+            ChangedUtils.HideFromBestiary(this);
         }
 
 		public override void SetDefaults() 

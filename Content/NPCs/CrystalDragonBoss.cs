@@ -1,4 +1,3 @@
-using ChangedSpecialMod.Assets;
 using ChangedSpecialMod.Content.Biomes;
 using ChangedSpecialMod.Content.Projectiles;
 using ChangedSpecialMod.Utilities;
@@ -23,11 +22,13 @@ namespace ChangedSpecialMod.Content.NPCs
             Idle,
             MoveAbovePlayer,
             SlamDown,
+            SlamDownGround,
+            GetUp,
             CircleYufeng,
             CircleShards
         }
 
-        // We are gonna do it just like GameMaker, but we have to do it all ourselves
+        // Use names and logic similar to GameMaker
         public double imageSpeed = 10D;
         public int imageIndex = 0;
         public int ImageLength { get { return animation.Length; } }
@@ -35,8 +36,10 @@ namespace ChangedSpecialMod.Content.NPCs
         public double imageCounter = 0D;
 
         public int[] animation = new int[] { 0, 1};
-        public int[] animIdle = new int[] { 0 };
-        public int[] animUp = new int[] { 1 };
+        public int[] animFly = new int[] { 0, 1, 2, 3, 2, 1 };
+        public int[] animSlam = new int[] { 4 };
+        public int[] animSlamContact = new int[] { 5 };
+        public int[] animGetUp = new int[] { 6 };
 
         public ref float AIState => ref NPC.ai[0];
         public ref float AITimer => ref NPC.ai[1];
@@ -44,7 +47,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override void SetStaticDefaults() 
         {
-			Main.npcFrameCount[Type] = 2;
+			Main.npcFrameCount[Type] = 7;
             //ChangedUtils.HideFromBestiary(this);
         }
 
@@ -77,9 +80,16 @@ namespace ChangedSpecialMod.Content.NPCs
             NPC.netUpdate = true;
         }
 
+        private void SwitchAnimation(int[] newAnimation)
+        {
+            imageCounter = 0;
+            animation = newAnimation;
+        }
+
         public override void OnSpawn(IEntitySource source)
         {
             SwitchState(ActionState.Idle);
+            SwitchAnimation(animFly);
         }
 
         public override void AI()
@@ -101,6 +111,12 @@ namespace ChangedSpecialMod.Content.NPCs
                 case (float)ActionState.SlamDown:
                     StateSlamDown();
                     break;
+                case (float)ActionState.SlamDownGround:
+                    StateSlamDownGround();
+                    break;
+                case (float)ActionState.GetUp:
+                    StateGetUp();
+                    break;
                 case (float)ActionState.CircleYufeng:
                     StateCircleYufeng();
                     break;
@@ -108,47 +124,6 @@ namespace ChangedSpecialMod.Content.NPCs
                     StateCircleShards();
                     break;
             }
-            /*
-            if (NPC.ai[0] == 0)
-            {
-                MoveAbovePlayer();
-            }
-
-            else if (NPC.ai[0] == 1)
-            {
-                SlamDown();
-            }
-
-            else if (NPC.ai[0] == 2)
-            {
-                StateCircle();
-            }
-            */
-
-            /*
-            //BatAI();
-            return;
-
-            if (!NPC.HasValidTarget)
-                NPC.TargetClosest(false);
-
-            if (NPC.HasValidTarget)
-            {
-                var target = Main.player[NPC.target];
-                var targetPos = target.Center;
-                var pos = NPC.Center;
-                var posDir = targetPos - pos;
-
-                var currentDir = NPC.velocity.SafeNormalize(Vector2.Zero);
-                var targetDir = posDir.SafeNormalize(Vector2.Zero);
-
-                float maxTurn = MathHelper.ToRadians(2f);
-                float angleDifference = currentDir.ToRotation().AngleTowards(targetDir.ToRotation(), maxTurn);
-                var newDir = angleDifference.ToRotationVector2();
-
-                NPC.velocity = 8 * newDir;
-            }
-            */
         }
 
         public void StateIdle()
@@ -162,6 +137,11 @@ namespace ChangedSpecialMod.Content.NPCs
 
             var xSpeedMax = 8f;
             var xAccel = 0.2f;
+
+            if (AITimer == 0)
+            {
+                SwitchAnimation(animFly);
+            }
 
             if (AITimer == 3 * 60)
             {
@@ -339,7 +319,10 @@ namespace ChangedSpecialMod.Content.NPCs
             var maxYSpeed = 20f;
             var yAccel = 0.5f;
 
-            if (NPC.ai[1] > 90 || (NPC.ai[1] > 10 && NPC.velocity.Y == 0))
+            if (AITimer == 0)
+                SwitchAnimation(animSlam);
+
+            if (AITimer > 90 || (AITimer > 10 && NPC.velocity.Y == 0))
             {
                 NPC.velocity = Vector2.Zero;
 
@@ -373,14 +356,47 @@ namespace ChangedSpecialMod.Content.NPCs
                 Main.instance.CameraModifiers.Add(modifier4);
 
                 //SoundEngine.PlaySound(Sounds.SoundPlush, NPC.Center);
-                SwitchState(ActionState.Idle);
+                SwitchState(ActionState.SlamDownGround);
                 return;
             }
 
             if (NPC.velocity.Y < maxYSpeed)
                 NPC.velocity.Y += yAccel;
 
-            NPC.ai[1]++;
+            AITimer++;
+        }
+
+        public void StateSlamDownGround()
+        {
+            if (AITimer == 0)
+            {
+                SwitchAnimation(animSlamContact);
+            }
+
+            if (AITimer >= 30)
+            {
+                SwitchState(ActionState.GetUp);
+                return;
+            }
+
+            AITimer++;
+        }
+
+        public void StateGetUp()
+        {
+            if (AITimer == 0)
+            {
+                SwitchAnimation(animSlamContact);
+                //SwitchAnimation(animGetUp);
+            }
+
+            if (AITimer >= 30)
+            {
+                SwitchState(ActionState.Idle);
+                return;
+            }
+
+            AITimer++;
         }
 
         public void StateCircleYufeng()
@@ -511,17 +527,13 @@ namespace ChangedSpecialMod.Content.NPCs
             if (imageCounter >= ImageLength * 60)
             {
                 if (Loop)
-                {
                     imageCounter %= ImageLength * 60;
-                }
                 else
-                {
                     imageCounter = ImageLength * 60 - 1;
-                }
             }
 
             var arrayIndex = (int)(imageCounter / 60D);
-            imageIndex = 1;// animation[arrayIndex];
+            imageIndex = animation[arrayIndex];
             NPC.frame.Y = imageIndex * frameHeight;
         }
     }
