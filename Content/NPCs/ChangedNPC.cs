@@ -400,6 +400,9 @@ namespace ChangedSpecialMod.Content.NPCs
             {
                 pool[0] = 0f;
 
+                if (!NPCConfig.Instance.SpawnExternalNPCsInBiomes)
+                    return;
+
                 if (BiomeChecks.InBlackLatexBiome(spawnInfo.Player))
                 {
                     foreach (var npcType in ModSupportSystem.BlackNPCFromOtherMods)
@@ -1044,7 +1047,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public void AdjustStatScaling(NPC npc)
         {
-            if (!ChangedSpecialModClientConfig.Instance.Evolution)
+            if (!NPCConfig.Instance.Evolution)
             {
                 npc.scale = BaseScaleMultiplier;
                 return;
@@ -1199,7 +1202,7 @@ namespace ChangedSpecialMod.Content.NPCs
             npc.knockBackResist = (float)Math.Max(1.0f - tmpKnockbackResistance, 0.0f);
             npc.scale *= (float)tmpSize * BaseScaleMultiplier;
 
-            if (!ChangedSpecialModClientConfig.Instance.EvolutionSize)
+            if (!NPCConfig.Instance.EvolutionSize)
             {
                 npc.scale = BaseScaleMultiplier;
             }

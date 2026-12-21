@@ -169,11 +169,6 @@ ChangedSpecialModClientConfig: {
 		Tooltip: W strefach ze szlamem może być odtwarzana krótka i powtarzalna muzyka.
 	}
 
-	LoudFartGunSound: {
-		// Label: Loud Fart Gun Sound
-		// Tooltip: ""
-	}
-
 	ReverbSoundsInCave: {
 		// Label: Reverb Sounds In Cave
 		// Tooltip: ""
@@ -256,58 +251,58 @@ WorldGenerationConfig: {
 	}
 }
 
-NPCSpawningConfig: {
-	// DisplayName: N P C Spawning Config
+NPCConfig: {
+	DisplayName: Postacie
+
+	Headers: {
+		Spawning: "[c/ffeb6e:Pojawienie]"
+		Evolution: "[c/ffeb6e:Ewolucja]"
+		Shops: "[c/ffeb6e:Sklepy]"
+		Transfur: "[c/ffeb6e:Transformacja]"
+	}
 
 	NaturalBossSpawns: {
-		// Label: Natural Boss Spawns
-		// Tooltip: ""
+		Label: Bossowie mogą pojawiać się w sposób naturalny
+		Tooltip: Jeśli opcja ta jest wyłączona, bossowie mogą pojawić się tylko po użyciu przedmiotu służącego do ich przywołania.
 	}
 
 	SpawnNPCsInExternalBiomes: {
-		// Label: Spawn N P Cs In External Biomes
-		// Tooltip: ""
+		Label: Potwory mogą pojawiać się w biomach pochodzących z innych modów
+		Tooltip: Jeśli potwory z tego moda mogą pojawiać się w biomach z innych modów.
 	}
 
 	SpawnExternalNPCsInBiomes: {
-		// Label: Spawn External N P Cs In Biomes
-		// Tooltip: ""
-	}
-
-	EvolutionSize: {
-		// Tooltip: ""
-		// Label: Evolution Size
+		Label: Potwory z innych modów mogą pojawiać się w biomach
+		Tooltip: Jeśli potwory z innych modów mogą pojawiać się w biomach z tego moda.
 	}
 
 	Evolution: {
-		// Tooltip: ""
-		// Label: Evolution
+		Label: Ewolucja
+		Tooltip: Bestie śluzowate staną się silniejsze po pokonaniu każdego bossa.
 	}
 
-	Headers: {
-		// Evolution: Evolution Header
-		// Spawning: Spawning Header
-		// Transfur: Transfur Header
-		// Shops: Shops Header
-	}
-
-	NPCsCanTransfurPlayer: {
-		// Label: N P Cs Can Transfur Player
-		// Tooltip: ""
-	}
-
-	SellDebugItems: {
-		// Tooltip: ""
-		// Label: Sell Debug Items
-	}
-
-	SellFireworks: {
-		// Tooltip: ""
-		// Label: Sell Fireworks
+	EvolutionSize: {
+		Label: Wzrost
+		Tooltip: Bestie śluzowate również staną się większe.
 	}
 
 	SellFruitsAndHerbs: {
-		// Tooltip: ""
 		// Label: Sell Fruits And Herbs
+		// Tooltip: ""
+	}
+
+	SellFireworks: {
+		Label: Zawsze sprzedawaj fajerwerki
+		Tooltip: Jeśli ta opcja jest włączona, Dr. K będzie zawsze sprzedawał fajerwerki, a nie tylko podczas przyjęcia.
+	}
+
+	SellDebugItems: {
+		Label: Elementy debugowania
+		Tooltip: Jeśli włączone, Dr. K będzie sprzedawać przedmioty debugowe.
+	}
+
+	NPCsCanTransfurPlayer: {
+		Label: Postacie mogą transformować gracza
+		Tooltip: W większości przypadków, jeśli zostaniesz zabity przez śluzowatą bestię, staniesz się jednym z nich.
 	}
 }

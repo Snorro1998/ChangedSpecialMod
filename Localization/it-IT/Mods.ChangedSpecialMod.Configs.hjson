@@ -1,5 +1,5 @@
 ChangedSpecialModClientConfig: {
-	DisplayName: configurazione client
+	DisplayName: Configurazione Client
 
 	TransfurSound: {
 		Label: Suono della trasformazione
@@ -170,11 +170,6 @@ ChangedSpecialModClientConfig: {
 		Tooltip: Se nelle zone di melma può essere riprodotta musica breve e ripetitiva.
 	}
 
-	LoudFartGunSound: {
-		// Label: Loud Fart Gun Sound
-		// Tooltip: ""
-	}
-
 	ReverbSoundsInCave: {
 		// Label: Reverb Sounds In Cave
 		// Tooltip: ""
@@ -182,7 +177,7 @@ ChangedSpecialModClientConfig: {
 }
 
 WorldGenerationConfig: {
-	DisplayName: Generazione mondiale
+	DisplayName: Generazione Mondiale
 
 	Headers: {
 		WorldGenerationSteps: "[c/ffeb6e:Fasi di generazione del mondo]"
@@ -258,58 +253,58 @@ WorldGenerationConfig: {
 	}
 }
 
-NPCSpawningConfig: {
-	// DisplayName: N P C Spawning Config
+NPCConfig: {
+	DisplayName: Caratteri
+
+	Headers: {
+		Spawning: "[c/ffeb6e:Apparizione]"
+		Evolution: "[c/ffeb6e:Evoluzione]"
+		Shops: "[c/ffeb6e:Negozi]"
+		Transfur: "[c/ffeb6e:Trasformazione]"
+	}
 
 	NaturalBossSpawns: {
-		// Label: Natural Boss Spawns
-		// Tooltip: ""
+		Label: I boss possono apparire naturalmente
+		Tooltip: Se disabilitati, i boss possono apparire solo utilizzando il loro oggetto di evocazione.
 	}
 
 	SpawnNPCsInExternalBiomes: {
-		// Label: Spawn N P Cs In External Biomes
-		// Tooltip: ""
+		Label: I personaggi possono apparire in biomi provenienti da altre mod
+		Tooltip: Se i personaggi di questa mod possono apparire nei biomi di altre mod.
 	}
 
 	SpawnExternalNPCsInBiomes: {
-		// Label: Spawn External N P Cs In Biomes
-		// Tooltip: ""
-	}
-
-	EvolutionSize: {
-		// Tooltip: ""
-		// Label: Evolution Size
+		Label: Personaggi provenienti da altre mod possono apparire nei biomi
+		Tooltip: Se i personaggi provenienti da altre mod possono apparire nei biomi di questa mod.
 	}
 
 	Evolution: {
-		// Tooltip: ""
-		// Label: Evolution
+		Label: Evoluzione
+		Tooltip: Le bestie di melma diventeranno più forti con ogni boss sconfitto.
 	}
 
-	Headers: {
-		// Evolution: Evolution Header
-		// Spawning: Spawning Header
-		// Transfur: Transfur Header
-		// Shops: Shops Header
-	}
-
-	NPCsCanTransfurPlayer: {
-		// Label: N P Cs Can Transfur Player
-		// Tooltip: ""
-	}
-
-	SellDebugItems: {
-		// Tooltip: ""
-		// Label: Sell Debug Items
-	}
-
-	SellFireworks: {
-		// Tooltip: ""
-		// Label: Sell Fireworks
+	EvolutionSize: {
+		Label: Crescita
+		Tooltip: Le bestie di melma diventeranno più grandi.
 	}
 
 	SellFruitsAndHerbs: {
-		// Tooltip: ""
 		// Label: Sell Fruits And Herbs
+		// Tooltip: ""
+	}
+
+	SellFireworks: {
+		Label: Vendi sempre fuochi d'artificio
+		Tooltip: Se l'opzione è attiva, la Dott. K venderà sempre fuochi d'artificio, anziché farlo solo durante una festa.
+	}
+
+	SellDebugItems: {
+		Label: Elementi di debug
+		Tooltip: Se abilitata, la Dott. K venderà elementi di debug.
+	}
+
+	NPCsCanTransfurPlayer: {
+		Label: I personaggi possono trasformare il giocatore
+		Tooltip: Nella maggior parte dei casi, essere uccisi da una bestia melmosa ti trasformerà in una di esse.
 	}
 }

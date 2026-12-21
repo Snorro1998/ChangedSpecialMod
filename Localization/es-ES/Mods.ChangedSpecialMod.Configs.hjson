@@ -169,11 +169,6 @@ ChangedSpecialModClientConfig: {
 		Tooltip: Si en las zonas de limo puede sonar canciones cortas y repetitivas.
 	}
 
-	LoudFartGunSound: {
-		// Label: Loud Fart Gun Sound
-		// Tooltip: ""
-	}
-
 	ReverbSoundsInCave: {
 		// Label: Reverb Sounds In Cave
 		// Tooltip: ""
@@ -256,58 +251,58 @@ WorldGenerationConfig: {
 	}
 }
 
-NPCSpawningConfig: {
-	// DisplayName: N P C Spawning Config
+NPCConfig: {
+	DisplayName: Personajes
+
+	Headers: {
+		Spawning: "[c/ffeb6e:Aparición]"
+		Evolution: "[c/ffeb6e:Evolución]"
+		Shops: "[c/ffeb6e:Tiendas]"
+		Transfur: "[c/ffeb6e:Transformación]"
+	}
 
 	NaturalBossSpawns: {
-		// Label: Natural Boss Spawns
-		// Tooltip: ""
+		Label: Los jefes pueden aparecer naturalmente
+		Tooltip: Si está desactivado, los jefes solo pueden aparecer mediante el uso de su objeto de invocación.
 	}
 
 	SpawnNPCsInExternalBiomes: {
-		// Label: Spawn N P Cs In External Biomes
-		// Tooltip: ""
+		Label: Los personajes pueden aparecer en biomas de otros mods.
+		Tooltip: Si los personajes de este mod pueden aparecer en biomas de otros mods.
 	}
 
 	SpawnExternalNPCsInBiomes: {
-		// Label: Spawn External N P Cs In Biomes
-		// Tooltip: ""
-	}
-
-	EvolutionSize: {
-		// Tooltip: ""
-		// Label: Evolution Size
+		Label: Los personajes de otros mods pueden aparecer en los biomas.
+		Tooltip: Si los personajes de otros mods pueden aparecer en biomas de este mod.
 	}
 
 	Evolution: {
-		// Tooltip: ""
-		// Label: Evolution
+		Label: Evolución
+		Tooltip: Los monstruos se hacen más fuertes con cada jefe derrotado.
 	}
 
-	Headers: {
-		// Evolution: Evolution Header
-		// Spawning: Spawning Header
-		// Transfur: Transfur Header
-		// Shops: Shops Header
-	}
-
-	NPCsCanTransfurPlayer: {
-		// Label: N P Cs Can Transfur Player
-		// Tooltip: ""
-	}
-
-	SellDebugItems: {
-		// Tooltip: ""
-		// Label: Sell Debug Items
-	}
-
-	SellFireworks: {
-		// Tooltip: ""
-		// Label: Sell Fireworks
+	EvolutionSize: {
+		Label: Crecimiento
+		Tooltip: Los monstruos también crecerán.
 	}
 
 	SellFruitsAndHerbs: {
-		// Tooltip: ""
 		// Label: Sell Fruits And Herbs
+		// Tooltip: ""
+	}
+
+	SellFireworks: {
+		Label: Vende siempre fuegos artificiales
+		Tooltip: Si está habilitado, el Dr. K siempre venderá fuegos artificiales, en lugar de hacerlo solo durante una fiesta.
+	}
+
+	SellDebugItems: {
+		Label: Elementos de depuración
+		Tooltip: Si está habilitada, el Dr. K venderá elementos de depuración.
+	}
+
+	NPCsCanTransfurPlayer: {
+		Label: Los personajes pueden transformar al jugador.
+		Tooltip: En la mayoría de los casos, morir a manos de un monstruo te convertirá en uno de ellos.
 	}
 }

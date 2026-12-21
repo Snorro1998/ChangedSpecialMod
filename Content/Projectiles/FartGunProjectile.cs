@@ -31,8 +31,8 @@ namespace ChangedSpecialMod.Content.Projectiles
         public override void OnSpawn(IEntitySource source)
         {
             var soundID = SoundID.Item16;
-            if (ChangedSpecialModClientConfig.Instance.ReverbSoundsInCave)
-                soundID = Sounds.SoundFartReverb;
+            //if (ChangedSpecialModClientConfig.Instance.ReverbSoundsInCave)
+            //    soundID = Sounds.SoundFartReverb;
             SoundEngine.PlaySound(soundID, Projectile.Center);
             extraRotation = Main.rand.NextFloat((float)Math.PI * 2);
             Projectile.position += Projectile.velocity.SafeNormalize(Vector2.Zero) * 32;

@@ -169,11 +169,6 @@ ChangedSpecialModClientConfig: {
 		Tooltip: 如果能在黏液区域播放短小且重复的音乐。
 	}
 
-	LoudFartGunSound: {
-		// Label: Loud Fart Gun Sound
-		// Tooltip: ""
-	}
-
 	ReverbSoundsInCave: {
 		// Label: Reverb Sounds In Cave
 		// Tooltip: ""
@@ -256,58 +251,58 @@ WorldGenerationConfig: {
 	}
 }
 
-NPCSpawningConfig: {
-	// DisplayName: N P C Spawning Config
+NPCConfig: {
+	DisplayName: 人物
+
+	Headers: {
+		Spawning: "[c/ffeb6e:召唤]"
+		Evolution: "[c/ffeb6e:进化]"
+		Shops: "[c/ffeb6e:商店]"
+		Transfur: "[c/ffeb6e:转型]"
+	}
 
 	NaturalBossSpawns: {
-		// Label: Natural Boss Spawns
-		// Tooltip: ""
+		Label: BOSS 可能会自然出现
+		Tooltip: 若此功能已禁用，则只能通过使用召唤物品来生成BOSS。
 	}
 
 	SpawnNPCsInExternalBiomes: {
-		// Label: Spawn N P Cs In External Biomes
-		// Tooltip: ""
+		Label: 怪物可能会出现在来自其他模组的生物群系中。
+		Tooltip: 如果来自本模组的怪物可以在其他模组的生物群系中生成。
 	}
 
 	SpawnExternalNPCsInBiomes: {
-		// Label: Spawn External N P Cs In Biomes
-		// Tooltip: ""
-	}
-
-	EvolutionSize: {
-		// Tooltip: ""
-		// Label: Evolution Size
+		Label: 来自其他模组的怪物可能会出现在生物群系中。
+		Tooltip: 如果来自其他模组的怪物可以在本模组的生物群系中生成。
 	}
 
 	Evolution: {
-		// Tooltip: ""
-		// Label: Evolution
+		Label: 进化
+		Tooltip: 每击败一个 Boss，史莱姆就会变更强。
 	}
 
-	Headers: {
-		// Evolution: Evolution Header
-		// Spawning: Spawning Header
-		// Transfur: Transfur Header
-		// Shops: Shops Header
-	}
-
-	NPCsCanTransfurPlayer: {
-		// Label: N P Cs Can Transfur Player
-		// Tooltip: ""
-	}
-
-	SellDebugItems: {
-		// Tooltip: ""
-		// Label: Sell Debug Items
-	}
-
-	SellFireworks: {
-		// Tooltip: ""
-		// Label: Sell Fireworks
+	EvolutionSize: {
+		Label: 的成长
+		Tooltip: 史莱姆就会变大。
 	}
 
 	SellFruitsAndHerbs: {
-		// Tooltip: ""
 		// Label: Sell Fruits And Herbs
+		// Tooltip: ""
+	}
+
+	SellFireworks: {
+		Label: 常年销售烟花
+		Tooltip: 若启用此功能，K 博士将始终出售烟花，而不仅限于派对期间。
+	}
+
+	SellDebugItems: {
+		Label: 调试项
+		Tooltip: 如果启用此功能，K博士将出售调试物品。
+	}
+
+	NPCsCanTransfurPlayer: {
+		Label: 史莱姆可以同化玩家
+		Tooltip: 被史莱姆杀死后，大多数情况下你会变成史莱姆。
 	}
 }

@@ -169,11 +169,6 @@ ChangedSpecialModClientConfig: {
 		Tooltip: In den Schleimzonen kann kurze und sich wiederholende Lieder abgespielt werden.
 	}
 
-	LoudFartGunSound: {
-		// Label: Loud Fart Gun Sound
-		// Tooltip: ""
-	}
-
 	ReverbSoundsInCave: {
 		// Label: Reverb Sounds In Cave
 		// Tooltip: ""
@@ -256,58 +251,58 @@ WorldGenerationConfig: {
 	}
 }
 
-NPCSpawningConfig: {
-	// DisplayName: N P C Spawning Config
+NPCConfig: {
+	DisplayName: Charaktere
+
+	Headers: {
+		Spawning: "[c/ffeb6e:Erscheinen]"
+		Evolution: "[c/ffeb6e:Entwicklung]"
+		Shops: "[c/ffeb6e:Geschäfte]"
+		Transfur: "[c/ffeb6e:Verwandlung]"
+	}
 
 	NaturalBossSpawns: {
-		// Label: Natural Boss Spawns
-		// Tooltip: ""
+		Label: Bosse können auf natürliche Weise erscheinen
+		Tooltip: Ist dies deaktiviert, können Bosse nur durch die Verwendung ihres Beschwörungsgegenstands erscheinen.
 	}
 
 	SpawnNPCsInExternalBiomes: {
-		// Label: Spawn N P Cs In External Biomes
-		// Tooltip: ""
+		Label: Charaktere können in Biomen aus anderen Mods erscheinen
+		Tooltip: Falls Charaktere aus dieser Mod in Biomen anderer Mods erscheinen können.
 	}
 
 	SpawnExternalNPCsInBiomes: {
-		// Label: Spawn External N P Cs In Biomes
-		// Tooltip: ""
-	}
-
-	EvolutionSize: {
-		// Tooltip: ""
-		// Label: Evolution Size
+		Label: Charaktere aus anderen Mods können in Biomen dieser Mod erscheinen
+		Tooltip: Falls Charaktere aus anderen Mods in Biomen dieser Mod erscheinen können.
 	}
 
 	Evolution: {
-		// Tooltip: ""
-		// Label: Evolution
+		Label: Entwicklung
+		Tooltip: Die Schleimmonster werden mit jedem besiegten Boss stärker.
 	}
 
-	Headers: {
-		// Evolution: Evolution Header
-		// Spawning: Spawning Header
-		// Transfur: Transfur Header
-		// Shops: Shops Header
-	}
-
-	NPCsCanTransfurPlayer: {
-		// Label: N P Cs Can Transfur Player
-		// Tooltip: ""
-	}
-
-	SellDebugItems: {
-		// Tooltip: ""
-		// Label: Sell Debug Items
-	}
-
-	SellFireworks: {
-		// Tooltip: ""
-		// Label: Sell Fireworks
+	EvolutionSize: {
+		Label: Wachstum
+		Tooltip: Die Schleimmonster werden auch größer.
 	}
 
 	SellFruitsAndHerbs: {
-		// Tooltip: ""
 		// Label: Sell Fruits And Herbs
+		// Tooltip: ""
+	}
+
+	SellFireworks: {
+		Label: Verkaufe stets Feuerwerk
+		Tooltip: Wenn dies aktiviert ist, verkauft John stets Feuerwerkskörper – und nicht nur während einer Party.
+	}
+
+	SellDebugItems: {
+		Label: Debugging-Artikel
+		Tooltip: Falls diese Option aktiviert ist, wird Dr. K Debugging-Artikel verkaufen.
+	}
+
+	NPCsCanTransfurPlayer: {
+		Label: Charaktere können den Spieler verändern
+		Tooltip: Wenn man von einem Schleimmonster getötet wird, verwandelt man sich in den meisten Fällen selbst in eines.
 	}
 }

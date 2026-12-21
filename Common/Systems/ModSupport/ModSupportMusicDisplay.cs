@@ -58,6 +58,7 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
             AddTrack(changedMod, modName, author, Sounds.MusicWhiteTailChase2, "MusicWhiteTailChase2", defaultColors);
             AddTrack(changedMod, modName, author, Sounds.MusicWolfKing, "MusicWolfKing", defaultColors);
             AddTrack(changedMod, modName, author, Sounds.MusicBehemoth, "MusicBehemoth", defaultColors);
+            AddTrack(changedMod, modName, author, Sounds.MusicCrystalDragon, "MusicCrystalDragon", defaultColors);
             AddTrack(changedMod, modName, author, Sounds.MusicShark, "MusicShark", defaultColors);
             AddTrack(changedMod, modName, author, Sounds.MusicSquidDog, "MusicSquidDog", defaultColors);
 

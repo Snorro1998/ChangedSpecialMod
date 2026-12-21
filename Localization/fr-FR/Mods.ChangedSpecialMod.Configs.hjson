@@ -169,11 +169,6 @@ ChangedSpecialModClientConfig: {
 		Tooltip: Si des chansons courts et répétitifs peuvent être diffusés dans les zones de slime.
 	}
 
-	LoudFartGunSound: {
-		// Label: Loud Fart Gun Sound
-		// Tooltip: ""
-	}
-
 	ReverbSoundsInCave: {
 		// Label: Reverb Sounds In Cave
 		// Tooltip: ""
@@ -256,58 +251,58 @@ WorldGenerationConfig: {
 	}
 }
 
-NPCSpawningConfig: {
-	// DisplayName: N P C Spawning Config
+NPCConfig: {
+	DisplayName: Personnages
+
+	Headers: {
+		Spawning: "[c/ffeb6e:Apparition]"
+		Evolution: "[c/ffeb6e:Évolution]"
+		Shops: "[c/ffeb6e:Boutiques]"
+		Transfur: "[c/ffeb6e:Transformation]"
+	}
 
 	NaturalBossSpawns: {
-		// Label: Natural Boss Spawns
-		// Tooltip: ""
+		Label: Les boss peuvent apparaître naturellement
+		Tooltip: Si cette option est désactivée, les boss ne peuvent apparaître qu'au moyen de leur objet d'invocation.
 	}
 
 	SpawnNPCsInExternalBiomes: {
-		// Label: Spawn N P Cs In External Biomes
-		// Tooltip: ""
+		Label: Les personnages peuvent apparaître dans des biomes issus d'autres mods.
+		Tooltip: Si des personnages issus de ce mod peuvent apparaître dans des biomes provenant d'autres mods.
 	}
 
 	SpawnExternalNPCsInBiomes: {
-		// Label: Spawn External N P Cs In Biomes
-		// Tooltip: ""
-	}
-
-	EvolutionSize: {
-		// Tooltip: ""
-		// Label: Evolution Size
+		Label: Des personnages issus d'autres mods peuvent apparaître dans les biomes.
+		Tooltip: Si des personnages issus d'autres mods peuvent apparaître dans les biomes de ce mod.
 	}
 
 	Evolution: {
-		// Tooltip: ""
-		// Label: Evolution
+		Label: Évolution
+		Tooltip: Les monstres de gelée deviendront plus forts à chaque boss vaincu.
 	}
 
-	Headers: {
-		// Evolution: Evolution Header
-		// Spawning: Spawning Header
-		// Transfur: Transfur Header
-		// Shops: Shops Header
-	}
-
-	NPCsCanTransfurPlayer: {
-		// Label: N P Cs Can Transfur Player
-		// Tooltip: ""
-	}
-
-	SellDebugItems: {
-		// Tooltip: ""
-		// Label: Sell Debug Items
-	}
-
-	SellFireworks: {
-		// Tooltip: ""
-		// Label: Sell Fireworks
+	EvolutionSize: {
+		Label: Croissance
+		Tooltip: Les monstres grandissent aussi.
 	}
 
 	SellFruitsAndHerbs: {
-		// Tooltip: ""
 		// Label: Sell Fruits And Herbs
+		// Tooltip: ""
+	}
+
+	SellFireworks: {
+		Label: Vendez toujours des feux d’artifice
+		Tooltip: Si cette option est activée, le Dr. K vendra toujours des feux d’artifice, et non uniquement lors d’une fête.
+	}
+
+	SellDebugItems: {
+		Label: Articles de débogage
+		Tooltip: Si cette option est activée, le Dr. K vendra des articles de débogage.
+	}
+
+	NPCsCanTransfurPlayer: {
+		Label: Personnages peuvent assimiler le joueur
+		Tooltip: Se faire tuer par une bête de gelée vous transformera en l'une d'elles dans la plupart des cas.
 	}
 }

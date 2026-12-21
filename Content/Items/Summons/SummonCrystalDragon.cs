@@ -1,6 +1,6 @@
 using ChangedSpecialMod.Content.Items.Food;
+using ChangedSpecialMod.Content.Items.Placeable.Crystals;
 using ChangedSpecialMod.Content.NPCs;
-using ChangedSpecialMod.Utilities;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -33,8 +33,9 @@ namespace ChangedSpecialMod.Content.Items.Summons
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ModContent.ItemType<Orange>(), 1)
-                .AddIngredient(ModContent.ItemType<WhiteGoo>(), 10)
+                .AddIngredient(ItemID.Bone, 20)
+                .AddIngredient(ModContent.ItemType<BlackGoo>(), 10)
+                .AddIngredient(ModContent.ItemType<CrystalGreen>(), 5)
                 .AddTile(TileID.WorkBenches)
                 .Register();
         }

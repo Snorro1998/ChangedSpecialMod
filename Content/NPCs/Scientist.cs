@@ -382,11 +382,12 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public override void SetChatButtons(ref string button, ref string button2)
         {
+            var config = NPCConfig.Instance;
             button2 = Language.GetTextValue($"{ShopNamePath}.CycleShop");
 
-            var rockets = BirthdayParty.PartyIsUp;
-            var debugItems = ChangedSpecialModClientConfig.Instance.DebugItems;
-            if (shopIndex == 5 && !rockets)
+            var fireworks = BirthdayParty.PartyIsUp || config.SellFireworks;
+            var debugItems = config.SellDebugItems;
+            if (shopIndex == 5 && !fireworks)
                 shopIndex++;
 
             if (shopIndex == 6 && !debugItems)
@@ -409,8 +410,9 @@ namespace ChangedSpecialMod.Content.NPCs
             // Cycle shops
             else
             {
-                var fireworks = BirthdayParty.PartyIsUp;
-                var debugItems = ChangedSpecialModClientConfig.Instance.DebugItems;
+                var config = NPCConfig.Instance;
+                var fireworks = BirthdayParty.PartyIsUp || config.SellFireworks;
+                var debugItems = config.SellDebugItems;
 
                 shopIndex++;
 

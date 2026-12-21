@@ -169,11 +169,6 @@ ChangedSpecialModClientConfig: {
 		Tooltip: If short and repetitive music can play in the slime zones.
 	}
 
-	LoudFartGunSound: {
-		Label: Loud Fart Gun Sound
-		Tooltip: ""
-	}
-
 	ReverbSoundsInCave: {
 		Label: Reverb Sounds In Cave
 		Tooltip: ""
@@ -256,58 +251,58 @@ WorldGenerationConfig: {
 	}
 }
 
-NPCSpawningConfig: {
-	DisplayName: N P C Spawning Config
+NPCConfig: {
+	DisplayName: NPC
+
+	Headers: {
+		Spawning: "[c/ffeb6e:Spawning]"
+		Evolution: "[c/ffeb6e:Evolution]"
+		Shops: "[c/ffeb6e:Shops]"
+		Transfur: "[c/ffeb6e:Transfur]"
+	}
 
 	NaturalBossSpawns: {
 		Label: Natural Boss Spawns
-		Tooltip: ""
+		Tooltip: If disabled, bosses can only spawn by using their summon item.
 	}
 
 	SpawnNPCsInExternalBiomes: {
-		Label: Spawn N P Cs In External Biomes
-		Tooltip: ""
+		Label: Spawn NPCs In Other Mod Biomes
+		Tooltip: If NPCs from this mod can spawn in biomes from other mods.
 	}
 
 	SpawnExternalNPCsInBiomes: {
-		Label: Spawn External N P Cs In Biomes
-		Tooltip: ""
-	}
-
-	EvolutionSize: {
-		Tooltip: ""
-		Label: Evolution Size
+		Label: Spawn Other Mod NPCs In Biomes
+		Tooltip: If NPCs from other mods can spawn in biomes from this mod.
 	}
 
 	Evolution: {
-		Tooltip: ""
 		Label: Evolution
+		Tooltip: Latex beasts will grow stronger with every boss defeated.
 	}
 
-	Headers: {
-		Evolution: Evolution Header
-		Spawning: Spawning Header
-		Transfur: Transfur Header
-		Shops: Shops Header
-	}
-
-	NPCsCanTransfurPlayer: {
-		Label: N P Cs Can Transfur Player
-		Tooltip: ""
-	}
-
-	SellDebugItems: {
-		Tooltip: ""
-		Label: Sell Debug Items
-	}
-
-	SellFireworks: {
-		Tooltip: ""
-		Label: Sell Fireworks
+	EvolutionSize: {
+		Label: Growth
+		Tooltip: Latex beasts will also grow bigger.
 	}
 
 	SellFruitsAndHerbs: {
-		Tooltip: ""
 		Label: Sell Fruits And Herbs
+		Tooltip: ""
+	}
+
+	SellFireworks: {
+		Label: Sell Fireworks
+		Tooltip: If enabled, Dr. K will always sell fireworks instead of only during a party.
+	}
+
+	SellDebugItems: {
+		Label: Debug Items
+		Tooltip: If enabled, Dr. K will sell debug items.
+	}
+
+	NPCsCanTransfurPlayer: {
+		Label: NPCs Can Transfur Player
+		Tooltip: Getting killed by a latex beast will turn you into one of them in most cases.
 	}
 }

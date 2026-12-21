@@ -171,11 +171,6 @@ ChangedSpecialModClientConfig: {
 		Tooltip: В зонах со слизью может звучать короткая, повторяющаяся музыка.
 	}
 
-	LoudFartGunSound: {
-		// Label: Loud Fart Gun Sound
-		// Tooltip: ""
-	}
-
 	ReverbSoundsInCave: {
 		// Label: Reverb Sounds In Cave
 		// Tooltip: ""
@@ -259,58 +254,58 @@ WorldGenerationConfig: {
 	}
 }
 
-NPCSpawningConfig: {
-	// DisplayName: N P C Spawning Config
+NPCConfig: {
+	DisplayName: Персонажи
+
+	Headers: {
+		Spawning: "[c/ffeb6e:Появление]"
+		Evolution: "[c/ffeb6e:Эволюция]"
+		Shops: "[c/ffeb6e:Магазины]"
+		Transfur: "[c/ffeb6e:Трансформации]"
+	}
 
 	NaturalBossSpawns: {
-		// Label: Natural Boss Spawns
-		// Tooltip: ""
+		Label: Боссы могут появляться естественным образом
+		Tooltip: Если эта функция отключена, боссы могут появляться только при использовании предмета для их призыва.
 	}
 
 	SpawnNPCsInExternalBiomes: {
-		// Label: Spawn N P Cs In External Biomes
-		// Tooltip: ""
+		Label: Монстры могут появляться в биомах из других модов
+		Tooltip: Если монстры из этого мода могут появляться в биомах из других модов.
 	}
 
 	SpawnExternalNPCsInBiomes: {
-		// Label: Spawn External N P Cs In Biomes
-		// Tooltip: ""
-	}
-
-	EvolutionSize: {
-		// Tooltip: ""
-		// Label: Evolution Size
+		Label: В биомах могут появляться монстры из других модов
+		Tooltip: Если монстры из других модов могут появляться в биомах из этого мода.
 	}
 
 	Evolution: {
-		// Tooltip: ""
-		// Label: Evolution
+		Label: Эволюция
+		Tooltip: Слизистые существа становятся сильнее после каждого побеждённого босса.
 	}
 
-	Headers: {
-		// Evolution: Evolution Header
-		// Spawning: Spawning Header
-		// Transfur: Transfur Header
-		// Shops: Shops Header
-	}
-
-	NPCsCanTransfurPlayer: {
-		// Label: N P Cs Can Transfur Player
-		// Tooltip: ""
-	}
-
-	SellDebugItems: {
-		// Tooltip: ""
-		// Label: Sell Debug Items
-	}
-
-	SellFireworks: {
-		// Tooltip: ""
-		// Label: Sell Fireworks
+	EvolutionSize: {
+		Label: Рост
+		Tooltip: Слизистые существа также станут больше.
 	}
 
 	SellFruitsAndHerbs: {
-		// Tooltip: ""
 		// Label: Sell Fruits And Herbs
+		// Tooltip: ""
+	}
+
+	SellFireworks: {
+		Label: Всегда продавайте фейерверки
+		Tooltip: Если эта функция включена, Доктор К будет продавать фейерверки постоянно, а не только во время вечеринки.
+	}
+
+	SellDebugItems: {
+		Label: Предметы отладки
+		Tooltip: Если включено, Доктор К. будет продавать предметы отладки.
+	}
+
+	NPCsCanTransfurPlayer: {
+		Label: NPC могут трансформировать игрока
+		Tooltip: Смерть от слизистого существа обычно превращает вас в одно из них.
 	}
 }

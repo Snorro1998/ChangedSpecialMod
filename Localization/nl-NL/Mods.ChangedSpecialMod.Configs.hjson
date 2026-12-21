@@ -168,8 +168,8 @@ ChangedSpecialModClientConfig: {
 		Tooltip: Of korte, repeterende muziek afgespeeld kan worden in slijmgebieden.
 	}
 
-	LoudFartGunSound: {
-		// Label: Loud Fart Gun Sound
+	ReverbSoundsInCave: {
+		// Label: Reverb Sounds In Cave
 		// Tooltip: ""
 	}
 }
@@ -246,5 +246,61 @@ WorldGenerationConfig: {
 	LatexSpreadChance: {
 		Label: Slijmverspreidingskans
 		Tooltip: De kans van 1 op X dat slijm zich verspreidt naar andere blokken in hardmode.
+	}
+}
+
+NPCConfig: {
+	DisplayName: Karakters
+
+	Headers: {
+		Spawning: "[c/ffeb6e:Verschijnen]"
+		Evolution: "[c/ffeb6e:Evolutie]"
+		Shops: "[c/ffeb6e:Winkels]"
+		Transfur: "[c/ffeb6e:Transfur]"
+	}
+
+	NaturalBossSpawns: {
+		Label: Eindbazen kunnen op natuurlijke wijze verschijnen
+		Tooltip: Als deze optie uit staat, kunnen eindbazen alleen opgeroepen worden door middel van oproepvoorwerpen.
+	}
+
+	SpawnNPCsInExternalBiomes: {
+		Label: Monsters kunnen verschijnen in andere mods
+		Tooltip: Of monsters van deze mod kunnen verschijnen in klimaten van andere mods.
+	}
+
+	SpawnExternalNPCsInBiomes: {
+		Label: Monsters van andere mods kunnen verschijnen
+		Tooltip: Of monsters van andere mods in klimaten van deze mod kunnen verschijnen.
+	}
+
+	Evolution: {
+		Label: Evolutie
+		Tooltip: Slijmmonsters worden sterker per verslagen eindbaas.
+	}
+
+	EvolutionSize: {
+		Label: Groei
+		Tooltip: Slijmmonsters worden ook groter.
+	}
+
+	SellFruitsAndHerbs: {
+		// Label: Sell Fruits And Herbs
+		// Tooltip: ""
+	}
+
+	SellFireworks: {
+		Label: Verkoop altijd vuurwerk
+		Tooltip: Als dit aan staat, verkoopt Dr. K altijd vuurwerk en niet alleen tijdens een feestje.
+	}
+
+	SellDebugItems: {
+		Label: Debug Items
+		Tooltip: Als dit aan staat, verkoopt Dr. K debug items.
+	}
+
+	NPCsCanTransfurPlayer: {
+		Label: Monsters kunnen de speler transfurren
+		Tooltip: Als je wordt vermoord door een slijmmonster, zul je in de meeste gevallen in een veranderen.
 	}
 }

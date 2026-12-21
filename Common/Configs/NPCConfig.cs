@@ -3,9 +3,9 @@ using Terraria.ModLoader.Config;
 
 namespace ChangedSpecialMod.Common.Configs
 {
-    public sealed class NPCSpawningConfig : ModConfig
+    public sealed class NPCConfig : ModConfig
     {
-        public static NPCSpawningConfig Instance;
+        public static NPCConfig Instance;
         public override void OnLoaded()
         {
             Instance = this;
@@ -30,8 +30,8 @@ namespace ChangedSpecialMod.Common.Configs
         public bool EvolutionSize { get; set; }
 
         [Header("Shops")]
-        [DefaultValue(true)]
-        public bool SellFruitsAndHerbs { get; set; }
+        //[DefaultValue(true)]
+        //public bool SellFruitsAndHerbs { get; set; }
         [DefaultValue(false)]
         public bool SellFireworks { get; set; }
         [DefaultValue(false)]

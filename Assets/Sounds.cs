@@ -40,9 +40,9 @@ namespace ChangedSpecialMod.Assets
         public static readonly string MusicWhiteTailChase2 = Music("TheWhiteTailChasePart2");
         public static readonly string MusicWolfKing = Music("WolfKing");
         public static readonly string MusicBehemoth = Music("Behemoth");
+        public static readonly string MusicCrystalDragon = Music("CrystalDragon");
         public static readonly string MusicShark = Music("Shark");
         public static readonly string MusicSquidDog = Music("SquidDog");
-        public static readonly string MusicCrystalDragon = Music("CrystalDragon");
 
         public static readonly string Music30 = Music("Music30");
 

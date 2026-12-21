@@ -335,7 +335,7 @@ namespace ChangedSpecialMod
         {
             var changedNPC = npc?.Changed();
             var changedPlayer = Player.ChangedPlayer();
-            if (changedNPC != null && changedPlayer != null && changedNPC.GooType != GooType.Invalid && ChangedSpecialModClientConfig.Instance.NPCsCanTransfurPlayer)
+            if (changedNPC != null && changedPlayer != null && changedNPC.GooType != GooType.Invalid && NPCConfig.Instance.NPCsCanTransfurPlayer)
             {
                 var damage = hurtInfo.Damage;
                 // Damage would kill player

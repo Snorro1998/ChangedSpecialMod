@@ -111,16 +111,16 @@ Other
 
 0.5.8.2
 
-This update adds the Crystal Dragon boss. Some of his sprites are not fully finished, but you can at least try out the fight.
+This update adds the Crystal Dragon boss. He does not have any unique drops yet, but you can at least try out the fight.
 Also added more dialogue and improved NPC spawning on special world seeds.
 
 NPCs
 - Added Crystal Dragon Boss
 - Puro, Prototype and Dr K can talk about some wall decorations if they are near them
-- This means that Prototype can finally say things, instead of only making robot noises
 - They will only talk about the one closest to them
 - Things they will react to: Cheesy Pizza poster, Wall skeletons, Guide picasso, Sunflowers, The cursed man, Waldo, Yuuma the blue tiger
 - Increased drop change and amount for black and white goo
+- Removed the old Spike NPC that was used a long time ago in the Wolf King fight
 
 Config
 - Seperated world generation and NPC spawning options into their own menus
@@ -135,6 +135,7 @@ Special world seeds
 - Laboratory placement remains unchanged, meaning you have to dig up to the surface to fight the Wolf King and Behemoth, unless you use their boss summon items.
 
 Items
+- Added music box for the Crystal Dragon
 - Increased drop chance of books you can give to Puro for a reward (1 in 500 -> 1 in 400)
 - The titles of these books should be a bit less repetitive
 
@@ -144,13 +145,13 @@ Resprited
 
 Fixed
 - Some items used the wrong sprites
-- Black Latex could get stuck trying to chase a player
+- Black Latex could get stuck while chasing a player
 - The debug NPC "Squid Dog Tentacle Head" could spawn if the player was drunk
 - You could use lab tiles and caution blocks on an extractinator to get gems and ores
 - Some blocks did not merge properly
 
 Mods
-- Expanded support for Rocketerraria (previously the only support was that Puro says something funny if you have the Puro summon from that mod active)
+- Expanded support for Rocketerraria (previously the only support was that Puro would say something funny if you had the Puro summon from that mod active)
 - The 4 latex beasts from Rocketerraria can spawn in the biomes from this mod and vice versa
 
 Mod calls (technical)

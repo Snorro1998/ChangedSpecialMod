@@ -26,8 +26,8 @@ namespace ChangedSpecialMod.Common.Configs
         [DefaultValue(false)]
         public bool ShortMusic { get; set; }
 
-        [DefaultValue(false)]
-        public bool ReverbSoundsInCave { get; set; }
+        //[DefaultValue(false)]
+        //public bool ReverbSoundsInCave { get; set; }
 
         [Header("Npc")]
         [DefaultValue(true)]
@@ -43,17 +43,17 @@ namespace ChangedSpecialMod.Common.Configs
         public bool MonstersCanWearHats { get; set; }
 
         [Header("Transfur")]
-        [DefaultValue(false)]
-        public bool NPCsCanTransfurPlayer { get; set; }
+        //[DefaultValue(false)]
+        //public bool NPCsCanTransfurPlayer { get; set; }
 
         [DefaultValue(false)]
         public bool CustomHealthBar { get; set; }
 
-        [Header("Evolution")]
-        [DefaultValue(true)]
-        public bool Evolution { get; set; }
-        [DefaultValue(false)]
-        public bool EvolutionSize { get; set; }
+        //[Header("Evolution")]
+        //[DefaultValue(true)]
+        //public bool Evolution { get; set; }
+        //[DefaultValue(false)]
+        //public bool EvolutionSize { get; set; }
 
         [Header("Visuals")]
         [DefaultValue(false)]
@@ -65,7 +65,7 @@ namespace ChangedSpecialMod.Common.Configs
         public bool Holidays { get; set; }
         [DefaultValue(true)]
         public bool CustomDryadWorldStatus { get; set; }
-        [DefaultValue(false)]
-        public bool DebugItems { get; set; }
+        //[DefaultValue(false)]
+        //public bool DebugItems { get; set; }
     }
 }

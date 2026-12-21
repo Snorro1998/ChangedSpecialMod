@@ -45,6 +45,7 @@ namespace ChangedSpecialMod.Common.Systems
                 MusicLoader.AddMusicBox(Mod, MusicLoader.GetMusicSlot(Mod, Sounds.MusicWhiteTailChase2), ModContent.ItemType<MusicBoxWhiteTail>(), ModContent.TileType<MusicBoxWhiteTailTile>());
                 MusicLoader.AddMusicBox(Mod, MusicLoader.GetMusicSlot(Mod, Sounds.MusicWolfKing), ModContent.ItemType<MusicBoxWolfKing>(), ModContent.TileType<MusicBoxWolfKingTile>());
                 MusicLoader.AddMusicBox(Mod, MusicLoader.GetMusicSlot(Mod, Sounds.MusicBehemoth), ModContent.ItemType<MusicBoxBehemoth>(), ModContent.TileType<MusicBoxBehemothTile>());
+                MusicLoader.AddMusicBox(Mod, MusicLoader.GetMusicSlot(Mod, Sounds.MusicCrystalDragon), ModContent.ItemType<MusicBoxCrystalDragon>(), ModContent.TileType<MusicBoxCrystalDragonTile>());
                 MusicLoader.AddMusicBox(Mod, MusicLoader.GetMusicSlot(Mod, Sounds.MusicShark), ModContent.ItemType<MusicBoxShark>(), ModContent.TileType<MusicBoxSharkTile>());
                 MusicLoader.AddMusicBox(Mod, MusicLoader.GetMusicSlot(Mod, Sounds.MusicSquidDog), ModContent.ItemType<MusicBoxSquidDog>(), ModContent.TileType<MusicBoxSquidDogTile>());
                 MusicLoader.AddMusicBox(Mod, MusicLoader.GetMusicSlot(Mod, Sounds.MusicRun), ModContent.ItemType<MusicBoxRun>(), ModContent.TileType<MusicBoxRunTile>());

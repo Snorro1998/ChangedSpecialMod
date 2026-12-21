@@ -347,6 +347,7 @@ namespace ChangedSpecialMod.Content.NPCs
                 .Add(ModContent.ItemType<MusicBoxWhiteTail>())
                 .Add(ModContent.ItemType<MusicBoxWolfKing>())
                 .Add(ModContent.ItemType<MusicBoxBehemoth>())
+                .Add(ModContent.ItemType<MusicBoxCrystalDragon>())
                 .Add(ModContent.ItemType<MusicBoxShark>())
                 .Add(ModContent.ItemType<MusicBoxSquidDog>())
                 .Add(ModContent.ItemType<MusicBoxRun>())

@@ -1381,6 +1381,8 @@ namespace ChangedSpecialMod.Utilities
                 return 0;
             }
 
+            var spawnInExternalModBiomes = NPCConfig.Instance.SpawnNPCsInExternalBiomes;
+
             // Normal black latex
             if (gooType == GooType.Black || gooType == GooType.BlackOnly)
             {
@@ -1389,7 +1391,7 @@ namespace ChangedSpecialMod.Utilities
                     return spawnChance;
                 // Reduced chance to spawn in other mod biomes or their blocks them appearing much
                 // more often than the NPCs of those mods
-                if (ChangedSets.CanSpawnInOtherMods[npcType] && (BiomeChecks.InOtherModBlackBiome(spawnInfo) || IsBlackTileFromOtherMod))
+                if (ChangedSets.CanSpawnInOtherMods[npcType] && (spawnInExternalModBiomes && (BiomeChecks.InOtherModBlackBiome(spawnInfo) || IsBlackTileFromOtherMod)))
                     return 0.8f;
                 // Reduced chance to spawn on biome block if outside the biome
                 if (IsBlackTileFromChanged)
@@ -1405,7 +1407,7 @@ namespace ChangedSpecialMod.Utilities
                     return spawnChance;
                 // Reduced chance to spawn in other mod biomes or their blocks them appearing much
                 // more often than the NPCs of those mods
-                if (ChangedSets.CanSpawnInOtherMods[npcType] && (BiomeChecks.InOtherModWhiteBiome(spawnInfo) || IsBlackTileFromOtherMod))
+                if (ChangedSets.CanSpawnInOtherMods[npcType] && (spawnInExternalModBiomes && (BiomeChecks.InOtherModWhiteBiome(spawnInfo) || IsWhiteTileFromOtherMod)))
                     return 0.8f;
                 // Reduced chance to spawn on biome block if outside the biome
                 if (IsWhiteTileFromChanged)
