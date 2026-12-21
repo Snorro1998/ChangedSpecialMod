@@ -1,8 +1,5 @@
 ModName: Changed
-
-Authors: {
-	Shizi: シズ
-}
+Authors.Shizi: シズ
 
 Music: {
 	MusicBlackLatexZone: 黒いスライム地帯
@@ -24,6 +21,7 @@ Music: {
 	# Not 100% sure, because they have no names
 	MusicWolfKing: 狼の王
 	MusicBehemoth: ベヒモス
+	MusicCrystalDragon: クリスタル・ドラゴン
 	MusicShark: サメ
 	MusicSquidDog: イカ犬
 	Music30: 30.wav

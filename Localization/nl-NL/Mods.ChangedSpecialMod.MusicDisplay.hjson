@@ -1,8 +1,5 @@
 ModName: Changed
-
-Authors: {
-	Shizi: ShiZi
-}
+Authors.Shizi: ShiZi
 
 Music: {
 	MusicBlackLatexZone: Zwarte Slijmzone
@@ -24,6 +21,7 @@ Music: {
 	# Not 100% sure, because they have no names
 	MusicWolfKing: De Wolvenkoning
 	MusicBehemoth: De Reus
+	MusicCrystalDragon: Kristaldraak
 	MusicShark: De Haai
 	MusicSquidDog: Inktvishond
 	Music30: 30.wav
