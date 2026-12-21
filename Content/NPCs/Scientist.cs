@@ -321,7 +321,7 @@ namespace ChangedSpecialMod.Content.NPCs
         }
         public override bool CanTownNPCSpawn(int numTownNPCs)
         {
-            return DownedBossSystem.DownedBehemoth;
+            return DownedBossSystem.DownedBehemoth || DownedBossSystem.DownedCrystalDragon;
         }
 
         public override ITownNPCProfile TownNPCProfile()
@@ -460,6 +460,7 @@ namespace ChangedSpecialMod.Content.NPCs
                 .Add<Items.Summons.SummonWhiteTail>()
                 .Add<Items.Summons.SummonWolfKing>()
                 .Add<Items.Summons.SummonBehemoth>()
+                .Add<Items.Summons.SummonCrystalDragon>()
                 .Register();
 
             new NPCShop(Type, Shops[3].InternalName)

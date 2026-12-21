@@ -1268,3 +1268,8 @@ BlackLatexWood: {
 	// Tooltip: ""
 	// DisplayName: Black Latex Wood
 }
+
+SummonCrystalDragon: {
+	// DisplayName: Suspicious Looking Skull
+	// Tooltip: Summons the Crystal Dragon
+}

@@ -16,4 +16,9 @@ BossChecklistIntegration: {
 		SpawnInfo: On peut la trouver dans une pièce recouverte de gelée blanche.
 		DespawnMessage: Béhémoth ne te poursuit plus
 	}
+
+	CrystalDragon: {
+		// SpawnInfo: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.SpawnInfo
+		// DespawnMessage: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.DespawnMessage
+	}
 }

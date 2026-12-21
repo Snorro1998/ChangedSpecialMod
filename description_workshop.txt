@@ -7,7 +7,7 @@ This Terraria mod is about the game Changed by DragonSnow. It adds laboratories 
 	[*]3 town NPCs
 	[*]22 monsters
 	[*]Some extra monsters on the drunk world
-	[*]3 bosses
+	[*]4 bosses
 	[*]9 normal weapons and 5 upgradable weapons
 	[*]3 mounts
 	[*]Many furniture items

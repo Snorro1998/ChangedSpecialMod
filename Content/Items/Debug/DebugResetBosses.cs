@@ -22,9 +22,10 @@ namespace ChangedSpecialMod.Content.Items.Debug
         public override bool? UseItem(Player player)
         {
             Main.NewText(Language.GetTextValue("Mods.ChangedSpecialMod.Messages.BossProgressionReset"));
-            DownedBossSystem.DownedWolfKing = false;
             DownedBossSystem.DownedWhiteTail = false;
+            DownedBossSystem.DownedWolfKing = false;
             DownedBossSystem.DownedBehemoth = false;
+            DownedBossSystem.DownedCrystalDragon = false;
             return true;
         }
     }

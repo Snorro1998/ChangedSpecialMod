@@ -16,4 +16,9 @@ BossChecklistIntegration: {
 		SpawnInfo: Se puede encontrar en una habitación cubierta de limo blanco.
 		DespawnMessage: Behemot ya no te persigue
 	}
+
+	CrystalDragon: {
+		// SpawnInfo: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.SpawnInfo
+		// DespawnMessage: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.DespawnMessage
+	}
 }

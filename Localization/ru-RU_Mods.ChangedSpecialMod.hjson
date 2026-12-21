@@ -16,4 +16,9 @@ BossChecklistIntegration: {
 		SpawnInfo: Его можно найти в комнате, покрытой белой слизью.
 		DespawnMessage: бегемот больше не охотится за тобой.
 	}
+
+	CrystalDragon: {
+		// SpawnInfo: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.SpawnInfo
+		// DespawnMessage: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.DespawnMessage
+	}
 }

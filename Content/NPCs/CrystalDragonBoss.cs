@@ -1,3 +1,4 @@
+using ChangedSpecialMod.Common.Systems;
 using ChangedSpecialMod.Content.Biomes;
 using ChangedSpecialMod.Content.Projectiles;
 using ChangedSpecialMod.Utilities;
@@ -13,7 +14,6 @@ using Terraria.ModLoader;
 
 namespace ChangedSpecialMod.Content.NPCs
 {
-    [LegacyName("Spike")]
     [AutoloadBossHead]
     public class CrystalDragonBoss : ModNPC
 	{
@@ -25,7 +25,9 @@ namespace ChangedSpecialMod.Content.NPCs
             SlamDownGround,
             GetUp,
             CircleYufeng,
-            CircleShards
+            CircleShards,
+            Dash,
+            Leave
         }
 
         // Use names and logic similar to GameMaker
@@ -44,18 +46,25 @@ namespace ChangedSpecialMod.Content.NPCs
         public ref float AIState => ref NPC.ai[0];
         public ref float AITimer => ref NPC.ai[1];
         public ref float AIAttackCounter => ref NPC.ai[2];
+        public ref float AIStateVar => ref NPC.ai[3];
 
         public override void SetStaticDefaults() 
         {
 			Main.npcFrameCount[Type] = 7;
-            //ChangedUtils.HideFromBestiary(this);
+            NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
+            {
+                Velocity = 1f,
+                Scale = 0.5f,
+                PortraitScale = 0.5f
+            };
+            NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
         }
 
 		public override void SetDefaults() 
         {
-			NPC.width = 96;
-			NPC.height = 96;
-            NPC.damage = 40;
+			NPC.width = 128;
+			NPC.height = 128;
+            NPC.damage = 50;
             NPC.defense = 20;
             NPC.lifeMax = 20000;
             NPC.HitSound = SoundID.NPCHit1;
@@ -70,13 +79,16 @@ namespace ChangedSpecialMod.Content.NPCs
             SpawnModBiomes = new int[] { ModContent.GetInstance<BlackLatexSurfaceBiome>().Type };
 
             var changedNPC = NPC.Changed();
-            changedNPC.GooType = GooType.None;
+            changedNPC.GooType = GooType.Black;
+            changedNPC.DefaultHitEffect = true;
+            changedNPC.HitEffectScale = 2;
         }
 
         private void SwitchState(ActionState newState)
         {
             AIState = (float)newState;
             AITimer = 0;
+            AIStateVar = 0;
             NPC.netUpdate = true;
         }
 
@@ -97,8 +109,14 @@ namespace ChangedSpecialMod.Content.NPCs
             if (!NPC.HasValidTarget)
                 NPC.TargetClosest(false);
 
-            if (!NPC.HasValidTarget)
-                return;
+            if (AIState == (float)ActionState.Leave && NPC.HasValidTarget)
+            {
+                SwitchState(ActionState.Idle);
+            }
+            else if (AIState != (float)ActionState.Leave && !NPC.HasValidTarget)
+            {
+                SwitchState(ActionState.Leave);
+            }
 
             switch (AIState)
             {
@@ -122,6 +140,12 @@ namespace ChangedSpecialMod.Content.NPCs
                     break;
                 case (float)ActionState.CircleShards:
                     StateCircleShards();
+                    break;
+                case (float)ActionState.Dash:
+                    StateDash();
+                    break;
+                case (float)ActionState.Leave:
+                    StateLeave();
                     break;
             }
         }
@@ -159,6 +183,11 @@ namespace ChangedSpecialMod.Content.NPCs
                 {
                     AIAttackCounter++;
                     SwitchState(ActionState.MoveAbovePlayer);
+                }
+                else if (AIAttackCounter == 3)
+                {
+                    AIAttackCounter++;
+                    SwitchState(ActionState.Dash);
                 }
                 else
                 {
@@ -231,7 +260,100 @@ namespace ChangedSpecialMod.Content.NPCs
             else if (NPC.velocity.X > 0)
                 NPC.spriteDirection = 1;
 
-            NPC.ai[1]++;
+            AITimer++;
+        }
+
+        public void StateLeave()
+        {
+            if (AITimer == 0)
+                SwitchAnimation(animSlam);
+
+            NPC.velocity.X *= 0.95f;
+            NPC.velocity.Y -= 1;
+
+            if (NPC.position.Y < -NPC.height)
+            {
+                NPC.active = false;
+                NPC.netUpdate = true;
+                return;
+            }
+
+            AITimer++;
+        }
+
+        public void StateDash()
+        {
+            NPC.noTileCollide = true;
+            var target = Main.player[NPC.target];
+            var pos = NPC.Center;
+            var targetPos = target.Center;
+
+            int nDashes = 2 + (int)((1f - (float)NPC.life / (float)NPC.lifeMax) * 3f);
+            int dashTime = 120;
+
+            if (AITimer >= nDashes * dashTime)
+            {
+                SwitchState(ActionState.Idle);
+                return;
+            }
+
+            if (NPC.velocity.X > 0)
+                NPC.spriteDirection = 1;
+            else
+                NPC.spriteDirection = -1;
+
+            /*
+            var sprRot = NPC.velocity.ToRotation();
+            if (NPC.spriteDirection == 1)
+            {
+                NPC.rotation = sprRot;
+            }
+            else
+            {
+                NPC.rotation = (float)(Math.PI) + sprRot;
+            }
+            */
+
+            // Begin dash
+            if (AITimer % dashTime == 0)
+            {
+                SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
+                var directionToTarget = targetPos - pos;
+                directionToTarget = directionToTarget.SafeNormalize(Vector2.Zero);
+                NPC.velocity = 20 * directionToTarget;
+            }
+            // Dashing
+            else
+            {
+                var posDir = targetPos - pos;
+                var currentVelocity = NPC.velocity.Length();
+
+                var currentDir = NPC.velocity.SafeNormalize(Vector2.Zero);
+                var targetDir = posDir.SafeNormalize(Vector2.Zero);
+
+                float maxTurn = MathHelper.ToRadians(0.5f);
+                float angleDifference = currentDir.ToRotation().AngleTowards(targetDir.ToRotation(), maxTurn);
+                var newDir = angleDifference.ToRotationVector2();
+
+                NPC.velocity = newDir * currentVelocity;
+
+                if (NPC.velocity.X > 0 && pos.X > targetPos.X ||
+                    NPC.velocity.X < 0 && pos.X < targetPos.X)
+                {
+                    NPC.velocity *= 0.95f;
+                }
+
+                var tmpTime = AITimer % dashTime;
+                var timeFromEnd = 20;
+
+                if (tmpTime < dashTime - timeFromEnd && NPC.velocity.Length() < 0.1f)
+                {
+                    var diff = dashTime - tmpTime;
+                    AITimer += (diff - timeFromEnd);
+                }
+            }
+
+            AITimer++;
         }
 
         public void StateMoveAbovePlayer()
@@ -310,7 +432,7 @@ namespace ChangedSpecialMod.Content.NPCs
             else if (NPC.velocity.X > 0)
                 NPC.spriteDirection = 1;
 
-            NPC.ai[1]++;
+            AITimer++;
         }
 
         public void StateSlamDown()
@@ -318,6 +440,7 @@ namespace ChangedSpecialMod.Content.NPCs
             NPC.noTileCollide = false;
             var maxYSpeed = 20f;
             var yAccel = 0.5f;
+            NPC.damage = 2 * NPC.defDamage;
 
             if (AITimer == 0)
                 SwitchAnimation(animSlam);
@@ -325,7 +448,21 @@ namespace ChangedSpecialMod.Content.NPCs
             if (AITimer > 90 || (AITimer > 10 && NPC.velocity.Y == 0))
             {
                 NPC.velocity = Vector2.Zero;
+                SwitchState(ActionState.SlamDownGround);
+                return;
+            }
 
+            if (NPC.velocity.Y < maxYSpeed)
+                NPC.velocity.Y += yAccel;
+
+            AITimer++;
+        }
+
+        public void StateSlamDownGround()
+        {
+            if (AITimer == 0)
+            {
+                SwitchAnimation(animSlamContact);
                 // Taken from golem hitting the ground
                 SoundEngine.PlaySound(in SoundID.Item14, NPC.position);
                 for (int l = (int)NPC.position.X - 20; l < (int)NPC.position.X + NPC.width + 40; l += 20)
@@ -342,35 +479,28 @@ namespace ChangedSpecialMod.Content.NPCs
                 // Make goo globs
                 var pos = NPC.Center;
                 var nGlobs = 10;
+
+                nGlobs = 8 + (int)((1f - (float)NPC.life / (float)NPC.lifeMax) * 8f);
+
                 var anglePerGlob = Math.PI / nGlobs;
+
+                var projDamage = 25;
+                var projType = ModContent.ProjectileType<BlackLatexProjectile>();
 
                 for (int i = 0; i < nGlobs; i++)
                 {
                     var xSpeed = (float)Math.Cos(i * anglePerGlob);
                     var ySpeed = (float)Math.Sin(i * anglePerGlob);
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, new Vector2(xSpeed, ySpeed) * -10, ModContent.ProjectileType<WhiteLatexProjectile>(), 10, 0f, Main.myPlayer, 0f);
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, new Vector2(xSpeed, ySpeed) * -10, projType, projDamage, 0f, Main.myPlayer, 0f);
                 }
 
                 // Deerclops screen shake
                 PunchCameraModifier modifier4 = new PunchCameraModifier(NPC.Center, new Vector2(0f, -1f), 20f, 6f, 30, 1000f, "Deerclops");
                 Main.instance.CameraModifiers.Add(modifier4);
-
-                //SoundEngine.PlaySound(Sounds.SoundPlush, NPC.Center);
-                SwitchState(ActionState.SlamDownGround);
-                return;
             }
-
-            if (NPC.velocity.Y < maxYSpeed)
-                NPC.velocity.Y += yAccel;
-
-            AITimer++;
-        }
-
-        public void StateSlamDownGround()
-        {
-            if (AITimer == 0)
+            else
             {
-                SwitchAnimation(animSlamContact);
+                NPC.damage = NPC.defDamage;
             }
 
             if (AITimer >= 30)
@@ -403,7 +533,7 @@ namespace ChangedSpecialMod.Content.NPCs
         {
             NPC.noTileCollide = true;
 
-            if (NPC.ai[1] == 0)
+            if (AITimer == 0)
             {
                 if (Main.npc.Where(x => x.active && x.type == ModContent.NPCType<YufengCubTurbo>()).ToList().Count >= 10)
                 {
@@ -414,13 +544,13 @@ namespace ChangedSpecialMod.Content.NPCs
                 SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
             }
 
-            if (NPC.ai[1] > 120)
+            if (AITimer > 120)
             {
                 SwitchState(ActionState.Idle);
                 return;
             }
 
-            if (NPC.ai[1] % 30 == 0)
+            if (AITimer % 30 == 0)
             {
                 var pos = NPC.Center;
                 var tile = Framing.GetTileSafely(pos);
@@ -453,25 +583,25 @@ namespace ChangedSpecialMod.Content.NPCs
             }
                 //NPC.rotation = NPC.velocity.ToRotation();
 
-            NPC.ai[1]++;
+            AITimer++;
         }
 
         public void StateCircleShards()
         {
             NPC.noTileCollide = true;
 
-            if (NPC.ai[1] == 0)
+            if (AITimer == 0)
             {
                 SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
             }
 
-            if (NPC.ai[1] > 120)
+            if (AITimer > 120)
             {
                 SwitchState(ActionState.Idle);
                 return;
             }
 
-            if (NPC.ai[1] % 5 == 0)
+            if (AITimer % 5 == 0)
             {
                 var pos = NPC.Center;
                 var vel = NPC.velocity.SafeNormalize(new Vector2(1, 0));
@@ -486,14 +616,17 @@ namespace ChangedSpecialMod.Content.NPCs
                     0f
                 );
 
-                Projectile.NewProjectile(
-                    NPC.GetSource_FromAI(),
-                    pos,
-                    -vel * speedMulti,
-                    ProjectileID.FrostWave,
-                    25,
-                    0f
-                );
+                if (NPC.life < NPC.lifeMax / 2)
+                {
+                    Projectile.NewProjectile(
+                        NPC.GetSource_FromAI(),
+                        pos,
+                        -vel * speedMulti,
+                        ProjectileID.FrostWave,
+                        25,
+                        0f
+                    );
+                }
             }
 
             if (NPC.velocity == Vector2.Zero)
@@ -517,12 +650,11 @@ namespace ChangedSpecialMod.Content.NPCs
             }
             //NPC.rotation = NPC.velocity.ToRotation();
 
-            NPC.ai[1]++;
+            AITimer++;
         }
 
         public override void FindFrame(int frameHeight)
         {
-            NPC.gfxOffY = 8;
             imageCounter += imageSpeed;
             if (imageCounter >= ImageLength * 60)
             {
@@ -534,7 +666,46 @@ namespace ChangedSpecialMod.Content.NPCs
 
             var arrayIndex = (int)(imageCounter / 60D);
             imageIndex = animation[arrayIndex];
+
+            if (NPC.IsABestiaryIconDummy)
+            {
+                imageIndex = 5;
+            }
+
+
+            if (imageIndex == 4)
+                NPC.gfxOffY = 32;
+            else if (imageIndex == 5)
+                NPC.gfxOffY = 8f;
+            else
+                NPC.gfxOffY = 96;
+            
+            
             NPC.frame.Y = imageIndex * frameHeight;
+        }
+
+        public override void OnKill()
+        {
+            DownedBossSystem.DownedCrystalDragon = true;
+        }
+
+        public override void HitEffect(NPC.HitInfo hit)
+        {
+            if (NPC.life <= 0)
+            {
+                if (!Main.dedServ)
+                {
+                    Gore.NewGore(NPC.GetSource_Death(), NPC.position, NPC.velocity, Mod.Find<ModGore>("CrystalDragon1").Type, 1f);
+
+                    Gore.NewGore(NPC.GetSource_Death(), NPC.position, NPC.velocity, Mod.Find<ModGore>("CrystalDragon2").Type, 1f);
+                    Gore.NewGore(NPC.GetSource_Death(), NPC.position, NPC.velocity, Mod.Find<ModGore>("CrystalDragon2").Type, 1f);
+
+                    Gore.NewGore(NPC.GetSource_Death(), NPC.position, NPC.velocity, Mod.Find<ModGore>("CrystalDragon3").Type, 1f);
+                    Gore.NewGore(NPC.GetSource_Death(), NPC.position, NPC.velocity, Mod.Find<ModGore>("CrystalDragon3").Type, 1f);
+                    Gore.NewGore(NPC.GetSource_Death(), NPC.position, NPC.velocity, Mod.Find<ModGore>("CrystalDragon3").Type, 1f);
+                    Gore.NewGore(NPC.GetSource_Death(), NPC.position, NPC.velocity, Mod.Find<ModGore>("CrystalDragon3").Type, 1f);
+                }
+            }
         }
     }
 }

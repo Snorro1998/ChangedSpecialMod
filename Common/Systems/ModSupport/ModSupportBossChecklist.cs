@@ -17,7 +17,8 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
         {
             { "WhiteTail", 1.5f },
             { "WolfKing", 2.5f },
-            { "Behemoth", 5.5f }
+            { "Behemoth", 5.5f },
+            { "CrystalDragon", 7.5f }
             //{ "Shark", ??? },
             //{ "SquidDog", ??? },
         };
@@ -114,6 +115,29 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
                     ["spawnItems"] = ModContent.ItemType<SummonBehemoth>(),
                     ["collectibles"] = collection,
                     ["overrideHeadTextures"] = "ChangedSpecialMod/Content/NPCs/Behemoth_Head_Boss",
+                    ["customPortrait"] = portrait
+                });
+            }
+
+            // Crystal Dragon
+            {
+                string entryName = "CrystalDragon";
+                BossChecklistProgressionValues.TryGetValue(entryName, out float order);
+                int type = ModContent.NPCType<CrystalDragonBoss>();
+                List<int> collection = new List<int>();
+                Action<SpriteBatch, Rectangle, Color> portrait = (SpriteBatch sb, Rectangle rect, Color color) =>
+                {
+                    Texture2D texture = changedMod.Assets.Request<Texture2D>("Content/NPCs/CrystalDragon_Portrait").Value;
+                    Vector2 centered = new Vector2(rect.Center.X - (texture.Width / 2), rect.Center.Y - (texture.Height / 2));
+                    sb.Draw(texture, centered, color);
+                };
+                AddBoss(changedMod, entryName, order, () => DownedBossSystem.DownedCrystalDragon, type, new Dictionary<string, object>()
+                {
+                    ["spawnInfo"] = GetSpawnInfo(entryName),
+                    ["despawnMessage"] = GetDespawnMessage(entryName),
+                    ["spawnItems"] = ModContent.ItemType<SummonBehemoth>(),
+                    ["collectibles"] = collection,
+                    ["overrideHeadTextures"] = "ChangedSpecialMod/Content/NPCs/CrystalDragon_Head_Boss",
                     ["customPortrait"] = portrait
                 });
             }

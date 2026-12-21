@@ -16,4 +16,9 @@ BossChecklistIntegration: {
 		SpawnInfo: Si può trovare in una stanza ricoperta di melma bianca.
 		DespawnMessage: Colosso non ti sta più inseguendo
 	}
+
+	CrystalDragon: {
+		// SpawnInfo: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.SpawnInfo
+		// DespawnMessage: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.DespawnMessage
+	}
 }

@@ -151,7 +151,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
 		public override bool CanTownNPCSpawn(int numTownNPCs) 
 		{
-			return DownedBossSystem.DownedWhiteTail || DownedBossSystem.DownedWolfKing || DownedBossSystem.DownedBehemoth;
+			return DownedBossSystem.DownedWhiteTail || DownedBossSystem.DownedWolfKing || DownedBossSystem.DownedBehemoth || DownedBossSystem.DownedCrystalDragon;
 		}
 
         public override ITownNPCProfile TownNPCProfile() 

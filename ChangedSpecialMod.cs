@@ -124,6 +124,8 @@ namespace ChangedSpecialMod
                     return DownedBossSystem.DownedWolfKing;
                 case "behemoth":
                     return DownedBossSystem.DownedBehemoth;
+                case "crystaldragon":
+                    return DownedBossSystem.DownedCrystalDragon;
             }
 
             return false;

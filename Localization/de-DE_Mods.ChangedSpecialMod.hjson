@@ -16,4 +16,9 @@ BossChecklistIntegration: {
 		SpawnInfo: Kann in einem mit weißem Schleim bedeckten Raum gefunden werden.
 		DespawnMessage: Der Gigant jagt dich nicht mehr
 	}
+
+	CrystalDragon: {
+		// SpawnInfo: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.SpawnInfo
+		// DespawnMessage: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.DespawnMessage
+	}
 }

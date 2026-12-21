@@ -85,9 +85,11 @@ https://github.com/Snorro1998/ChangedSpecialMod
 This mod is a continuation of the old abandoned "ChangedMod" which had two monsters, one biome and some furniture items. The sprites of this mod were made by Hayden. Unfortunately, it can no longer be found in the mod browser.
 
 Art
-- DragonSnow4	       <Twitter>
-- Hayden_FencFoxo  <Twitter>      
+- DragonSnow4 (Twitter)
+- Hayden_FencFoxo (Twitter)      
 - Snorro
+- Night.exe (Creature of the Night painting)
+- Sano (The Dark Ninja painting)
 
 Programming
 - Snorro
@@ -109,8 +111,8 @@ Other
 
 0.5.8.2
 
-This update adds the Crystal Dragon boss. He is missing some sprites, but you can at least try out the fight.
-More dialogue and improvements to special world seeds.
+This update adds the Crystal Dragon boss. Some of his sprites are not fully finished, but you can at least try out the fight.
+Also added more dialogue and improved NPC spawning on special world seeds.
 
 NPCs
 - Added Crystal Dragon Boss
@@ -148,7 +150,7 @@ Fixed
 - Some blocks did not merge properly
 
 Mods
-- Expanded support for Rocketerraria (previously Puro would only say something funny if you had the Puro summon from that mod active)
+- Expanded support for Rocketerraria (previously the only support was that Puro says something funny if you have the Puro summon from that mod active)
 - The 4 latex beasts from Rocketerraria can spawn in the biomes from this mod and vice versa
 
 Mod calls (technical)

@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ModLoader.Config;
 
 namespace ChangedSpecialMod.Content.NPCs.AIStyles
 {
@@ -312,14 +314,21 @@ namespace ChangedSpecialMod.Content.NPCs.AIStyles
             }
             else
             {
-                var xSpeedMax = 6f;     //4
+                var xSpeedMax = 5f;     //6, 4
                 var xDeaccel = 0.3f;    //0.1f
                 var xAccel = 0.15f;      //0.05f
 
-                var ySpeedMax = 4.0f;   //1.5f
+                var ySpeedMax = 3.0f;   //4.0, 1.5
                 var yAccel = 0.3f;     //0.04f
                 var yAccel2 = 0.2f;    //0.03f
                 var yAccel3 = 0.35f;     //0.05f
+
+                var dragonBoss = Main.npc.FirstOrDefault(x => x.active && x.type == ModContent.NPCType<CrystalDragonBoss>());
+                if (dragonBoss != null)
+                {
+                    xSpeedMax += (1f - (float)dragonBoss.life / (float)dragonBoss.lifeMax) * 3f;
+                    xSpeedMax += (1f - (float)dragonBoss.life / (float)dragonBoss.lifeMax) * 2f;
+                }
 
                 // facing left, speed greater than min xspeed
                 if (npc.direction == -1 && npc.velocity.X > -xSpeedMax)

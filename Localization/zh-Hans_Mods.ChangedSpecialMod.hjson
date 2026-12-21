@@ -16,4 +16,9 @@ BossChecklistIntegration: {
 		SpawnInfo: 可以在一个布满白色粘液的房间里找到。
 		DespawnMessage: 巨人不再追杀你了。
 	}
+
+	CrystalDragon: {
+		// SpawnInfo: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.SpawnInfo
+		// DespawnMessage: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.DespawnMessage
+	}
 }

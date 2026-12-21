@@ -33,6 +33,7 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
             AddToMutantShop("WhiteTail", "SummonWhiteTail", () => DownedBossSystem.DownedWhiteTail, Item.buyPrice(gold: 2));
             AddToMutantShop("WolfKing", "SummonWolfKing", () => DownedBossSystem.DownedWolfKing, Item.buyPrice(gold: 2));
             AddToMutantShop("Behemoth", "SummonBehemoth", () => DownedBossSystem.DownedBehemoth, Item.buyPrice(gold: 2));
+            AddToMutantShop("CrystalDragon", "SummonCrystalDragon", () => DownedBossSystem.DownedCrystalDragon, Item.buyPrice(gold: 2));
         }
     }
 }

@@ -9,18 +9,24 @@ namespace ChangedSpecialMod.Common.Systems
         public static bool DownedWhiteTail = false;
         public static bool DownedBehemoth = false;
         public static bool DownedWolfKing = false;
+        public static bool DownedCrystalDragon = false;
+        
         public static bool DownedShark = false;
         public static bool DownedSquidDog = false;
-        public static bool DownedCrystalDragon = false;
+        
         public static bool ColinCanSpawn = false;
         public static int ExploredLabVersion = -1;
 
         public override void ClearWorld()
         {
             DownedWhiteTail = false;
-            DownedBehemoth = false;
             DownedWolfKing = false;
+            DownedBehemoth = false;
+            DownedCrystalDragon = false;
+            
             DownedShark = false;
+            DownedSquidDog = false;
+
             ColinCanSpawn = false;
             ExploredLabVersion = -1;
         }
@@ -30,10 +36,13 @@ namespace ChangedSpecialMod.Common.Systems
             // Bosses killed
             if (DownedWhiteTail)
                 tag[nameof(DownedWhiteTail)] = true;
-            if (DownedBehemoth)
-                tag[nameof(DownedBehemoth)] = true;
             if (DownedWolfKing)
                 tag[nameof(DownedWolfKing)] = true;
+            if (DownedBehemoth)
+                tag[nameof(DownedBehemoth)] = true;
+            if (DownedCrystalDragon)
+                tag[nameof(DownedCrystalDragon)] = true;
+
             if (DownedShark)
                 tag[nameof(DownedShark)] = true;
             if (DownedSquidDog)
@@ -49,8 +58,10 @@ namespace ChangedSpecialMod.Common.Systems
         public override void LoadWorldData(TagCompound tag)
         {
             DownedWhiteTail = tag.ContainsKey(nameof(DownedWhiteTail));
-            DownedBehemoth = tag.ContainsKey(nameof(DownedBehemoth));
             DownedWolfKing = tag.ContainsKey(nameof(DownedWolfKing));
+            DownedBehemoth = tag.ContainsKey(nameof(DownedBehemoth));
+            DownedCrystalDragon = tag.ContainsKey(nameof(DownedCrystalDragon));
+
             DownedShark = tag.ContainsKey(nameof(DownedShark));
             DownedSquidDog = tag.ContainsKey(nameof(DownedSquidDog));
             DownedCrystalDragon = tag.ContainsKey(nameof(DownedCrystalDragon));
@@ -60,14 +71,14 @@ namespace ChangedSpecialMod.Common.Systems
 
         public override void NetSend(BinaryWriter writer)
         {
-            writer.WriteFlags(DownedWhiteTail, DownedBehemoth, DownedWolfKing, DownedShark, DownedSquidDog, DownedCrystalDragon);
+            writer.WriteFlags(DownedWhiteTail, DownedWolfKing, DownedBehemoth, DownedCrystalDragon, DownedShark, DownedSquidDog, DownedCrystalDragon);
             writer.WriteFlags(ColinCanSpawn);
             writer.Write7BitEncodedInt(ExploredLabVersion);
         }
 
         public override void NetReceive(BinaryReader reader)
         {
-            reader.ReadFlags(out DownedWhiteTail, out DownedBehemoth, out DownedWolfKing, out DownedShark, out DownedSquidDog, out DownedCrystalDragon);
+            reader.ReadFlags(out DownedWhiteTail, out DownedWolfKing, out DownedBehemoth, out DownedCrystalDragon, out DownedShark, out DownedSquidDog, out DownedCrystalDragon);
             reader.ReadFlags(out ColinCanSpawn);
             ExploredLabVersion = reader.Read7BitEncodedInt();
         }

@@ -168,8 +168,8 @@ namespace ChangedSpecialMod.Common.Systems
                     case "Behemoth":
                         boss.downed = DownedBossSystem.DownedBehemoth;
                         break;
-                    case "Shark":
-                        boss.downed = DownedBossSystem.DownedShark;
+                    case "CrystalDragon":
+                        boss.downed = DownedBossSystem.DownedCrystalDragon;
                         break;
                 }
             }
@@ -312,7 +312,8 @@ namespace ChangedSpecialMod.Common.Systems
                         {
                             new DownedBossObject("WhiteTail", 1.5f),
                             new DownedBossObject("WolfKing", 2.5f),
-                            new DownedBossObject("Behemoth", 5.5f)
+                            new DownedBossObject("Behemoth", 5.5f),
+                            new DownedBossObject("CrystalDragon", 7.5f),
                         }
                     }
                 };

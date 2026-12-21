@@ -530,8 +530,15 @@ Mods: {
 				Description: Uma gosma preta mutante que desenvolveu asas, permitindo-lhe voar para qualquer lugar.
 			}
 
-			// CrystalDragonBoss.DisplayName: Crystal Dragon Boss
-			// YufengCubTurbo.DisplayName: Yufeng Cub Turbo
+			CrystalDragonBoss: {
+				// DisplayName: Crystal Dragon
+				// Description: Big boy.
+			}
+
+			YufengCubTurbo: {
+				// DisplayName: Yufeng Cub
+				// Description: A mutated Black Latex that has grown wings, allowing him to fly anywhere.
+			}
 		}
 
 		Emotes: {

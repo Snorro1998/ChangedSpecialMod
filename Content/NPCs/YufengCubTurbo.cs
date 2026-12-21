@@ -23,9 +23,9 @@ namespace ChangedSpecialMod.Content.NPCs
         {
             NPC.width = 18;
 			NPC.height = 45;
-            NPC.damage = 25;
-            NPC.defense = 10;
-            NPC.lifeMax = 70;
+            NPC.damage = 40;
+            NPC.defense = 20;
+            NPC.lifeMax = 160;
             NPC.HitSound = SoundID.NPCHit1;
             NPC.DeathSound = SoundID.NPCDeath1;
 			NPC.value = 60f;
@@ -36,7 +36,7 @@ namespace ChangedSpecialMod.Content.NPCs
             SpawnModBiomes = new int[] { ModContent.GetInstance<BlackLatexSurfaceBiome>().Type };
 
             var changedNPC = NPC.Changed();
-            changedNPC.AdjustStatScaling(NPC);
+            //changedNPC.AdjustStatScaling(NPC);
             changedNPC.SetNPCName(NPC);
             changedNPC.GooType = GooType.Black;
             changedNPC.ElementType = ElementType.Wind;

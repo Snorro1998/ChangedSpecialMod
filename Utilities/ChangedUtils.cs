@@ -1055,7 +1055,7 @@ namespace ChangedSpecialMod.Utilities
         {
             // Skeletron or others if you skipped him
             var downedVanilla = NPC.downedBoss3 || Main.hardMode;
-            return downedVanilla || DownedBossSystem.DownedBehemoth;
+            return downedVanilla || DownedBossSystem.DownedBehemoth || DownedBossSystem.DownedCrystalDragon;
         }
 
         public static bool PlayerIsWearingBalloon(Player player)
