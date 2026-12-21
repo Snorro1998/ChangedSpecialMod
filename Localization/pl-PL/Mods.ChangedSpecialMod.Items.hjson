@@ -1249,11 +1249,6 @@ ElastiteBlock: {
 	// DisplayName: Elastite Block
 }
 
-PolymerPress: {
-	// DisplayName: Polymer Press
-	// Tooltip: ""
-}
-
 Press: {
 	// DisplayName: Press
 	// Tooltip: Used to make paper and material rolls
@@ -1270,6 +1265,11 @@ BlackLatexWood: {
 }
 
 SummonCrystalDragon: {
-	// DisplayName: Suspicious Looking Skull
-	// Tooltip: Summons the Crystal Dragon
+	DisplayName: Podejrzana Czaszka
+	Tooltip: Przywołuje Kryształowego Smoka
+}
+
+MusicBoxCrystalDragon: {
+	DisplayName: Pozytywka (Kryształowy Smok)
+	Tooltip: Przez ShiZi
 }

@@ -1249,11 +1249,6 @@ ElastiteBlock: {
 	DisplayName: Elastite Block
 }
 
-PolymerPress: {
-	DisplayName: Polymer Press
-	Tooltip: ""
-}
-
 Press: {
 	DisplayName: Press
 	Tooltip: Used to make paper and material rolls
@@ -1272,4 +1267,9 @@ BlackLatexWood: {
 SummonCrystalDragon: {
 	DisplayName: Suspicious Looking Skull
 	Tooltip: Summons the Crystal Dragon
+}
+
+MusicBoxCrystalDragon: {
+	DisplayName: Music Box (Crystal Dragon)
+	Tooltip: By ShiZi
 }
