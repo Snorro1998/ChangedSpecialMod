@@ -532,7 +532,7 @@ Mods: {
 
 			CrystalDragonBoss: {
 				DisplayName: Crystal Dragon
-				Description: Big boy.
+				Description: What's worse than a slime monster? A giant flying slime monster.
 			}
 
 			YufengCubTurbo: {
@@ -733,8 +733,6 @@ Mods: {
 				StormDrake: Storm Drake
 			}
 		}
-
-		Ecotones.BlackLatexSurfaceEcotone: BlackLatexSurfaceEcotone
 	}
 }
 

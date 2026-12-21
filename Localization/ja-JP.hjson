@@ -514,7 +514,7 @@ Mods: {
 			SquidDogTentacleBody.DisplayName: Squid Dog Tentacle Body
 			SquidDogBoss.DisplayName: Squid Dog Boss
 			SquidDogTentacleHead.DisplayName: Squid Dog Tentacle Head
-			
+
 			MingCat: {
 				DisplayName: 鳴く猫
 				Description: ニャー
@@ -526,6 +526,16 @@ Mods: {
 			}
 
 			YufengCub: {
+				DisplayName: ユーフェンの子犬
+				Description: 翼が生え、どこへでも飛んでいけるようになった、変異した黒いスライム。
+			}
+
+			CrystalDragonBoss: {
+				DisplayName: クリスタル・ドラゴン
+				Description: 巨大なスライムの怪物よりさらにひどいものとは？ それは、空を飛ぶ巨大なスライムの怪物だ。
+			}
+
+			YufengCubTurbo: {
 				DisplayName: ユーフェンの子犬
 				Description: 翼が生え、どこへでも飛んでいけるようになった、変異した黒いスライム。
 			}
@@ -574,6 +584,7 @@ Mods: {
 			}
 
 			Elevator: Elevator
+			// ElastiteTile.MapEntry: Elastite Tile
 		}
 
 		Keybinds.TransfurAttack.DisplayName: Ability

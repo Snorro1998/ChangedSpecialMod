@@ -18,7 +18,8 @@ BossChecklistIntegration: {
 	}
 
 	CrystalDragon: {
-		// SpawnInfo: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.SpawnInfo
-		// DespawnMessage: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.DespawnMessage
+		EntryName: Drago di Cristallo
+		SpawnInfo: Può essere evocato con un teschio dall'aspetto sospetto.
+		DespawnMessage: Drago di Cristallo non ti sta più inseguendo
 	}
 }

@@ -531,13 +531,13 @@ Mods: {
 			}
 
 			CrystalDragonBoss: {
-				// DisplayName: Crystal Dragon
-				// Description: Big boy.
+				DisplayName: Dragón de Cristal
+				Description: ¿Qué es peor que un monstruo de baba gigante? Un monstruo de baba gigante y volador.
 			}
 
 			YufengCubTurbo: {
-				// DisplayName: Yufeng Cub
-				// Description: A mutated Black Latex that has grown wings, allowing him to fly anywhere.
+				DisplayName: Cachorro de Yufeng
+				Description: Un Látex mutado al que le han crecido alas, lo que le permite volar a cualquier parte.
 			}
 		}
 
@@ -733,8 +733,6 @@ Mods: {
 				// StormDrake: Storm Drake
 			}
 		}
-
-		// Ecotones.BlackLatexSurfaceEcotone: BlackLatexSurfaceEcotone
 	}
 }
 

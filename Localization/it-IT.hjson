@@ -531,13 +531,13 @@ Mods: {
 			}
 
 			CrystalDragonBoss: {
-				// DisplayName: Crystal Dragon
-				// Description: Big boy.
+				DisplayName: Drago di Cristallo
+				Description: Cosa c'è di peggio di un mostro di melma gigante? Un mostro di melma gigante volante.
 			}
 
 			YufengCubTurbo: {
-				// DisplayName: Yufeng Cub
-				// Description: A mutated Black Latex that has grown wings, allowing him to fly anywhere.
+				DisplayName: Cucciolo di Yufeng
+				Description: Una melma nera mutata a cui sono spuntate le ali, che gli permettono di volare ovunque.
 			}
 		}
 
@@ -733,8 +733,6 @@ Mods: {
 				// StormDrake: Storm Drake
 			}
 		}
-
-		// Ecotones.BlackLatexSurfaceEcotone: BlackLatexSurfaceEcotone
 	}
 }
 

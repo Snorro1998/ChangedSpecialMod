@@ -18,7 +18,8 @@ BossChecklistIntegration: {
 	}
 
 	CrystalDragon: {
-		// SpawnInfo: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.SpawnInfo
-		// DespawnMessage: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.DespawnMessage
+		EntryName: 水晶龙
+		SpawnInfo: 可用一个看起来可疑的头骨进行召唤。
+		DespawnMessage: 水晶龙不再追杀你了。
 	}
 }

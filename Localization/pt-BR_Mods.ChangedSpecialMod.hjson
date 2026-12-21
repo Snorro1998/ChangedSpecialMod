@@ -18,7 +18,8 @@ BossChecklistIntegration: {
 	}
 
 	CrystalDragon: {
-		// SpawnInfo: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.SpawnInfo
-		// DespawnMessage: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.DespawnMessage
+		EntryName: Dragão de Cristal
+		SpawnInfo: Pode ser invocado com um crânio de aparência suspeita
+		DespawnMessage: Dragão de Cristal não está mais atrás de você.
 	}
 }

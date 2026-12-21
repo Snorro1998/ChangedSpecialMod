@@ -531,13 +531,13 @@ Mods: {
 			}
 
 			CrystalDragonBoss: {
-				// DisplayName: Crystal Dragon
-				// Description: Big boy.
+				DisplayName: Kryształowy Smok
+				Description: Co jest gorsze od gigantycznego śluzowatego potwora? Gigantyczny latający śluzowaty potwór.
 			}
 
 			YufengCubTurbo: {
-				// DisplayName: Yufeng Cub
-				// Description: A mutated Black Latex that has grown wings, allowing him to fly anywhere.
+				DisplayName: Szczeniak Yufeng
+				Description: Zmutowany czarny szlam, któremu wyrosły skrzydła, pozwalające mu latać gdziekolwiek.
 			}
 		}
 
@@ -733,8 +733,6 @@ Mods: {
 				// StormDrake: Storm Drake
 			}
 		}
-
-		// Ecotones.BlackLatexSurfaceEcotone: BlackLatexSurfaceEcotone
 	}
 }
 

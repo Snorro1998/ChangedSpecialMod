@@ -531,13 +531,13 @@ Mods: {
 			}
 
 			CrystalDragonBoss: {
-				// DisplayName: Crystal Dragon
-				// Description: Big boy.
+				DisplayName: Dragão de Cristal
+				Description: O que é pior do que um monstro de gosma gigante? Um monstro de gosma gigante voador.
 			}
 
 			YufengCubTurbo: {
-				// DisplayName: Yufeng Cub
-				// Description: A mutated Black Latex that has grown wings, allowing him to fly anywhere.
+				DisplayName: Filhote de Yufeng
+				Description: Uma gosma preta mutante que desenvolveu asas, permitindo-lhe voar para qualquer lugar.
 			}
 		}
 
@@ -733,8 +733,6 @@ Mods: {
 				// StormDrake: Storm Drake
 			}
 		}
-
-		// Ecotones.BlackLatexSurfaceEcotone: BlackLatexSurfaceEcotone
 	}
 }
 

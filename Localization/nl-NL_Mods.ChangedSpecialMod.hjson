@@ -16,4 +16,10 @@ BossChecklistIntegration: {
 		SpawnInfo: Is te vinden in een kamer waarvan de muren bedekt zijn met wit slijm.
 		DespawnMessage: De Reus zit niet meer achter je aan
 	}
+
+	CrystalDragon: {
+		EntryName: Kristaldraak
+		SpawnInfo: Kan opgeroepen worden met een verdacht uitziende schedel.
+		DespawnMessage: De Kristaldraak zit niet meer achter je aan
+	}
 }

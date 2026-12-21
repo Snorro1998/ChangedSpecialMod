@@ -8,8 +8,10 @@ using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent.Bestiary;
 using Terraria.Graphics.CameraModifiers;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace ChangedSpecialMod.Content.NPCs
@@ -82,6 +84,14 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.GooType = GooType.Black;
             changedNPC.DefaultHitEffect = true;
             changedNPC.HitEffectScale = 2;
+        }
+
+        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+        {
+            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
+            {
+                new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.ChangedSpecialMod.NPCs.CrystalDragonBoss.Description")),
+            });
         }
 
         private void SwitchState(ActionState newState)

@@ -531,13 +531,13 @@ Mods: {
 			}
 
 			CrystalDragonBoss: {
-				// DisplayName: Crystal Dragon
-				// Description: Big boy.
+				DisplayName: Kristalldrache
+				Description: Was ist schlimmer als ein riesiges Schleimmonster? Ein riesiges, fliegendes Schleimmonster.
 			}
 
 			YufengCubTurbo: {
-				// DisplayName: Yufeng Cub
-				// Description: A mutated Black Latex that has grown wings, allowing him to fly anywhere.
+				DisplayName: Yufengwelpe
+				Description: Ein mutierter schwarzer Schleim, dem Flügel gewachsen sind, die es ihm ermöglichen, überall hin zu fliegen.
 			}
 		}
 
@@ -733,8 +733,6 @@ Mods: {
 				// StormDrake: Storm Drake
 			}
 		}
-
-		// Ecotones.BlackLatexSurfaceEcotone: BlackLatexSurfaceEcotone
 	}
 }
 

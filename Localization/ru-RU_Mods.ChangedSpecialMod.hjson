@@ -18,7 +18,8 @@ BossChecklistIntegration: {
 	}
 
 	CrystalDragon: {
-		// SpawnInfo: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.SpawnInfo
-		// DespawnMessage: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.DespawnMessage
+		EntryName: Хрустальный дракон
+		SpawnInfo: Можно призвать с помощью подозрительно выглядящего черепа
+		DespawnMessage: Хрустальный дракон больше не охотится за тобой.
 	}
 }

@@ -18,7 +18,8 @@ BossChecklistIntegration: {
 	}
 
 	CrystalDragon: {
-		// SpawnInfo: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.SpawnInfo
-		// DespawnMessage: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.DespawnMessage
+		EntryName: Kristalldrache
+		SpawnInfo: Kann mit einem verdächtig aussehenden Schädel herbeigerufen werden.
+		DespawnMessage: Der Kristalldrache jagt dich nicht mehr
 	}
 }

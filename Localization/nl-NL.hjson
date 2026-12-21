@@ -529,6 +529,16 @@ Mods: {
 				DisplayName: Yufengpup
 				Description: Een gemuteerde Zwarte Slijm die vleugels heeft ontwikkeld, zodat hij overal heen kan vliegen.
 			}
+
+			CrystalDragonBoss: {
+				DisplayName: Kristaldraak
+				Description: Wat is erger dan een gigantisch slijmmonster? Een gigantisch vliegend slijmmonster.
+			}
+
+			YufengCubTurbo: {
+				DisplayName: Yufengpup
+				Description: Een gemuteerde Zwarte Slijm die vleugels heeft ontwikkeld, zodat hij overal heen kan vliegen.
+			}
 		}
 
 		Emotes: {
@@ -574,6 +584,7 @@ Mods: {
 			}
 
 			Elevator: Lift
+			// ElastiteTile.MapEntry: Elastite Tile
 		}
 
 		Keybinds.TransfurAttack.DisplayName: Vaardigheid

@@ -531,13 +531,13 @@ Mods: {
 			}
 
 			CrystalDragonBoss: {
-				// DisplayName: Crystal Dragon
-				// Description: Big boy.
+				DisplayName: 水晶龙
+				Description: 还有什么比巨大的史莱姆怪物更糟糕的吗？那就是会飞的巨大史莱姆怪物。
 			}
 
 			YufengCubTurbo: {
-				// DisplayName: Yufeng Cub
-				// Description: A mutated Black Latex that has grown wings, allowing him to fly anywhere.
+				DisplayName: 与锋小狗
+				Description: 一种变异的黑色黏液，长出了翅膀，使他能够飞到任何地方。
 			}
 		}
 
@@ -733,8 +733,6 @@ Mods: {
 				StormDrake: 风暴龙
 			}
 		}
-
-		// Ecotones.BlackLatexSurfaceEcotone: BlackLatexSurfaceEcotone
 	}
 }
 

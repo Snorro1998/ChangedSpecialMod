@@ -18,7 +18,8 @@ BossChecklistIntegration: {
 	}
 
 	CrystalDragon: {
-		SpawnInfo: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.SpawnInfo
-		DespawnMessage: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.DespawnMessage
+		EntryName: Crystal Dragon
+		SpawnInfo: Can be summoned with a suspicious looking skull.
+		DespawnMessage: Crystal Dragon is no longer after you
 	}
 }

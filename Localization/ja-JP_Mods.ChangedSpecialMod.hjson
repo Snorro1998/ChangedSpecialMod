@@ -16,4 +16,10 @@ BossChecklistIntegration: {
 		SpawnInfo: 白い粘液に覆われた部屋で見つかる。
 		DespawnMessage: ベヒモスはもうあなたを追いかけません
 	}
+
+	CrystalDragon: {
+		EntryName: クリスタル・ドラゴン
+		SpawnInfo: 怪しげな見た目の頭蓋骨で召喚できる
+		DespawnMessage: クリスタル・ドラゴンはもうあなたを追いかけません
+	}
 }

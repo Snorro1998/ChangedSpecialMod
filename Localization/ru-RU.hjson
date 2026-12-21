@@ -531,13 +531,13 @@ Mods: {
 			}
 
 			CrystalDragonBoss: {
-				// DisplayName: Crystal Dragon
-				// Description: Big boy.
+				DisplayName: Хрустальный дракон
+				Description: Что может быть хуже гигантского слизистого монстра? Гигантский летающий слизистый монстр.
 			}
 
 			YufengCubTurbo: {
-				// DisplayName: Yufeng Cub
-				// Description: A mutated Black Latex that has grown wings, allowing him to fly anywhere.
+				DisplayName: Юфэна щенок
+				Description: Мутировавшая черная слизь, у которой выросли крылья, позволяющие ей летать куда угодно.
 			}
 		}
 
@@ -733,8 +733,6 @@ Mods: {
 				StormDrake: Штормовой дракон
 			}
 		}
-
-		// Ecotones.BlackLatexSurfaceEcotone: BlackLatexSurfaceEcotone
 	}
 }
 

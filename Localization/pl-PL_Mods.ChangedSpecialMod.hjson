@@ -18,7 +18,8 @@ BossChecklistIntegration: {
 	}
 
 	CrystalDragon: {
-		// SpawnInfo: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.SpawnInfo
-		// DespawnMessage: Mods.ChangedSpecialMod.BossChecklistIntegration.CrystalDragon.DespawnMessage
+		EntryName: Kryształowy Smok
+		SpawnInfo: Można przyzwać za pomocą podejrzanej czaszki
+		DespawnMessage: Kryształowy Smok już cię nie goni
 	}
 }
