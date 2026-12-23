@@ -149,6 +149,7 @@ Fixed
 - The debug NPC "Squid Dog Tentacle Head" could spawn if the player was drunk
 - You could use lab tiles and caution blocks on an extractinator to get gems and ores
 - Some blocks did not merge properly
+- Short music tracks could play in the city ruins biome if the config option was disabled
 
 Mods
 - Expanded support for Rocketerraria (previously the only support was that Puro would say something funny if you had the Puro summon from that mod active)

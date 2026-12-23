@@ -49,7 +49,8 @@ namespace ChangedSpecialMod.Content.Tiles.Plants.Latex.Black
 
         public override int DropWood()
         {
-            return ModContent.ItemType<BlackLatexWood>();
+            return ItemID.Wood;
+            //return ModContent.ItemType<BlackLatexWood>();
         }
 
         public override bool Shake(int x, int y, ref bool createLeaves)

@@ -108,11 +108,14 @@ namespace ChangedSpecialMod.Common.Systems
                 var musicOptions = new List<string>()
                 {
                     Sounds.MusicBlackLatexZone,
-                    Sounds.MusicBlackLatexZone2,
                     Sounds.MusicCrystalZone,
-                    Sounds.MusicWhiteLatexZone,
                     Sounds.MusicLabSlow
                 };
+                if (config.ShortMusic)
+                {
+                    musicOptions.Add(Sounds.MusicBlackLatexZone2);
+                    musicOptions.Add(Sounds.MusicWhiteLatexZone);
+                }
                 if (player.townNPCs > 0)
                     musicOptions.Add(Sounds.MusicLibrary);
                 if (nearPuro)

@@ -135,7 +135,7 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
                 {
                     ["spawnInfo"] = GetSpawnInfo(entryName),
                     ["despawnMessage"] = GetDespawnMessage(entryName),
-                    ["spawnItems"] = ModContent.ItemType<SummonBehemoth>(),
+                    ["spawnItems"] = ModContent.ItemType<SummonCrystalDragon>(),
                     ["collectibles"] = collection,
                     ["overrideHeadTextures"] = "ChangedSpecialMod/Content/NPCs/CrystalDragon_Head_Boss",
                     ["customPortrait"] = portrait

@@ -328,7 +328,7 @@ DrK: {
 
 	Game: {
 		// DragnWash: "{HasGameDragnWash}Oh my, Drag'n Wash... I had no idea you had such a good taste in videogames."
-		// GameHorror: Do you think {GameNameHorror} is scary? What about Five Nights at Dr K, then?
+		// GameHorror: Do you think {GameNameHorror} is scary? What about Five Nights at Doctor K, then?
 		// GameParty: No I don't want to play {GameNameParty} together. What? I am not bad at it, I just don't like it.
 		// PawpertyDamage: "{HasGamePawpertyDamage}Pawperty Damage? So you like giant furries crushing things underneath their paws?"
 	}

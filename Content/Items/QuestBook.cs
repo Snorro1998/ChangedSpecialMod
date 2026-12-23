@@ -40,12 +40,12 @@ namespace ChangedSpecialMod.Content.Items
                 extraLine = "Puro is VERY interested in this";
             else if (itemName.Contains("cola trinken und"))
                 extraLine = "JIPPIEEEEEEEEE!";
-            else if (itemName.Contains("hulk hogan"))
-                extraLine = "BROTHER!";
+            //else if (itemName.Contains("hulk hogan"))
+            //    extraLine = "BROTHER!";
             else if (itemName.Contains("michael jackson"))
                 extraLine = "HEE! HEE!";
-            else if (itemName.Contains("michael afton"))
-                extraLine = "I always come back!";
+            //else if (itemName.Contains("michael afton"))
+            //    extraLine = "I always come back!";
 
             if (isKidsBook)
             {

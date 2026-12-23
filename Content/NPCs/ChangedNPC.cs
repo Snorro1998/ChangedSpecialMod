@@ -6,11 +6,8 @@ using ChangedSpecialMod.Content.EmoteBubbles;
 using ChangedSpecialMod.Content.Items;
 using ChangedSpecialMod.Content.Items.Food;
 using ChangedSpecialMod.Content.Items.Licenses;
-using ChangedSpecialMod.Content.Items.Weapons;
 using ChangedSpecialMod.Content.Liquids;
 using ChangedSpecialMod.Content.NPCs.TownPets;
-using ChangedSpecialMod.Content.Projectiles;
-using ChangedSpecialMod.Content.Walls;
 using ChangedSpecialMod.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -129,19 +126,6 @@ namespace ChangedSpecialMod.Content.NPCs
         }
     }
 
-    public class NPCEmoteObject
-    {
-        public int NPCType;
-        public int EmoteID;
-        public bool IsTalking;
-        public bool IsSubject;
-
-        public bool CanTalkAbout()
-        {
-            return !IsTalking && !IsSubject;
-        }
-    }
-
     public partial class ChangedNPC : GlobalNPC
     {
         public bool Bleeding = false;
@@ -228,6 +212,7 @@ namespace ChangedSpecialMod.Content.NPCs
                 ModContent.NPCType<BehemothHand>(),
                 ModContent.NPCType<BehemothSpawn>(),
                 ModContent.NPCType<Behemoth>(),
+                ModContent.NPCType<CrystalDragonBoss>(),
                 ModContent.NPCType<Experiment009>(),
 
                 ModContent.NPCType<Puro>(),
@@ -236,6 +221,7 @@ namespace ChangedSpecialMod.Content.NPCs
                 ModContent.NPCType<Colin>(),
                 ModContent.NPCType<DarkLatexCubTownPet>(),
                 ModContent.NPCType<WhiteLatexCubTownPet>(),
+                ModContent.NPCType<YufengCubTurbo>(),
             };
 
             if (!ignoreTypes.Contains(npc.type) && (GooType == GooType.Black || GooType == GooType.White))
@@ -260,7 +246,12 @@ namespace ChangedSpecialMod.Content.NPCs
             if (changedNPC.GooType != GooType.Invalid)
                 dropChance = 400;
 
-            if (Main.netMode != NetmodeID.MultiplayerClient && !npc.boss &&
+            var ignoreTypes = new List<int>()
+            {
+                ModContent.NPCType<YufengCubTurbo>(),
+            };
+
+            if (Main.netMode != NetmodeID.MultiplayerClient && !npc.boss && !ignoreTypes.Contains(npc.type) && 
                 Main.rand.NextBool(dropChance) && puroPresent && !isCritter)
                 Item.NewItem(new EntitySource_Gift(npc), npc.Hitbox, ModContent.ItemType<QuestBook>(), 1);
 
@@ -390,7 +381,7 @@ namespace ChangedSpecialMod.Content.NPCs
         public override void EditSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
         {
             // Disable all vanilla spawns if a Changed Boss is alive
-            if (NPC.AnyNPCs(ModContent.NPCType<WhiteTail>()) || NPC.AnyNPCs(ModContent.NPCType<WolfKing>()) || NPC.AnyNPCs(ModContent.NPCType<Behemoth>()))
+            if (NPC.AnyNPCs(ModContent.NPCType<WhiteTail>()) || NPC.AnyNPCs(ModContent.NPCType<WolfKing>()) || NPC.AnyNPCs(ModContent.NPCType<Behemoth>()) || NPC.AnyNPCs(ModContent.NPCType<CrystalDragonBoss>()))
             {
                 pool[0] = 0f;
             }
@@ -658,35 +649,6 @@ namespace ChangedSpecialMod.Content.NPCs
             return null;
         }
 
-        private string GetChatTransfurAdult(int npcType, Transfur transfur, bool puroPresent, bool drkPresent)
-        {
-            string chat = null;
-            switch (npcType)
-            {
-                case NPCID.DyeTrader:
-                    chat = "No! Don't come any closer! I will never get the stains out of my robe if you touch it with your slimy paws!";
-                    break;
-                case NPCID.SantaClaus:
-                    chat = "Hohoho-oh no!";
-                    break;
-                case NPCID.Stylist:
-                    chat = "Sorry, I can't help you. This is not a dog grooming salon.";
-                    break;
-                case NPCID.WitchDoctor:
-                    chat = "Leave, abomination, before I lose my temper.";
-                    break;
-                case NPCID.Wizard:
-                    if (transfur.gooType == GooType.Black && puroPresent)
-                        chat = "Well, hi there, Puro! What can I do for you today?";
-                    else if (transfur.gooType == GooType.White && drkPresent)
-                        chat = "Well, hi there, doctor K! What can I do for you today?";
-                    else
-                        chat = "Well, hi there! What can I do for you today?";
-                    break;
-            }
-            return chat;
-        }
-
         public override void GetChat(NPC npc, ref string chat)
         {
             if (!ChangedSpecialModClientConfig.Instance.ExtraDialogue)
@@ -741,10 +703,22 @@ namespace ChangedSpecialMod.Content.NPCs
                         tmpChat = GetDialogueTextTransfur(npcIdentifier, "WhiteCub", keywords);
                 }
 
-                /*
-                else if (isAdult)
-                    tmpChat = GetChatTransfurAdult(npc.type, transfur, puroPresent, drkPresent);
-                */
+                else if (HasTransfur("BlackLatex"))
+                {
+                    if (npc.type == NPCID.Wizard && NPC.AnyNPCs(ModContent.NPCType<Puro>()))
+                        tmpChat = GetDialogueTextTransfur(npcIdentifier, "BlackLatexPuro");
+                    else
+                        tmpChat = GetDialogueTextTransfur(npcIdentifier, "BlackLatex");
+                }
+
+                else if (HasTransfur("WhiteLatex"))
+                {
+                    if (npc.type == NPCID.Wizard && NPC.AnyNPCs(ModContent.NPCType<Scientist>()))
+                        tmpChat = GetDialogueTextTransfur(npcIdentifier, "WhiteLatexDrK");
+                    else
+                        tmpChat = GetDialogueTextTransfur(npcIdentifier, "WhiteLatex");
+                }
+
                 else if (isSquidDog)
                     tmpChat = GetDialogueTextTransfur(npcIdentifier, "SquidDog");
                 

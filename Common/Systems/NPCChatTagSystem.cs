@@ -271,6 +271,8 @@ namespace ChangedSpecialMod.Common.Systems
                 var transfurWhiteGoop = playerTransfur.npcType == ModContent.NPCType<WhiteGoop>();
                 var transfurBlackCub = playerTransfur.npcType == ModContent.NPCType<DarkLatexCub>();
                 var transfurWhiteCub = playerTransfur.npcType == ModContent.NPCType<WhiteLatexCub>();
+                var transfurBlackLatex = playerTransfur.npcType == ModContent.NPCType<MaleDarkLatex>();
+                var transfurWhiteLatex = playerTransfur.npcType == ModContent.NPCType<WhiteKnight>();
 
                 if (transfurBlackGoop)
                 {
@@ -292,6 +294,10 @@ namespace ChangedSpecialMod.Common.Systems
                     AddIf(true, "TransfurCub", string.Empty);
                     AddIf(true, "TransfurWhiteCub", string.Empty);
                 }
+                else if (transfurBlackLatex)
+                    AddIf(true, "TransfurBlackLatex");
+                else if (transfurWhiteLatex)
+                    AddIf(true, "TransfurWhiteLatex");
             }
         }
 

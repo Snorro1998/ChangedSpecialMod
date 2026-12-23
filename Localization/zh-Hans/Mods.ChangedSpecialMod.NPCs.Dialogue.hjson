@@ -155,7 +155,7 @@ Puro: {
 
 	ModLoonaNPC: {
 		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}{PlayerRace}，露娜在那幅画里在做什么？"
-		// LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}我不知道露娜有个双胞胎妹妹。"
+		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}我不知道露娜有个双胞胎妹妹。"
 	}
 
 	ModTerraGuardian: {
