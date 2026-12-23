@@ -2,14 +2,16 @@ Angler: {
 	NPC: {
 		Puro: Puro disse que eu deveria parar de tentar pegar um cachorro-lula. Se for realmente muito perigoso para uma criança, eu deixo VOCÊ pegar um!
 		Prototype: Se eu jogasse o {NamePrototype} na água, ele eletrocutaria todos os peixes como uma enguia elétrica?
-		Scientist: None
+		// Scientist: None
 	}
 
 	Transfur: {
-		BlackGoop: None
-		WhiteGoop: None
-		BlackCub: None
-		WhiteCub: None
+		// BlackGoop: None
+		// WhiteGoop: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
 		SquidDog: Não acredito! Um cachorro-lula! Sim, por favor, fique aqui um pouco.
 	}
 }
@@ -17,79 +19,89 @@ Angler: {
 BestiaryGirl: {
 	NPC: {
 		Puro: Nunca vi um lobo tão macio e fofinho como o Puro!
-		Prototype: None
-		Scientist: None
+		// Prototype: None
+		// Scientist: None
 	}
 
 	Transfur: {
-		BlackGoop: None
-		WhiteGoop: None
+		// BlackGoop: None
+		// WhiteGoop: None
 		BlackCub: Nossa! Um cachorrinho! Que fofo!
 		WhiteCub: Nossa! Um cachorrinho! Que fofo!
-		SquidDog: None
+		// BlackLatex: None
+		// WhiteLatex: None
+		// SquidDog: None
 	}
 }
 
 Clothier: {
 	NPC: {
 		Puro: Aquela máscara de cristal de Puro me dá arrepios. Me lembra algo que já vi antes.
-		Prototype: None
-		Scientist: None
+		// Prototype: None
+		// Scientist: None
 	}
 
 	Transfur: {
-		BlackGoop: None
-		WhiteGoop: None
-		BlackCub: None
-		WhiteCub: None
-		SquidDog: None
+		// BlackGoop: None
+		// WhiteGoop: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
+		// SquidDog: None
 	}
 }
 
 Cyborg: {
 	NPC: {
 		Puro: Forma de vida desconhecida detectada! Tem um leve cheiro de laranja.
-		Prototype: None
-		Scientist: None
+		// Prototype: None
+		// Scientist: None
 	}
 
 	Transfur: {
 		BlackGoop: Poça estranha detectada
 		WhiteGoop: Poça estranha detectada
-		BlackCub: None
-		WhiteCub: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
 		SquidDog: Analisando a fusão de moluscos e caninos...
 	}
 }
 
 DD2Bartender: {
 	NPC: {
-		Puro: None
-		Prototype: None
+		// Puro: None
+		// Prototype: None
 		Scientist: O que há de errado com o Dr. K? Ontem ele me perguntou se eu queria vender a bebida alcoólica caseira que ele destila com papel higiênico.
 	}
 
 	Transfur: {
-		BlackGoop: None
-		WhiteGoop: None
-		BlackCub: None
-		WhiteCub: None
+		// BlackGoop: None
+		// WhiteGoop: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
 		SquidDog: Você realmente tem tantos braços assim? Ou estou vendo tudo duplicado por causa de toda essa cerveja?
 	}
 }
 
 Demolitionist: {
 	NPC: {
-		Puro: None
-		Prototype: None
-		Scientist: None
+		// Puro: None
+		// Prototype: None
+		// Scientist: None
 	}
 
 	Transfur: {
-		BlackGoop: None
-		WhiteGoop: None
+		// BlackGoop: None
+		// WhiteGoop: None
 		BlackCub: Já ouviu falar de coelhos explosivos? Gostaria que eu amarrasse dinamite em você para que se tornasse um cachorrinho explosivo?
 		WhiteCub: Já ouviu falar de coelhos explosivos? Gostaria que eu amarrasse dinamite em você para que se tornasse um cachorrinho explosivo?
+		// BlackLatex: None
+		// WhiteLatex: None
 		SquidDog: Suma daqui, monstro! Ou eu vou lançar cargas de profundidade!
 	}
 }
@@ -112,65 +124,73 @@ Dryad: {
 
 DyeTrader: {
 	NPC: {
-		Puro: None
-		Prototype: None
+		// Puro: None
+		// Prototype: None
 		Scientist: O doutor K pode até ser especialista em bioengenharia, mas não entende nada de moda.
 	}
 
 	Transfur: {
 		BlackGoop: Ah! Por que a tinta preta está andando?
 		WhiteGoop: Ah! Por que a tinta branca está andando?
-		BlackCub: None
-		WhiteCub: None
+		// BlackCub: None
+		// WhiteCub: None
+		BlackLatex: Não! Não chegue mais perto! Nunca vou conseguir tirar as manchas da minha túnica se você encostar nela com suas patas viscosas!
+		WhiteLatex: Não! Não chegue mais perto! Nunca vou conseguir tirar as manchas da minha túnica se você encostar nela com suas patas viscosas!
 		SquidDog: Mantenha suas patas molhadas longe do meu roupão! Não quero que as cores desbotem!
 	}
 }
 
 Golfer: {
 	NPC: {
-		Puro: None
-		Prototype: None
+		// Puro: None
+		// Prototype: None
 		Scientist: Você consegue guardar um segredo? Eu quebrei sem querer algumas coisas do Dr. K enquanto jogava golfe no quarto dele.
 	}
 
 	Transfur: {
-		BlackGoop: None
-		WhiteGoop: None
-		BlackCub: None
-		WhiteCub: None
+		// BlackGoop: None
+		// WhiteGoop: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
 		SquidDog: Ei, se você encontrar bolas de golfe na água, poderia, por favor, trazê-las de volta para mim?
 	}
 }
 
 Guide: {
 	NPC: {
-		Puro: None
-		Prototype: None
+		// Puro: None
+		// Prototype: None
 		Scientist: Se você quiser aprender mais sobre os monstros de gosma, o Doutor K é a melhor opção.
 	}
 
 	Transfur: {
 		BlackGoop: Cuidado, gosmazinha. Alguém pode pisar em você sem querer.
 		WhiteGoop: Cuidado, gosmazinha. Alguém pode pisar em você sem querer.
-		BlackCub: None
-		WhiteCub: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
 		SquidDog: Estou aqui para te dar um conselho. Recomendo que você volte para a água antes que fique desidratado.
 	}
 }
 
 Mechanic: {
 	NPC: {
-		Puro: None
+		// Puro: None
 		Prototype: O quê? O {NamePrototype} está se comportando de forma estranha de novo? Você já tentou desligá-lo e ligá-lo novamente?
-		Scientist: None
+		// Scientist: None
 	}
 
 	Transfur: {
 		BlackGoop: Uma poça? Não me diga que uma das bombas quebrou de novo.
 		WhiteGoop: Uma poça? Não me diga que uma das bombas quebrou de novo.
-		BlackCub: None
-		WhiteCub: None
-		SquidDog: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
+		// SquidDog: None
 	}
 }
 
@@ -178,14 +198,16 @@ Nurse: {
 	NPC: {
 		Puro: Eu disse ao Puro que ele precisava comer duas laranjas por dia para se manter saudável. Ele disse que come pelo menos dez por dia.
 		Prototype: Certa vez, pedi ajuda ao {NamePrototype} para realizar um exame, mas ele simplesmente espirrou água no rosto do paciente.
-		Scientist: None
+		// Scientist: None
 	}
 
 	Transfur: {
-		BlackGoop: None
-		WhiteGoop: None
-		BlackCub: None
-		WhiteCub: None
+		// BlackGoop: None
+		// WhiteGoop: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
 		SquidDog: Por favor, não me diga que você quebrou todos os seus braços.
 	}
 }
@@ -193,15 +215,17 @@ Nurse: {
 Painter: {
 	NPC: {
 		Puro: Você pode me trazer mais tinta laranja? Puro me perguntou se eu poderia pintar o quarto dele inteiro com ela.
-		Prototype: None
-		Scientist: None
+		// Prototype: None
+		// Scientist: None
 	}
 
 	Transfur: {
-		BlackGoop: None
-		WhiteGoop: None
-		BlackCub: None
-		WhiteCub: None
+		// BlackGoop: None
+		// WhiteGoop: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
 		SquidDog: Por acaso você tem tinta para mim? Acabou minha tinta preta de carbono.
 	}
 }
@@ -210,7 +234,7 @@ PartyGirl: {
 	NPC: {
 		Puro: Adoro festejar com o Puro! Ele é um verdadeiro festeiro!
 		Prototype: "{NamePrototype} é uma verdadeira máquina de festa. Ele pode tocar música e funcionar como uma bola de discoteca ao mesmo tempo."
-		Scientist: None
+		// Scientist: None
 	}
 
 	Transfur: {
@@ -218,6 +242,8 @@ PartyGirl: {
 		WhiteGoop: Uau, o bolo está se mexendo! Que truque de festa incrível!
 		BlackCub: Olá! Você está aqui para a festa dos animais de estimação?
 		WhiteCub: Olá! Você está aqui para a festa dos animais de estimação?
+		// BlackLatex: None
+		// WhiteLatex: None
 		SquidDog: Vamos dançar! Me dê a sua mão! Ou as duas mãos. Ou... quatro mãos?
 	}
 }
@@ -225,7 +251,7 @@ PartyGirl: {
 Pirate: {
 	NPC: {
 		Puro: Olá! Eu cuido desse lobo do mar, seu marujo de água doce. Adoro criar lobos do mar!
-		Prototype: None
+		Prototype: Arrr, é bom que aquele amontoado de sucata, o {NamePrototype}, fique bem longe da água.
 		Scientist: Arrr, aquele cientista está pálido como um fantasma. Acho que ele está amaldiçoado.
 	}
 
@@ -234,6 +260,8 @@ Pirate: {
 		WhiteGoop: Pare de se mexer, bolha de piche. Preciso que você conserte o buraco no minho barco!
 		BlackCub: Yar, você é o filhote marinho mais adorável que eu já vi!
 		WhiteCub: Yar, você é o filhote marinho mais adorável que eu já vi!
+		// BlackLatex: None
+		// WhiteLatex: None
 		SquidDog: Ora, que monstro marinho você seria? Um kraken canino?
 	}
 }
@@ -246,19 +274,21 @@ SantaClaus: {
 	}
 
 	Transfur: {
-		BlackGoop: None
-		WhiteGoop: None
+		// BlackGoop: None
+		// WhiteGoop: None
 		BlackCub: Talvez eu devesse te colocar em uma caixa de presente e te dar para alguém que queira um cachorrinho de Natal.
 		WhiteCub: Talvez eu devesse te colocar em uma caixa de presente e te dar para alguém que queira um cachorrinho de Natal.
+		// BlackLatex: None
+		// WhiteLatex: None
 		SquidDog: Não sei quem você é, mas com certeza está na lista dos danadinhos!
 	}
 }
 
 Stylist: {
 	NPC: {
-		Puro: None
-		Prototype: None
-		Scientist: None
+		// Puro: None
+		// Prototype: None
+		// Scientist: None
 	}
 
 	Transfur: {
@@ -266,6 +296,8 @@ Stylist: {
 		WhiteGoop: É um tufo de cabelo ambulante? Que nojo.
 		BlackCub: Desculpe, não posso ajudar. Este não é um salão de banho e tosa para cães.
 		WhiteCub: Desculpe, não posso ajudar. Este não é um salão de banho e tosa para cães.
+		BlackLatex: Desculpe, não posso ajudar. Este não é um salão de banho e tosa para cães.
+		WhiteLatex: Desculpe, não posso ajudar. Este não é um salão de banho e tosa para cães.
 		SquidDog: Desculpe, não posso ajudar. Este não é um salão de banho e tosa para cães.
 	}
 }
@@ -284,22 +316,46 @@ TaxCollector: {
 		WhiteCub: Vai embora, vira-lata! {NamePlayer} só tem licença para um cachorro!
 		BlackCubNoLicense: Vai embora, vira-lata! E não volte até que {NamePlayer} tenha comprado uma licença para o cachorro!
 		WhiteCubNoLicense: Vai embora, vira-lata! E não volte até que {NamePlayer} tenha comprado uma licença para o cachorro!
+		// BlackLatex: None
+		// WhiteLatex: None
 		SquidDog: Xô! Vai incomodar outra pessoa, seu monstro marinho estúpido!
+	}
+}
+
+WitchDoctor: {
+	NPC: {
+		// Puro: None
+		// Prototype: None
+		// Scientist: None
+	}
+
+	Transfur: {
+		// BlackGoop: None
+		// WhiteGoop: None
+		BlackCub: Como algo tão fofo pode brotar de uma terra contaminada?
+		WhiteCub: Como algo tão fofo pode brotar de uma terra contaminada?
+		BlackLatex: Afaste-se, abominação, antes que eu perca a paciência.
+		WhiteLatex: Afaste-se, abominação, antes que eu perca a paciência.
+		// SquidDog: None
 	}
 }
 
 Wizard: {
 	NPC: {
 		Puro: Não posso deixar Puro ler meus livros de feitiços. Ele já é uma fera poderosa e não precisa cuspir fogo também.
-		Prototype: None
+		// Prototype: None
 		Scientist: Por que o Doutor K tenta analisar o que eu faço com a ciência? É simplesmente... mágico.
 	}
 
 	Transfur: {
 		BlackGoop: Um pudim de chocolate ambulante! O feitiço de doces mágicos funcionou!
 		WhiteGoop: Um pudim de leite ambulante! O feitiço de doces mágicos funcionou!
-		BlackCub: None
-		WhiteCub: None
-		SquidDog: None
+		// BlackCub: None
+		// WhiteCub: None
+		BlackLatex: Olá! Em que posso ajudar você hoje?
+		BlackLatexPuro: Olá, Puro! O que posso fazer por você hoje?
+		WhiteLatex: Olá! Em que posso ajudar você hoje?
+		WhiteLatexDrK: Olá, Doutor K! O que posso fazer pelo senhor hoje?
+		// SquidDog: None
 	}
 }
