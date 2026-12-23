@@ -62,3 +62,33 @@ WhiteLatexSurfaceJungleBiome: {
 	DisplayName: 白いスライムのジャングル
 	TownNPCDialogueName: 白いスライムのジャングル
 }
+
+LabBiome: {
+	DisplayName: 研究所
+	TownNPCDialogueName: 研究所
+}
+
+LabRoomGas: {
+	DisplayName: 研究所
+	TownNPCDialogueName: 研究所
+}
+
+LabRoomLibrary: {
+	DisplayName: 図書館
+	TownNPCDialogueName: 図書館
+}
+
+LabRoomCrystal: {
+	DisplayName: 研究所
+	TownNPCDialogueName: 研究所
+}
+
+LabRoomVents: {
+	DisplayName: 換気シャフト
+	TownNPCDialogueName: 換気シャフト
+}
+
+LabRoomWater: {
+	DisplayName: 研究所
+	TownNPCDialogueName: 研究所
+}

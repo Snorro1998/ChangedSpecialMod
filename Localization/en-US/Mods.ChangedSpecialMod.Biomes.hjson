@@ -64,31 +64,31 @@ WhiteLatexSurfaceJungleBiome: {
 }
 
 LabBiome: {
-	DisplayName: Lab Biome
-	TownNPCDialogueName: the Lab Biome
+	DisplayName: Laboratory
+	TownNPCDialogueName: the Laboratory
 }
 
 LabRoomGas: {
-	DisplayName: Lab Room Gas
-	TownNPCDialogueName: the Lab Room Gas
+	DisplayName: Laboratory
+	TownNPCDialogueName: the Laboratory
 }
 
 LabRoomLibrary: {
-	DisplayName: Lab Room Library
-	TownNPCDialogueName: the Lab Room Library
+	DisplayName: Library
+	TownNPCDialogueName: the Library
 }
 
 LabRoomCrystal: {
-	DisplayName: Lab Room Crystal
-	TownNPCDialogueName: the Lab Room Crystal
+	DisplayName: Laboratory
+	TownNPCDialogueName: the Laboratory
 }
 
 LabRoomVents: {
-	DisplayName: Lab Room Vents
-	TownNPCDialogueName: the Lab Room Vents
+	DisplayName: Ventilation Shafts
+	TownNPCDialogueName: the Ventilation Shafts
 }
 
 LabRoomWater: {
-	DisplayName: Lab Room Water
-	TownNPCDialogueName: the Lab Room Water
+	DisplayName: Laboratory
+	TownNPCDialogueName: the Laboratory
 }

@@ -62,3 +62,33 @@ WhiteLatexSurfaceJungleBiome: {
 	DisplayName: Witte Slijmjungle
 	TownNPCDialogueName: de Witte Slijmjungle
 }
+
+LabBiome: {
+	DisplayName: Laboratorium
+	TownNPCDialogueName: het Laboratorium
+}
+
+LabRoomGas: {
+	DisplayName: Laboratorium
+	TownNPCDialogueName: het Laboratorium
+}
+
+LabRoomLibrary: {
+	DisplayName: Bibliotheek
+	TownNPCDialogueName: de Bibliotheek
+}
+
+LabRoomCrystal: {
+	DisplayName: Laboratorium
+	TownNPCDialogueName: het Laboratorium
+}
+
+LabRoomVents: {
+	DisplayName: Ventilatieschachten
+	TownNPCDialogueName: de Ventilatieschachten
+}
+
+LabRoomWater: {
+	DisplayName: Laboratorium
+	TownNPCDialogueName: het Laboratorium
+}
