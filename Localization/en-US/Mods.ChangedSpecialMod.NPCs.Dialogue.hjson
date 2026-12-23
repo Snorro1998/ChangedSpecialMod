@@ -222,7 +222,7 @@ DrK: {
 	PlayerHasGoldenShower: "{PlayerHasGoldenShower}Please don't open that 'Golden Shower' book of yours around here."
 	PlayerHasFartGun: "{PlayerHasFartGun}Dear god, is that Doctor N's fart gun? Don't you dare use that thing around me."
 	PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}{PuroPresent}Why are you wearing a wedding dress? Are you going to get married to your black jelly wolf buddy?"
-	PlayerHasPurrpurr: "{PlayerHasPurrpurr} What? Did you befriend that giant cat? Okay I have to admit that is impressive."
+	PlayerHasPurrpurr: "{PlayerHasPurrpurr}What? Did you befriend that giant cat? Okay I have to admit that is impressive."
 	Valentine1: "{Valentine}Love is like chemistry. It has unexpected results and things can get really hot."
 	Valentine2: "{Valentine}What? Don't tell me you wanted to ask me on a date for Valentine's Day. I have more important things to do."
 	Oktoberfest1: "{Oktoberfest}I am going to... *hic* ...make excellent decisions today."
@@ -282,7 +282,7 @@ DrK: {
 		TheCursedMan: "{NearPaintingTheCursedMan}I can't tell if the man in that painting is cursed or suffering from the pale virus."
 		Waldo: "{NearPaintingWaldo}Where's Waldo? He is on the wall! Doh!"
 		WallSkeleton: "{NearPaintingWallSkeleton}That guy on the wall? Yeah he was one of my previous test subjects."
-		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}Why do you have a painting of a seductive blue tiger on the wall?"
+		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}Why on earth do you have a painting of a seductive looking tiger on the wall?"
 	}
 
 	TDateMod.Normal1: "{TDateMod}If you want to go on a date with me, I will warm you up like one of my beakers."
@@ -358,7 +358,7 @@ Prototype: {
 	NearPainting: {
 		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Pizza... Food... Good :D"
 		HangingSkeleton: "{NearPaintingHangingSkeleton}Spooky Skeleton :o"
-		GuidePicasso: "{NearPaintingGuidePicasso}Guide... Silly Portait :D"
+		GuidePicasso: "{NearPaintingGuidePicasso}Guide... Silly Portrait :D"
 		Sunflowers: "{NearPaintingSunflowers}Sunflowers :3"
 		TheCursedMan: "{NearPaintingTheCursedMan}Creepy Painting :o"
 		Waldo: "{NearPaintingWaldo}Waldo... Found :D"

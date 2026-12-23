@@ -30,7 +30,7 @@ Puro: {
 	// NPCWitchDoctor: TODO
 	NPCWizard: Ich verstehe nicht, warum {NameWizard} mich seine Bücher nicht lesen lässt. Es ist ja nicht so, als würde ich sie mit meinen weichen Pfoten beschädigen.
 	NPCZoologist: "{NameZoologist} ist so süß mit ihren großen Ohren und ihrem flauschigen Schwanz. Aber nicht so süß wie du, hehehe..."
-	// NPCAncientsAwakenedAnubis: "{NameAncientsAwakenedAnubis} is so big and strong! I want to become like him!"
+	NPCAncientsAwakenedAnubis: "{NameAncientsAwakenedAnubis} ist so groß und stark! Ich möchte so werden wie er!"
 	NPCCoraliteCrystalRobot: "{CoraliteCrystalRobotPresent}{NameCoraliteCrystalRobot} erzählte mir allerlei Dinge über „Magie“, aber ich wollte nur wissen, ob man daraus Orangen machen kann."
 	NPCThoriumCobbler: "{ThoriumCobblerPresent}{NameThoriumCobbler} hat so viele Schuhe, aber sie sind alle zu klein für meine Pfoten."
 	NPCStarsModPackFarmer: Dank {NameStarsModPackFarmer} kann ich jetzt noch mehr Orangen anbauen!
@@ -150,12 +150,12 @@ Puro: {
 
 	PuroCompanionMod: {
 		PlayerHasPuro: "{PuroCompanionModPlayerHasPuro}Ich wusste nicht, dass ich einen Zwillingsbruder habe."
-		// PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
+		PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}Hallo {PlayerRace}, hallo Loona. Ihr seid beide großartig."
 	}
 
 	ModLoonaNPC: {
 		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}{PlayerRace}, Was macht Loona auf diesem Gemälde?"
-		// LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}I didn't know Loona had a twin sister."
+		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}Ich wusste nicht, dass Loona eine Zwillingsschwester hat."
 	}
 
 	ModTerraGuardian: {
@@ -197,7 +197,7 @@ DrK: {
 	NPCAngler: "{NameAngler} ist immer draußen und angelt, und ich bin immer im Labor und suche nach Ergebnissen."
 	NPCNurse: Es ist gut, dass {NameNurse} hier ist, denn mir gingen die Spritzen aus.
 	NPCZoologist: Ich frage mich, was mit {NameZoologist} passiert ist. Wurde sie nur teilweise verwandelt?
-	// NPCAncientsAwakenedAnubis: "{PuroPresent}{NameAncientsAwakenedAnubis} might be the god of the dead, but his big, muscular body sure does make Puro feel alive."
+	NPCAncientsAwakenedAnubis: "{PuroPresent}{NameAncientsAwakenedAnubis} mag zwar der Gott der Toten sein, doch sein großer, muskulöser Körper lässt Puro definitiv lebendig fühlen."
 	Normal1: Perfektes Timing. Ich brauchte gerade einen Freiwilligen für mein nächstes Experiment.
 	Normal2: Hallo Testperson. Könnten Sie das bitte für mich halten? Es ist ziemlich schwierig für mich selbst, jetzt, wo ich große, pelzige Pfoten habe.
 	Normal3: Weißt du, all diese Schleimmonster wären noch immer eingedämmt, wenn diese dummen Randalierer das Labor nicht gestürmt hätten.
@@ -278,11 +278,11 @@ DrK: {
 		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Hey, könntest du mir eine Pizza mitbringen? Ich brauche sie für ein Geschmacksexperiment."
 		HangingSkeleton: "{NearPaintingHangingSkeleton}Der Typ da an der Wand? Ja, der war eines meiner früheren Testobjekte."
 		GuidePicasso: "{NearPaintingGuidePicasso}Falls du dich jemals dazu entschließt, ein Porträt von mir anzufertigen, dann lass es bitte nicht so aussehen wie 'das'."
-		// Sunflowers: "{NearPaintingSunflowers}I must admit that is a beautiful painting on the wall."
-		// TheCursedMan: "{NearPaintingTheCursedMan}I can't tell if the man in that painting is cursed or suffering from the pale virus."
-		// Waldo: "{NearPaintingWaldo}Where's Waldo? He is on the wall! Doh!"
+		Sunflowers: "{NearPaintingSunflowers}Ich muss zugeben, dass das ein wunderschönes Gemälde an der Wand ist."
+		TheCursedMan: "{NearPaintingTheCursedMan}Ich kann nicht erkennen, ob der Mann auf jenem Gemälde verflucht ist oder am bleichen Virus leidet."
+		Waldo: "{NearPaintingWaldo}Wo ist Waldo? Er ist an der Wand."
 		WallSkeleton: "{NearPaintingWallSkeleton}Der Typ da an der Wand? Ja, der war eines meiner früheren Testobjekte."
-		// YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}Why do you have a painting of a seductive blue tiger on the wall?"
+		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}Warum um alles in der Welt hast du ein Gemälde eines verführerisch aussehenden Tigers an der Wand?"
 	}
 
 	// TDateMod.Normal1: "{TDateMod}If you want to go on a date with me, I will warm you up like one of my beakers."
@@ -293,13 +293,13 @@ DrK: {
 	}
 
 	PuroCompanionMod: {
-		// DrKPresent: "{PuroCompanionDrKPresent}I didn't know I had a twin brother."
+		DrKPresent: "{PuroCompanionDrKPresent}Ich wusste nicht, dass ich einen Zwillingsbruder habe."
 		// PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
 	}
 
 	ModLoonaNPC: {
-		// LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}I see that you hung up a very interesting painting of Loona. Is that what you want her to do to you?"
-		// LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}Two Loonas? So you were looking for twice the fun?"
+		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}Ich sehe, dass du ein sehr interessantes Gemälde von Loona aufgehängt hast. Ist es das, was sie dir antun soll?"
+		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}Zwei Loonas? Du warst also auf der Suche nach doppeltem Spaß?"
 	}
 
 	ModTerraGuardian: {
@@ -358,7 +358,7 @@ Prototype: {
 	NearPainting: {
 		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Pizza... Essen... Gut :D"
 		HangingSkeleton: "{NearPaintingHangingSkeleton}Gruseliges Skelett :o"
-		// GuidePicasso: "{NearPaintingGuidePicasso}Guide... Silly Portait :D"
+		GuidePicasso: "{NearPaintingGuidePicasso}Fremdenführer... Albernes Porträt :D"
 		Sunflowers: "{NearPaintingSunflowers}Sonnenblumen :3"
 		TheCursedMan: "{NearPaintingTheCursedMan}Unheimliches Gemälde :o"
 		Waldo: "{NearPaintingWaldo}Waldo... Gefunden :D"

@@ -30,6 +30,7 @@ Puro: {
 	NPCWitchDoctor: TODO
 	NPCWizard: Ik snap niet waarom {NameWizard} mij niet zijn boeken laat lezen. Het is niet alsof ik ze beschadig met mijn zachte poten.
 	NPCZoologist: "{NameZoologist} is zo schattig met haar grote oren en haar pluizige staart. Maar ze is niet zo schattig als jij hehehe..."
+	NPCAncientsAwakenedAnubis: "{NameAncientsAwakenedAnubis} is zo groot en sterk! Ik wil net als hem worden!"
 	NPCCoraliteCrystalRobot: "{NameCoraliteCrystalRobot} vertelde me van alles over 'magika', maar ik wilde alleen weten of je er sinaasappels van kan maken."
 	NPCThoriumCobbler: "{NameThoriumCobbler} heeft zoveel schoenen, maar ze zijn allemaal te klein voor mijn poten."
 	NPCStarsModPackFarmer: Dankzij {NameStarsModPackFarmer} kan ik nu nog meer sinaasappels kweken!
@@ -73,9 +74,9 @@ Puro: {
 	PlayerHasPurrpurr: "{PlayerHasPurrpurr}Wow {PlayerRace}, wie is die kat? Ze is zo groot!"
 	Valentine1: "{Valentine}Wat denk je, {PlayerRace}? Zie ik er schattig uit met deze Valentijnshaarspeld?"
 	Valentine2: "{Valentine}Een boeket is mooi, maar als je mijn hart wilt winnen moet je me een boekje geven!"
-	Easter1: "{Easter}What is easter about {PlayerRace}? What? It is about looking for eggs? How egg-citing!"
+	// Easter1: "{Easter}What is easter about {PlayerRace}? What? It is about looking for eggs? How egg-citing!"
 	# Easter is not implemented yet
-	Easter2: "{Easter}I am going to pick up a brush and paint my oranges like how you would paint your easter eggs!"
+	// Easter2: "{Easter}I am going to pick up a brush and paint my oranges like how you would paint your easter eggs!"
 	Oktoberfest1: "{Oktoberfest}Het is weer de tijd van het jaar voor veel bier! PROOST!"
 	Oktoberfest2: "{Oktoberfest}Meeeeeeens... Komt het door het bier of zag je er altijd zo mooi uit?"
 	Oktoberfest3: "{Oktoberfest}Mmmm. Dit biertje is echt heel lekker."
@@ -90,7 +91,7 @@ Puro: {
 	Xmas3: "{Xmas}Er is een kindeke geboren op aard. Zijn naam is {PlayerRace} en hij heeft een baard!"
 	Xmas4: "{Xmas}Wil je me helpen met het ophangen van de kerstballen aan mijn sinaasappelboom?"
 	Xmas5: "{Xmas}Stille nacht, heilige nacht. Zalig fruit, wordt verwacht. Heerlijke sinaasappel, sappig en zoet. Zo iets lekkers, waar je alles voor doet."
-	Fiesta1: "{Siesta1}Hola, you seem to have caught me... mid suavemente."
+	// Fiesta1: "{Siesta1}Hola, you seem to have caught me... mid suavemente."
 
 	BloodMoon: {
 		BloodMoon1: Blijf uit de buurt van me, {PlayerRace}. Ik voel me vandaag niet mezelf.
@@ -136,23 +137,41 @@ Puro: {
 		Party12: Zullen we samen dansen {PlayerRace}? Ik voel me namelijk een feestbeest!
 	}
 
+	NearPainting: {
+		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Mmm, ik heb trek in een pizza."
+		HangingSkeleton: "{NearPaintingHangingSkeleton}Wie is dat aan de muur? Een hangjongen?"
+		GuidePicasso: "{NearPaintingGuidePicasso}Is dat een schilderij van {NameGuide}? Hehehe hij ziet er zo stom uit."
+		Sunflowers: "{NearPaintingSunflowers}Dat is een mooi schilderij. Ik hou van zonnebloemen."
+		TheCursedMan: "{NearPaintingTheCursedMan}{PlayerRace}, wie is die man op dat schilderij? Is het de Kerstman?"
+		Waldo: "{NearPaintingWaldo}{PlayerRace}! Ik heb Waldo gevonden! Hij is hier!"
+		WallSkeleton: "{NearPaintingWallSkeleton}Wie is dat aan de muur? Een hangjongen?"
+		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}{PlayerRace}, waarom kijkt die tijger mij zo aan?"
+	}
+
 	PuroCompanionMod: {
-		PlayerHasPuro1: "{PuroCompanionModPlayerHasPuro}Ik wist niet dat ik een tweelingbroer had."
-		// PlayerHasLoona1: "{PuroCompanionModPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
+		PlayerHasPuro: "{PuroCompanionModPlayerHasPuro}Ik wist niet dat ik een tweelingbroer had."
+		PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}Hoi {PlayerRace}, hoi Loona. Jullie zijn allebei geweldig."
+	}
+
+	ModLoonaNPC: {
+		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}{PlayerRace}, wat doet Loona op dat schilderij?"
+		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}Ik wist niet dat Loona een tweelingzus had."
 	}
 
 	ModTerraGuardian: {
 		PlayerHasTerraGuardian: "{PlayerHasTerraGuardian}{PlayerRace}, kan ik ook een Terra Guardian worden? Ik wil met jou op avontuur gaan!"
 		Alex: Ik gooide een stok voor {TerraGuardianAlexName}, maar hij kwam terug met een boomstam.
-		Alexander: TODO
+		// Alexander: TODO
 		Blue: De Wolvenkoning is zo klein vergeleken met {TerraGuardianBlueName}. Misschien moeten we haar de Wolvenkoningin noemen.
-		Brutus: TODO
-		Ich: TODO
-		Leona: TODO
-		Monica: TODO
+		// Brutus: TODO
+		// Ich: TODO
+		// Leona: TODO
+		// Monica: TODO
 		Rococo: "{TerraGuardianRococoName} wou met me spelen, maar hij struikelde en plette me onder zijn grote lichaam. Gelukkig kan mijn zachte lichaam zichzelf hervormen."
 		Scaleforth: Ik had het koud en vroeg of {TerraGuardianScaleforthName} mij op kon warmen met zijn vuuradem. Hij stak bijna mijn huis in brand.
 	}
+
+	// TDateMod.Normal1: "{TDateMod}Human, could you explain to me what 'dating' is?"
 
 	QuestBook: {
 		NoBook1: Je hebt geen boek bij je, maar ik ben blij dat je hier bent.
@@ -164,13 +183,13 @@ Puro: {
 	}
 
 	Game: {
-		CookieClicker: "{HasGameCookieClicker}I like Cookie Clicker, but I wish there were an Orange Clicker too."
-		DragnWash: "{HasGameDragnWash}What is this Drag'n Wash game about? Does it revolve around Goku washing the Dragon Balls?"
-		GameFactory: I don't understand {GameNameFactory}. All I am trying to do is to build an orange factory.
-		GameFarming: Look, {PlayerRace}. I made the biggest orange farm in {GameNameFarming}!
-		GameHorror: Would you like to {GameNameHorror} together? I'm too scared to play it alone.
-		GameParty: Do you think we can get enough people together to play {GameNameParty}?
-		Nekojishi: "{HasGameNekojishi}Who is your favorite cat from Nekojishi? Mine is Likulau. He is just so cute."
+		// CookieClicker: "{HasGameCookieClicker}I like Cookie Clicker, but I wish there were an Orange Clicker too."
+		// DragnWash: "{HasGameDragnWash}What is this Drag'n Wash game about? Does it revolve around Goku washing the Dragon Balls?"
+		// GameFactory: I don't understand {GameNameFactory}. All I am trying to do is to build an orange factory.
+		// GameFarming: Look, {PlayerRace}. I made the biggest orange farm in {GameNameFarming}!
+		// GameHorror: Would you like to {GameNameHorror} together? I'm too scared to play it alone.
+		// GameParty: Do you think we can get enough people together to play {GameNameParty}?
+		// Nekojishi: "{HasGameNekojishi}Who is your favorite cat from Nekojishi? Mine is Likulau. He is just so cute."
 	}
 }
 
@@ -178,6 +197,7 @@ DrK: {
 	NPCAngler: "{NameAngler} is altijd buiten aan het vissen, en ik ben altijd in het lab op zoek naar resultaten."
 	NPCNurse: Het is goed dat {NameNurse} hier is, want ik had bijna geen injectiespuiten meer.
 	NPCZoologist: Ik vraag me af wat er met {NameZoologist} is gebeurd. Is ze maar half getransfurd?
+	NPCAncientsAwakenedAnubis: "{PuroPresent}{NameAncientsAwakenedAnubis} mag dan wel de god van de doden zijn, maar zijn grote, gespierde lichaam zorgt er wel voor dat Puro zich heel levendig voelt."
 	Normal1: Precies op tijd. Ik had net een vrijwilliger nodig voor mijn volgende experiment.
 	Normal2: Hallo proefkonijn. Kun je dit even voor me vasthouden? Het is nogal moeilijk om zelf te doen nu ik grote, harige poten heb.
 	Normal3: Weet je, al die slijmmonsters zouden niet ontsnapt zijn als die stomme relschoppers niet het laboratorium bestormd hadden.
@@ -200,6 +220,7 @@ DrK: {
 	Thunder2: "{Thunder}Wat een toeval, de bliksem raakte net het Thunder Science gebouw."
 	Windy1: "{Windy}Wie heeft het raam open gelaten? Nu liggen al mijn aantekeningen op de vloer!"
 	PlayerHasGoldenShower: "{PlayerHasGoldenShower}Open hier alsjeblieft niet dat 'Gouden Douche' boek."
+	// PlayerHasFartGun: "{PlayerHasFartGun}Dear god, is that Doctor N's fart gun? Don't you dare use that thing around me."
 	PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}{PuroPresent}Waarom draag je een trouwjurk? Ga je trouwen met je zwarte puddingvriend?"
 	PlayerHasPurrpurr: "{PlayerHasPurrpurr} Wat? Heb je die grote kat bevriend? Oke ik moet toegeven dat dat indrukwekkend is."
 	Valentine1: "{Valentine}Liefde is net als scheikunde. Het heeft onverwachte resultaten en dingen kunnen heel heet worden."
@@ -253,9 +274,32 @@ DrK: {
 		Party7: Feestje van Keesje, 't was een verassing. Maar het feest begint te vroeg!
 	}
 
+	NearPainting: {
+		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Hey, kun je mij een pizza brengen? Ik heb het nodig voor een smaaktest."
+		HangingSkeleton: "{NearPaintingHangingSkeleton}Die man aan de muur? Ja dat was een van mijn vorige proefkonijnen."
+		GuidePicasso: "{NearPaintingGuidePicasso}Mocht je ooit besluiten een portret van mij te maken, zorg er dan alsjeblieft voor dat het er niet zo uitziet als 'dat'."
+		Sunflowers: "{NearPaintingSunflowers}Ik moet toegeven dat dat een prachtig schilderij aan de muur is."
+		TheCursedMan: "{NearPaintingTheCursedMan}Ik kan niet zien of de man op dat schilderij vervloekt is, of dat hij lijdt aan het bleke virus."
+		Waldo: "{NearPaintingWaldo}Waar is Waldo? Nou hier aan de muur."
+		WallSkeleton: "{NearPaintingWallSkeleton}Die man aan de muur? Ja dat was een van mijn vorige proefkonijnen."
+		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}Waarom heb je in vredesnaam een schilderij van een verleidelijke tijger aan de muur hangen?"
+	}
+
+	// TDateMod.Normal1: "{TDateMod}If you want to go on a date with me, I will warm you up like one of my beakers."
+
 	ModRedemption: {
 		Lab1: "{ModRedemption}Als je dacht dat de Thunder Science laboratoria gevaarlijke plekken waren, wacht dan maar totdat je de ondergrondse onderzoeksfaciliteit van TeoChrome's vind."
 		Lab2: "{ModRedemption}{ModRedemptionDownedJanitor}Zei je nou dat alle onderzoekers bij TeoChrome besmet raakten met het Xenomite virus en in zombies zijn veranderd? Dat klinkt nog erger dan wat bij ons bij Thunder Science is gebeurd, want de slijmmonsters zijn tenminste schattig."
+	}
+
+	PuroCompanionMod: {
+		DrKPresent: "{PuroCompanionDrKPresent}Ik wist niet dat ik een tweelingbroer had."
+		// PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
+	}
+
+	ModLoonaNPC: {
+		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}Ik zie dat je een erg interessant schilderij van Loona hebt opgehangen. Is dat wat je wilt dat zij met je doet?"
+		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}Twee Loonas? Dus je was op zoek naar twee keer zoveel plezier?"
 	}
 
 	ModTerraGuardian: {
@@ -272,21 +316,21 @@ DrK: {
 		MacroFurryWomanPresent: "{MacroFurryWomanPresent}Je moet voorzichtig zijn rond {MacroTerraGuardianName} zodat zij niet op je stapt."
 		# Guardians
 		Alex: Jaag dat mormel {TerraGuardianAlexName} weg! De vorige duurde het uren om zijn modderige pootafdrukken weg te vegen!
-		Alexander: TODO
+		// Alexander: TODO
 		Blue: "{TerraGuardianBlueName} vroeg me of ik lotion voor haar vacht kon maken. Ik kan dat wel doen, maar ik heb meer ingredienten nodig voor iemand die zo groot is."
-		Brutus: TODO
-		Ich: TODO
-		Leona: TODO
-		Monica: TODO
+		// Brutus: TODO
+		// Ich: TODO
+		// Leona: TODO
+		// Monica: TODO
 		Rococo: Ik hoop dat {TerraGuardianRococoName} niet gaat rollen zoals de andere wasberen. De schade zou enorm zijn als hij ergens tegenaan knalt.
 		Scaleforth: Ik ben blij dat {TerraGuardianScaleforthName} hier is komen wonen. Hij is een behulpzame assistent en hij kan zelfs mijn bekers verwarmen.
 	}
 
 	Game: {
-		DragnWash: "{HasGameDragnWash}Oh my, Drag'n Wash... I had no idea you had such a good taste in videogames."
-		GameHorror: Do you think {GameNameHorror} is scary? What about Five Nights at Dr K, then?
-		GameParty: No I don't want to play {GameNameParty} together. What? I am not bad at it, I just don't like it.
-		PawpertyDamage: "{HasGamePawpertyDamage}Pawperty Damage? So you like giant furries crushing things underneath their paws?"
+		// DragnWash: "{HasGameDragnWash}Oh my, Drag'n Wash... I had no idea you had such a good taste in videogames."
+		// GameHorror: Do you think {GameNameHorror} is scary? What about Five Nights at Dr K, then?
+		// GameParty: No I don't want to play {GameNameParty} together. What? I am not bad at it, I just don't like it.
+		// PawpertyDamage: "{HasGamePawpertyDamage}Pawperty Damage? So you like giant furries crushing things underneath their paws?"
 	}
 }
 
@@ -309,6 +353,22 @@ Prototype: {
 		NearlyDead2: Aaaaa XO
 		# SOS in morse code
 		NearlyDead3: ... --- ...
+	}
+
+	NearPainting: {
+		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Pizza... Eten... Goed :D"
+		HangingSkeleton: "{NearPaintingHangingSkeleton}Griezelig Skelet :o"
+		GuidePicasso: "{NearPaintingGuidePicasso}Gids... Grappig Portret :D"
+		Sunflowers: "{NearPaintingSunflowers}Zonnebloemen :3"
+		TheCursedMan: "{NearPaintingTheCursedMan}Eng Schilderij :o"
+		Waldo: "{NearPaintingWaldo}Waldo... Gevonden :D"
+		WallSkeleton: "{NearPaintingWallSkeleton}Griezelig Skelet :o"
+		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}Blauwe Tijger :3"
+	}
+
+	ModLoonaNPC: {
+		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}Grote Loona :3"
+		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}Twee Loonas :3"
 	}
 }
 

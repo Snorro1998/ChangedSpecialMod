@@ -30,7 +30,7 @@ Puro: {
 	// NPCWitchDoctor: TODO
 	NPCWizard: 我不明白{NameWizard}为什么不让我读他的书。我又不会用我那双柔软的爪子把书弄坏。
 	NPCZoologist: "{NameZoologist}长着大耳朵和毛茸茸的尾巴，真是太可爱了。不过，她还是没有你可爱，嘿嘿嘿……"
-	// NPCAncientsAwakenedAnubis: "{NameAncientsAwakenedAnubis} is so big and strong! I want to become like him!"
+	NPCAncientsAwakenedAnubis: "{NameAncientsAwakenedAnubis}又高大又强壮！我想变得像他一样！"
 	NPCCoraliteCrystalRobot: "{CoraliteCrystalRobotPresent}{NameCoraliteCrystalRobot}跟我讲了很多关于“魔能”的事情，但我只想知道能不能用它做出橘子。"
 	NPCThoriumCobbler: "{ThoriumCobblerPresent}{NameThoriumCobbler}有很多鞋子，但它们都太小了，我的爪子穿不下。"
 	NPCStarsModPackFarmer: 多亏了{NameStarsModPackFarmer}，我现在能种更多的橙子了！
@@ -138,24 +138,24 @@ Puro: {
 	}
 
 	NearPainting: {
-		// CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Mmm I really want a pizza now."
-		// HangingSkeleton: "{NearPaintingHangingSkeleton}Who is that on the wall? Is he just hanging out?"
-		// GuidePicasso: "{NearPaintingGuidePicasso}Is that a painting of {NameGuide}? Hehehe he looks so stupid."
-		// Sunflowers: "{NearPaintingSunflowers}That's a nice painting. I like sunflowers."
-		// TheCursedMan: "{NearPaintingTheCursedMan}{PlayerRace}, who is the man in that painting? Is it Santa Claus?"
-		// Waldo: "{NearPaintingWaldo}{PlayerRace}! I found Waldo! He is right here!"
-		// WallSkeleton: "{NearPaintingWallSkeleton}Who is that on the wall? Is he just hanging out?"
-		// YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}{PlayerRace}, why is that tiger looking at me like that?"
+		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}嗯……我现在好想吃披萨。"
+		HangingSkeleton: "{NearPaintingHangingSkeleton}墙上那个人是谁？他是在那儿闲待着吗？"
+		GuidePicasso: "{NearPaintingGuidePicasso}那是{NameGuide}的画像吗？嘿嘿嘿，他看起来好蠢啊。"
+		Sunflowers: "{NearPaintingSunflowers}那幅画真不错。我喜欢向日葵。"
+		TheCursedMan: "{NearPaintingTheCursedMan}{PlayerRace}，那幅画里的人是谁？是圣诞老人吗？"
+		Waldo: "{NearPaintingWaldo}{PlayerRace}！ 我找到沃尔多（Waldo）了！他就在这儿！"
+		WallSkeleton: "{NearPaintingWallSkeleton}墙上那个人是谁？他是在那儿闲待着吗？"
+		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}{PlayerRace}，那只老虎为什么那样看着我？"
 	}
 
 	PuroCompanionMod: {
-		// PlayerHasPuro: "{PuroCompanionModPlayerHasPuro}I didn't know I had a twin brother."
-		// PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
+		PlayerHasPuro: "{PuroCompanionModPlayerHasPuro}我不知道自己有个双胞胎兄弟。"
+		PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}你好{PlayerRace}，你好露娜。你们俩都很棒。"
 	}
 
 	ModLoonaNPC: {
-		// LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}{PlayerRace}, what is Loona doing in that painting?"
-		// LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}I didn't know Loona had a twin sister."
+		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}{PlayerRace}，露娜在那幅画里在做什么？"
+		// LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}我不知道露娜有个双胞胎妹妹。"
 	}
 
 	ModTerraGuardian: {
@@ -197,7 +197,7 @@ DrK: {
 	NPCAngler: "{NameAngler}总是在外面钓鱼，而我总是在实验室里寻找结果。"
 	NPCNurse: 幸好有{NameNurse}在，因为我的注射器快用完了。
 	NPCZoologist: 我想知道{NameZoologist}发生了什么事。她是不是只发生了部分变化？
-	// NPCAncientsAwakenedAnubis: "{PuroPresent}{NameAncientsAwakenedAnubis} might be the god of the dead, but his big, muscular body sure does make Puro feel alive."
+	NPCAncientsAwakenedAnubis: "{PuroPresent}{NameAncientsAwakenedAnubis}或许是死神，但他那高大健壮的身躯，却着实让普罗感到充满活力。"
 	Normal1: 真是太巧了。我正需要一位志愿者来做下一个实验。
 	Normal2: 你好，测试对象。你能帮我拿着这个吗？我现在爪子又大又毛茸茸的，自己拿有点困难。
 	Normal3: 你知道吗，如果不是那些愚蠢的暴徒冲进实验室，所有那些黏液怪物现在仍然会被控制住。
@@ -275,14 +275,14 @@ DrK: {
 	}
 
 	NearPainting: {
-		// CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Hey, could you bring me a pizza? I need it for a tasting experiment."
-		// HangingSkeleton: "{NearPaintingHangingSkeleton}That guy on the wall? Yeah he was one of my previous test subjects."
-		// GuidePicasso: "{NearPaintingGuidePicasso}If you ever decide to make a portrait of me, please don't make it look like 'that'."
-		// Sunflowers: "{NearPaintingSunflowers}I must admit that is a beautiful painting on the wall."
-		// TheCursedMan: "{NearPaintingTheCursedMan}I can't tell if the man in that painting is cursed or suffering from the pale virus."
-		// Waldo: "{NearPaintingWaldo}Where's Waldo? He is on the wall! Doh!"
-		// WallSkeleton: "{NearPaintingWallSkeleton}That guy on the wall? Yeah he was one of my previous test subjects."
-		// YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}Why do you have a painting of a seductive blue tiger on the wall?"
+		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}嘿，能帮我带个披萨来吗？我做品鉴实验需要用到。"
+		HangingSkeleton: "{NearPaintingHangingSkeleton}墙上那家伙？没错，他是我以前的实验对象之一。"
+		GuidePicasso: "{NearPaintingGuidePicasso}如果你哪天决定为我画肖像，请千万别把它画成那幅画的样子。"
+		Sunflowers: "{NearPaintingSunflowers}我必须承认，墙上的那幅画很美。"
+		TheCursedMan: "{NearPaintingTheCursedMan}我看不出画里的那个人究竟是遭到了诅咒，还是感染了“苍白病毒”。"
+		Waldo: "{NearPaintingWaldo}沃尔多在哪里？他在墙上！" 
+		WallSkeleton: "{NearPaintingWallSkeleton}墙上那家伙？没错，他是我以前的实验对象之一。"
+		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}你到底为什么要在墙上挂一幅看起来充满诱惑感的老虎画？"
 	}
 
 	// TDateMod.Normal1: "{TDateMod}If you want to go on a date with me, I will warm you up like one of my beakers."
@@ -293,13 +293,13 @@ DrK: {
 	}
 
 	PuroCompanionMod: {
-		// DrKPresent: "{PuroCompanionDrKPresent}I didn't know I had a twin brother."
+		DrKPresent: "{PuroCompanionDrKPresent}我不知道自己有个双胞胎兄弟。"
 		// PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
 	}
 
 	ModLoonaNPC: {
-		// LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}I see that you hung up a very interesting painting of Loona. Is that what you want her to do to you?"
-		// LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}Two Loonas? So you were looking for twice the fun?"
+		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}我看到你挂了一幅很有意思的卢娜的画。你是希望她对你做画里那种事吗？"
+		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}两个露娜？所以你是想追求双倍的乐趣吗？"
 	}
 
 	ModTerraGuardian: {
@@ -356,19 +356,19 @@ Prototype: {
 	}
 
 	NearPainting: {
-		// CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Pizza... Food... Good :D"
-		// HangingSkeleton: "{NearPaintingHangingSkeleton}Spooky Skeleton :o"
-		// GuidePicasso: "{NearPaintingGuidePicasso}Guide... Silly Portait :D"
-		// Sunflowers: "{NearPaintingSunflowers}Sunflowers :3"
-		// TheCursedMan: "{NearPaintingTheCursedMan}Creepy Painting :o"
-		// Waldo: "{NearPaintingWaldo}Waldo... Found :D"
-		// WallSkeleton: "{NearPaintingWallSkeleton}Spooky Skeleton :o"
-		// YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}Blue Tiger :3"
+		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}披萨……食物……好吃 :D"
+		HangingSkeleton: "{NearPaintingHangingSkeleton}阴森的骷髅 :o"
+		GuidePicasso: "{NearPaintingGuidePicasso}向导…… 搞怪肖像 :D"
+		Sunflowers: "{NearPaintingSunflowers}向日葵 :3"
+		TheCursedMan: "{NearPaintingTheCursedMan}诡异的画作 :o"
+		Waldo: "{NearPaintingWaldo}沃尔多……找到了 :D"
+		WallSkeleton: "{NearPaintingWallSkeleton}阴森的骷髅 :o"
+		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}蓝虎 :3"
 	}
 
 	ModLoonaNPC: {
-		// LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}Big Loona :3"
-		// LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}Two Loonas :3"
+		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}大露娜 :3"
+		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}两个露娜 :3"
 	}
 }
 
