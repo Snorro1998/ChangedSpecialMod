@@ -400,7 +400,7 @@ namespace ChangedSpecialMod.Content.NPCs
                     {
                         if (ChangedSets.BlackFromOtherMod[npcType])
                         {
-                            pool[npcType] = 1;
+                            pool[npcType] = 0.75f;
                         }
                     }
                 }
@@ -410,7 +410,7 @@ namespace ChangedSpecialMod.Content.NPCs
                     {
                         if (ChangedSets.WhiteFromOtherMod[npcType])
                         {
-                            pool[npcType] = 1;
+                            pool[npcType] = 0.75f;
                         }
                     }
                 }

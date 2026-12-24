@@ -175,6 +175,7 @@ namespace ChangedSpecialMod.Content.NPCs
             if (AITimer == 0)
             {
                 SwitchAnimation(animFly);
+                NPC.TargetClosest(false);
             }
 
             if (AITimer == 3 * 60)

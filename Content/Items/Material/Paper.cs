@@ -18,7 +18,8 @@ namespace ChangedSpecialMod.Content.Items.Material
         {
             CreateRecipe()
                 .AddIngredient(ItemID.BambooBlock, 1)
-                .AddTile(ModContent.TileType<Press>())
+                .AddTile(TileID.WorkBenches)
+                //.AddTile(ModContent.TileType<Press>())
                 .Register();
 
             // Doesn't make much sense, but this way we can also make leather in crimson worlds

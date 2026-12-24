@@ -655,20 +655,20 @@ Mods: {
 
 		Races: {
 			Animals: {
-				// Bee: Bee
+				Bee: Biene
 				Bunny: Kaninchen
 				Cat: Katze
-				// Chicken: Chicken
+				Chicken: Huhn
 				Dog: Hund
 				Dragon: Drachen
 				Fox: Fuchs
-				// Hedgehog: Hedgehog
-				// Hyena: Hyena
-				// Mouse: Mouse
-				// Otter: Otter
-				// Panda: Panda
+				Hedgehog: Igel
+				Hyena: Hyäne
+				Mouse: Maus
+				Otter: Otter
+				Panda: Panda
 				Shark: Hai
-				// Tiger: Tiger
+				Tiger: Tiger
 				Wolf: Wolf
 			}
 
@@ -715,7 +715,9 @@ Mods: {
 				Jolteon: Blitza
 				Leafeon: Folipurba
 				Lucario: Lucario
-				// Lugia: Lugia
+				Lugia: Lugia
+				Mewtwo: Mewtu
+				Snivy: Serpifeu
 				Sylveon: Feelinara
 				Umbreon: Nachtara
 				Vaporeon: Aquana

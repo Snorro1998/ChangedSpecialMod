@@ -22,6 +22,7 @@ namespace ChangedSpecialMod.Content.Items.Placeable.CraftingStations
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.buyPrice(0, 0, 1, 50);
         }
+        /*
         public override void AddRecipes()
         {
             CreateRecipe()
@@ -36,5 +37,6 @@ namespace ChangedSpecialMod.Content.Items.Placeable.CraftingStations
                 .AddTile(TileID.WorkBenches)
                 .Register();
         }
+        */
     }
 }

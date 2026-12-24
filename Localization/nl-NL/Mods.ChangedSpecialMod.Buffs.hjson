@@ -42,3 +42,8 @@ GasDebuff: {
 	DisplayName: Gifgas
 	Description: Je sterft door gifgas!
 }
+
+BloodDebuff: {
+	// DisplayName: Blood Debuff
+	// Description: Mods.ChangedSpecialMod.Buffs.BloodDebuff.Description
+}

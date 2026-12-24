@@ -1,19 +1,20 @@
 ﻿﻿[h1]Changed Special Mod[/h1]
-This Terraria mod is about the game Changed by DragonSnow. It adds laboratories on the surface where you will find goo monsters, also know as latex beasts. They are quite strong and grow stronger with every boss you defeat.
+This Terraria mod is about the game [url=https://store.steampowered.com/app/814540/Changed/] Changed [/url] by DragonSnow. It adds laboratories on the surface where you will find goo monsters, also know as latex beasts. They are quite strong and grow stronger with every boss you defeat.
 
 [h2]Contents[/h2]
 [list]
-	[*]3 surface biomes
+	[*]3 biomes
 	[*]3 town NPCs
 	[*]22 monsters
 	[*]Some extra monsters on the drunk world
 	[*]4 bosses
 	[*]9 normal weapons and 5 upgradable weapons
-	[*]3 mounts
+	[*]4 mounts
 	[*]Many furniture items
 	[*]Transfur mechanic
 	[*]Custom liquids (optional, requires Modliquid Library)
-	[*]NEW: An underground laboratory, which is like a mini playthrough of Changed
+	[*]An underground laboratory, which is like a mini playthrough of Changed
+	[*]All default languages plus Japanese and Dutch (requires Localization Plus)
 [/list]
 
 [h2]Special Seeds[/h2]
@@ -44,6 +45,7 @@ The world generator tries to avoid placing things close to structures and biomes
 	[*]Calamity
 	[*]Coralite
 	[*]Mod of Redemption
+	[*]Rocketerraria
 	[*]Spirit and Spirit Reforged
 	[*]Spooky Mod
 	[*]Thorium
@@ -89,12 +91,15 @@ This mod is a continuation of the old abandoned "ChangedMod" which had two monst
 	[*]DragonSnow     <[url=https://x.com/DragonSnow4] Twitter [/url]>
 	[*]Hayden         <[url=https://x.com/Hayden_FencFoxo] Twitter [/url]>
 	[*]Snorro
+	[*]Night.exe      <[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3675071701] Creature of the Night painting [/url]>
+	[*]Sano           <[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3527889800] The Dark Ninja painting [/url]>
+	[*]Rocketerraria  <[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812821321] Crystal Dragon sprite used as a reference [/url]>
 [/list]
 [b]Programming[/b]
 [list]
 	[*]Snorro
 	[*]ExampleMod was used to figure things out.
-	[*]The main menu style uses modified code from the Calamity mod
+	[*]The main menu style uses modified code from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072] Calamity [/url]
 [/list]
 [b]Music[/b]
 [list]
@@ -113,64 +118,68 @@ This mod is a continuation of the old abandoned "ChangedMod" which had two monst
 [h2]Changelog[/h2]
 
 
-[h3]0.5.8.1[/h3]
+[h3]0.5.8.2 [/h3]
 
+Merry XMas!
+This update adds the Crystal Dragon boss. He does not have any unique drops yet, but you can at least try out the fight. Some config options were changed so that they can only be modified by the server if you are playing in multiplayer. This doesn't affect singleplayer, but because the options were moved, you might need to set their values again if you were using custom settings. The spawning of NPCs has also been improved so it works on special world seeds and a few more dialogue lines have been added.
 
-This update adds fireworks, a new magic weapon and resprites a couple of things.
+[b]NPCs[/b]
+[list]
+	[*]Added Crystal Dragon Boss. You can fight him at any time, but is intended to be fought in early hardmode
+	[*]Puro, Prototype and Dr K can talk about some wall decorations if they are near them
+	[*]They will only talk about the one closest to them
+	[*]Things they will react to: Cheesy Pizza poster, Wall skeletons, Guide picasso, Sunflowers, The cursed man, Waldo, Yuuma the blue tiger
+	[*]Increased drop change and amount for black and white goo
+	[*]Removed the old Spike NPC that was used a long time ago in the Wolf King fight
+[/list]
+
+[b]Config[/b]
+[list]
+	[*]Seperated world generation and NPC spawning options into their own menus
+	[*]Some options can now only be changed by the server in multiplayer. This does not affect singleplayer.
+[/list]
+
+[b]Special world seeds[/b]
+[list]
+	[*]Changed spawning behavior of all NPCs so it works with the Don't Dig Up and Zenith world seeds
+	[*]These changes do not affect normal worlds
+	[*]NPCs that spawn on the surface can spawn in the cavern layer too
+	[*]NPCs that spawn in the cavern layer will instead spawn in the dirt layer
+	[*]White Tail can appear naturally underground
+	[*]Laboratory placement remains unchanged, meaning you have to dig up to the surface to fight the Wolf King and Behemoth, unless you use their boss summon items.
+[/list]
 
 [b]Items[/b]
 [list]
-	[*]Buffed Shredder and Mega Mauler by giving them a bleeding effect
-	[*]Added Carton of Orange Juice. It is a magic weapon that creates waves of orange juice
-	[*]Added fireworks rockets with shapes of vanilla and mod NPCs
-[/list]
-
-[b]Liquid latex[/b]
-[list]
-	[*]Added black and white latex liquids. These liquids are optional and require you to enable "modliquid library". 
-	[*]The reason they are not enabled by default is because there is still a bug modliquid library that can break waterfall animations.
-	[*]Can be collected with a bucket or soaked up with an ultra absorbant sponge
-	[*]Buckets can be upgraded to bottomless variants with hallowed bars
-	[*]A bucket with black liquid can be shimmered into one with white liquid and vice versa
-	[*]It can infect blocks that are in direct contact with it
-	[*]Latex beasts move much quicker in liquids that are the same color as they are
-	[*]Players are slowed down by it like honey
+	[*]Added music box for the Crystal Dragon
+	[*]Increased drop chance of books you can give to Puro for a reward (1 in 500 -> 1 in 400)
+	[*]The titles of these books should be a bit less repetitive
 [/list]
 
 [b]Resprited[/b]
 [list]
-	[*]Dr. K Also added all his missing animations (attack, sitting, talking, blinking and shaking hands)
-	[*]Crimclaw and its upgrades
-	[*]Dreadhorn and its upgrades
-	[*]Snow Leopard (a little bit of cleanup)
-[/list]
-
-[b]NPCs[/b]
-[list]
-	[*]Dr. K sells fireworks during a party
-[/list]
-
-[b]World generation[/b]
-[list]
-	[*]World generator will try to avoid the area near spawn, unless it could not find any suitable place elsewhere
-	[*]Chest in shrines can no longer contain a mace. Instead they can contain the new magic weapon
-	[*]Underground labs try to generate in normal caves and will only generate in the desert, jungle or snow if it could not find a suitable place.
+	[*]Shark Plushie
+	[*]Infected dirt and mud blocks
 [/list]
 
 [b]Fixed[/b]
 [list]
-	[*]Labs could sometimes generate deep down in corruption shafts
-	[*]Town NPCs could talk about the same NPC that they were talking to
-	[*]Slipping sound played for all players instead of the local player (your own character)
-	[*]Underground latex biomes could generate anywhere and did not check for biomes or structures from other mods.
+	[*]Some items used the wrong sprites
+	[*]Black Latex could get stuck while chasing a player
+	[*]The debug NPC "Squid Dog Tentacle Head" could spawn if the player was drunk
+	[*]You could use lab tiles and caution blocks on an extractinator to get gems and ores
+	[*]Some blocks did not merge properly
+	[*]Short music tracks could play in the city ruins biome if the config option was disabled
 [/list]
 
-[b]Mod calls[/b]
+[b]Mods[/b]
 [list]
-	[*]Added "SetNPCEvo". You can use this to make two of the same NPCs merge into something else, like the goops do
+	[*]Expanded support for Rocketerraria (previously the only support was that Puro would say something funny if you had the Puro summon from that mod active)
+	[*]The 4 latex beasts from Rocketerraria can spawn in the biomes from this mod and vice versa
 [/list]
 
-[b]Other[/b]
+[b]Mod calls (technical)[/b]
 [list]
-	[*]Updated the wiki
+	[*]AddBlackSpawnTile: allows you to add a tile where black latecis can spawn on
+	[*]AddWhiteSpawnTile: allows you to add a tile where white latecis can spawn on
 [/list]

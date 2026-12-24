@@ -706,21 +706,23 @@ Mods: {
 
 			# Need to read through bulbapedia for the translated names
 			Pokemon: {
-				Absol: Absol
-				Charizard: Charizard
-				Eevee: Eevee
-				Espeon: Espeon
-				Flareon: Flareon
-				Glaceon: Glaceon
-				Jolteon: Jolteon
-				Leafeon: Leafeon
-				Lucario: Lucario
-				Lugia: Lugia
-				Sylveon: Sylveon
-				Umbreon: Umbreon
-				Vaporeon: Vaporeon
-				Zeraora: Zeraora
-				Zoroark: Zoroark
+				Absol: アブソル
+				Charizard: リザードン
+				Eevee: イーブイ
+				Espeon: エーフィ
+				Flareon: ブースター
+				Glaceon: グレイシア
+				Jolteon: サンダース
+				Leafeon: リーフィア
+				Lucario: ルカリオ
+				Lugia: ルギア
+				Mewtwo: ミュウツー
+				Snivy: ツタージャ
+				Sylveon: ニンフィア
+				Umbreon: ブラッキー
+				Vaporeon: シャワーズ
+				Zeraora: ゼラオラ
+				Zoroark: ゾロアーク
 			}
 
 			Other: {

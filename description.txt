@@ -3,7 +3,7 @@ The mod is highly configurable, allowing you to change or disable content howeve
 
 -------- Contents ---------
 
-- 5 biomes
+- 3 biomes
 - 3 Town NPCs
 - 22 normal monsters
 - Some extra monsters on the drunk world
@@ -14,9 +14,11 @@ The mod is highly configurable, allowing you to change or disable content howeve
 - Transfur mechanic
 - Custom liquids (optional, requires Modliquid Library)
 - An underground laboratory, which is like a mini playthrough of Changed
+- All default languages plus Japanese and Dutch (requires Localization Plus)
 
 
 ------ Special Seeds -------
+
 These affect the world generation when used as the world seed. If you want variations of these seeds, just add letters or numbers after it.
 - blackgoozone: Covers the surface in black goo
 - whitegoojungle: Covers the surface in white goo
@@ -85,11 +87,12 @@ https://github.com/Snorro1998/ChangedSpecialMod
 This mod is a continuation of the old abandoned "ChangedMod" which had two monsters, one biome and some furniture items. The sprites of this mod were made by Hayden. Unfortunately, it can no longer be found in the mod browser.
 
 Art
-- DragonSnow4 (Twitter)
-- Hayden_FencFoxo (Twitter)      
+- DragonSnow
+- Hayden      
 - Snorro
 - Night.exe (Creature of the Night painting)
 - Sano (The Dark Ninja painting)
+- Rocketerraria (Crystal Dragon sprite that was used as a reference)
 
 Programming
 - Snorro
@@ -111,11 +114,11 @@ Other
 
 0.5.8.2
 
-This update adds the Crystal Dragon boss. He does not have any unique drops yet, but you can at least try out the fight.
-Also added more dialogue and improved NPC spawning on special world seeds.
+Merry XMas!
+This update adds the Crystal Dragon boss. He does not have any unique drops yet, but you can at least try out the fight. Some config options were changed so that they can only be modified by the server if you are playing in multiplayer. This doesn't affect singleplayer, but because the options were moved, you might need to set their values again if you were using custom settings. The spawning of NPCs has also been improved so it works on special world seeds and a few more dialogue lines have been added.
 
 NPCs
-- Added Crystal Dragon Boss
+- Added Crystal Dragon Boss. You can fight him at any time, but is intended to be fought in early hardmode
 - Puro, Prototype and Dr K can talk about some wall decorations if they are near them
 - They will only talk about the one closest to them
 - Things they will react to: Cheesy Pizza poster, Wall skeletons, Guide picasso, Sunflowers, The cursed man, Waldo, Yuuma the blue tiger

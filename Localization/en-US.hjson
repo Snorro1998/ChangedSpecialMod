@@ -532,7 +532,7 @@ Mods: {
 
 			CrystalDragonBoss: {
 				DisplayName: Crystal Dragon
-				Description: What's worse than a slime monster? A giant flying slime monster.
+				Description: What's worse than a giant slime monster? A giant flying slime monster.
 			}
 
 			YufengCubTurbo: {
@@ -716,6 +716,8 @@ Mods: {
 				Leafeon: Leafeon
 				Lucario: Lucario
 				Lugia: Lugia
+				Mewtwo: Mewtwo
+				Snivy: Snivy
 				Sylveon: Sylveon
 				Umbreon: Umbreon
 				Vaporeon: Vaporeon
