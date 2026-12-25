@@ -141,15 +141,6 @@ namespace ChangedSpecialMod.Content.NPCs
                 new DialogueElement("NearPainting.Waldo"),
                 new DialogueElement("NearPainting.WallSkeleton"),
                 new DialogueElement("NearPainting.YuumaTheBlueTiger"),
-
-                //Game
-                new DialogueElement("Game.CookieClicker"),
-                new DialogueElement("Game.DragnWash"),
-                new DialogueElement("Game.GameFactory"),
-                new DialogueElement("Game.GameFarming"),
-                new DialogueElement("Game.GameHorror"),
-                new DialogueElement("Game.GameParty"),
-                new DialogueElement("Game.Nekojishi")
             }
         );
 

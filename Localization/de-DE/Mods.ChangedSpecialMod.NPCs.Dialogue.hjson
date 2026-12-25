@@ -181,16 +181,6 @@ Puro: {
 		GiveBook1: Danke für das Buch, {PlayerRace}.
 		GiveBook2: Was für ein großartiger {PlayerRace} du bist! Ich wusste, dass du mein Buch finden würdest!
 	}
-
-	Game: {
-		// CookieClicker: "{HasGameCookieClicker}I like Cookie Clicker, but I wish there were an Orange Clicker too."
-		// DragnWash: "{HasGameDragnWash}What is this Drag'n Wash game about? Does it revolve around Goku washing the Dragon Balls?"
-		// GameFactory: I don't understand {GameNameFactory}. All I am trying to do is to build an orange factory.
-		// GameFarming: Look, {PlayerRace}. I made the biggest orange farm in {GameNameFarming}!
-		// GameHorror: Would you like to {GameNameHorror} together? I'm too scared to play it alone.
-		// GameParty: Do you think we can get enough people together to play {GameNameParty}?
-		// Nekojishi: "{HasGameNekojishi}Who is your favorite cat from Nekojishi? Mine is Likulau. He is just so cute."
-	}
 }
 
 DrK: {
@@ -324,13 +314,6 @@ DrK: {
 		// Monica: TODO
 		Rococo: Ich hoffe sehr, dass {TerraGuardianRococoName} nicht so herumkugelt wie die anderen Waschbären. Der Schaden wäre enorm, wenn er gegen irgendetwas prallen würde.
 		Scaleforth: Ich bin froh, dass {TerraGuardianScaleforthName} eingezogen ist. Er ist ein sehr hilfsbereiter Assistent und kann sogar meine Bechergläser erhitzen.
-	}
-
-	Game: {
-		// DragnWash: "{HasGameDragnWash}Oh my, Drag'n Wash... I had no idea you had such a good taste in videogames."
-		// GameHorror: Do you think {GameNameHorror} is scary? What about Five Nights at Doctor K, then?
-		// GameParty: No I don't want to play {GameNameParty} together. What? I am not bad at it, I just don't like it.
-		// PawpertyDamage: "{HasGamePawpertyDamage}Pawperty Damage? So you like giant furries crushing things underneath their paws?"
 	}
 }
 

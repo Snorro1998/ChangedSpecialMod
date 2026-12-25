@@ -172,12 +172,6 @@ namespace ChangedSpecialMod.Content.NPCs
 
                 // Puro Companion
                 new DialogueElement("PuroCompanionMod.DrKPresent"),
-
-                // Games
-                new DialogueElement("Game.DragnWash", "Naughty"),
-                new DialogueElement("Game.GameHorror", "Naughty"),
-                new DialogueElement("Game.GameParty"),
-                new DialogueElement("Game.PawpertyDamage", "Naughty")
             }
         );
 

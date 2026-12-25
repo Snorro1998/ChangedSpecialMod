@@ -75,8 +75,6 @@ namespace ChangedSpecialMod.Common.Systems
             AddExternalModSupport(ModTitles.LoonaNPC, (mod, name) => new ModSupportLoonaNPC(mod, name));
             modBoulderBackport = GetMod("BoulderBackport");
 
-            //GameSupportSystem.LoadGames();
-
             foreach (var mod in externalMods)
             {
                 try

@@ -47,7 +47,6 @@ namespace ChangedSpecialMod.Common.Systems
                 }
 
                 AddDownedBosses();
-                AddGames();
 
                 // You can't date Town NPCs, but they have some extra dialogue
                 AddIf(ModSupportSystem.IsModActive(ModTitles.DateMod), "TDateMod", string.Empty);
@@ -329,69 +328,6 @@ namespace ChangedSpecialMod.Common.Systems
 
                 if (nearestPaintingName != null)
                     AddIf(true, $"NearPainting{nearestPaintingName}", string.Empty);
-            }
-        }
-
-        public static void AddGames()
-        {
-            if (GameSupportSystem.games != null && GameSupportSystem.games.Count > 0)
-            {
-                var gamesFactory = new List<string>();
-                var gamesFarming = new List<string>();
-                var gamesHorror = new List<string>();
-                var gamesParty = new List<string>();
-
-                var namesFactory = new List<string>()
-                {
-                    "Factorio",
-                    "Satisfactory"
-                };
-
-                var namesFarming = new List<string>()
-                {
-                    "Farming Simulator",
-                    "Fields of Mistria",
-                    "Stardew Valley"
-                };
-
-                var namesHorror = new List<string>()
-                {
-                    "Slender Man",
-                    "Five Nights at Freddy's",
-                    "Hello Neighbor",
-                    "Poppy Playtime",
-                    "Garten of Banban"
-                };
-
-                var namesParty = new List<string>()
-                {
-                    "Jackbox",
-                    "Among Us"
-                };
-
-                foreach (var game in GameSupportSystem.games)
-                {
-                    if (namesFactory.Contains(game))
-                        gamesFactory.Add(game);
-                    else if (namesFarming.Contains(game))
-                        gamesFarming.Add(game);
-                    else if (namesHorror.Contains(game))
-                        gamesHorror.Add(game);
-                    else if (namesParty.Contains(game))
-                        gamesParty.Add(game);
-
-                    var gameName = StringUtils.GetAlphaNumeric(game);
-                    AddIf(true, $"HasGame{gameName}");
-                }
-
-                if (gamesFactory.Count > 0)
-                    AddIf(true, $"GameNameFactory", Utils.SelectRandom(Main.rand, gamesFactory.Distinct().ToArray()));
-                if (gamesFarming.Count > 0)
-                    AddIf(true, $"GameNameFarming", Utils.SelectRandom(Main.rand, gamesFarming.Distinct().ToArray()));
-                if (gamesHorror.Count > 0)
-                    AddIf(true, $"GameNameHorror", Utils.SelectRandom(Main.rand, gamesFarming.Distinct().ToArray()));
-                if (gamesParty.Count > 0)
-                    AddIf(true, $"GameNameParty", Utils.SelectRandom(Main.rand, gamesParty.Distinct().ToArray()));
             }
         }
 
