@@ -47,7 +47,7 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
     {
         public ModSupportTerraGuardian(Mod mod, string modName) : base(mod, modName) { }
 
-        public override void AddChatKeywords()
+        public override void AddChatKeywords(NPC npc)
         {
             NPCChatTagSystem.AddIf(true, "ModTG", string.Empty);
 

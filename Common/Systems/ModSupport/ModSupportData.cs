@@ -1,4 +1,5 @@
-﻿using ChangedSpecialMod.Utilities;
+﻿using ChangedSpecialMod.Content.NPCs;
+using ChangedSpecialMod.Utilities;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
@@ -80,6 +81,9 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
 
         public DownedBossObjectList bossProgressionList;
 
+        // Dialogue
+        public List<DialogueElement> dialoguePrototype = new List<DialogueElement>();
+
         public bool isActive => mod != null;
 
         public ModSupportData(Mod mod, string modName)
@@ -108,7 +112,7 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
         public virtual void AddItemsFruit() { }
         public virtual void AddItemsHerb() { }
         public virtual void AddItemsSeed() { }
-        public virtual void AddChatKeywords() { }
+        public virtual void AddChatKeywords(NPC npc) { }
 
         public int GetTileType(string tileName)
         {

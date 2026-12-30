@@ -17,9 +17,6 @@ namespace ChangedSpecialMod.Common.Systems
     {
         public static ChangedSpecialMod changedMod = null;
         
-        // Race
-        public static Mod modMrPlagueRaces = null;
-
         // Other
         public static Mod modBoulderBackport = null;
         // Don't need to do anything for Biome Titles
@@ -44,36 +41,37 @@ namespace ChangedSpecialMod.Common.Systems
 
             // Informational
             AddExternalModSupport(ModTitles.BossChecklist, (mod, name) => new ModSupportBossChecklist(mod, name));
-            AddExternalModSupport("MusicDisplay", (mod, name) => new ModSupportMusicDisplay(mod, name));
-            AddExternalModSupport("Census", (mod, name) => new ModSupportCensus(mod, name));
-            AddExternalModSupport("Wikithis", (mod, name) => new ModSupportWikiThis(mod, name));
+            AddExternalModSupport(ModTitles.MusicDisplay, (mod, name) => new ModSupportMusicDisplay(mod, name));
+            AddExternalModSupport(ModTitles.Census, (mod, name) => new ModSupportCensus(mod, name));
+            AddExternalModSupport(ModTitles.Wikithis, (mod, name) => new ModSupportWikiThis(mod, name));
 
             // Shops
-            AddExternalModSupport("Fargowiltas", (mod, name) => new ModSupportFargosMutant(mod, name));
+            AddExternalModSupport(ModTitles.FargosMutant, (mod, name) => new ModSupportFargosMutant(mod, name));
 
             // Content mods
             AddExternalModSupport(ModTitles.AncientsAwakened, (mod, name) => new ModSupportAncientsAwakened(mod, name));
             AddExternalModSupport(ModTitles.Bismuth, (mod, name) => new ModSupportBismuth(mod, name));
             AddExternalModSupport(ModTitles.Calamity, (mod, name) => new ModSupportCalamity(mod, name));
             AddExternalModSupport(ModTitles.Coralite, (mod, name) => new ModSupportCoralite(mod, name));
-            AddExternalModSupport("Redemption", (mod, name) => new ModSupportRedemption(mod, name));
-            AddExternalModSupport("SpiritMod", (mod, name) => new ModSupportSpirit(mod, name));
-            AddExternalModSupport("SpiritReforged", (mod, name) => new ModSupportSpiritReforged(mod, name));
-            AddExternalModSupport("Spooky", (mod, name) => new ModSupportSpooky(mod, name));
-            AddExternalModSupport("StarsModPack", (mod, name) => new ModSupportStarsModPack(mod, name));
+            AddExternalModSupport(ModTitles.Redemption, (mod, name) => new ModSupportRedemption(mod, name));
+            AddExternalModSupport(ModTitles.Spirit, (mod, name) => new ModSupportSpirit(mod, name));
+            AddExternalModSupport(ModTitles.SpiritReforged, (mod, name) => new ModSupportSpiritReforged(mod, name));
+            AddExternalModSupport(ModTitles.Spooky, (mod, name) => new ModSupportSpooky(mod, name));
+            AddExternalModSupport(ModTitles.StarsModPack, (mod, name) => new ModSupportStarsModPack(mod, name));
             AddExternalModSupport(ModTitles.Thorium, (mod, name) => new ModSupportThorium(mod, name));
-            AddExternalModSupport("Ultranium", (mod, name) => new ModSupportUltranium(mod, name));
+            AddExternalModSupport(ModTitles.Ultranium, (mod, name) => new ModSupportUltranium(mod, name));
+            AddExternalModSupport(ModTitles.ShanHai, (mod, name) => new ModSupportShanHai(mod, name));
 
             // Race
-            modMrPlagueRaces = GetMod("MrPlagueRaces");
+            AddExternalModSupport(ModTitles.MrPlagueRaces, (mod, name) => new ModSupportMrPlagueRaces(mod, name));
 
             // Companions
             AddExternalModSupport(ModTitles.Terraguardians, (mod, name) => new ModSupportTerraGuardian(mod, name));
-            AddExternalModSupport("PuroCompanion", (mod, name) => new ModSupportPuroSummon(mod, name));
+            AddExternalModSupport(ModTitles.PuroCompanion, (mod, name) => new ModSupportPuroSummon(mod, name));
 
             // Other
             AddExternalModSupport(ModTitles.LoonaNPC, (mod, name) => new ModSupportLoonaNPC(mod, name));
-            modBoulderBackport = GetMod("BoulderBackport");
+            modBoulderBackport = GetMod(ModTitles.BoulderBackport);
 
             foreach (var mod in externalMods)
             {
@@ -111,9 +109,6 @@ namespace ChangedSpecialMod.Common.Systems
         public override void Unload()
         {
             changedMod = null;
-
-            // Race
-            modMrPlagueRaces = null;
 
             // Other
             modBoulderBackport = null;

@@ -3,6 +3,7 @@ using Terraria.ModLoader;
 
 namespace ChangedSpecialMod.Content.NPCs
 {
+    /*
     public partial class Puro : ModNPC
     {
         public static DialogueObject DialogueNormal = new DialogueObject(
@@ -40,6 +41,7 @@ namespace ChangedSpecialMod.Content.NPCs
 
                 // Loona NPC Mod
                 new DialogueElement("ModLoonaNPC.LeashPaintingPlaced", "Shocked"),
+                new DialogueElement("ModLoonaNPC.BeelzebubPaintingPlaced", "Question"),
                 new DialogueElement("ModLoonaNPC.LoonaPresentAndLoonaCompanion", "Derp"),
 
                 // Terra Guardians
@@ -144,67 +146,11 @@ namespace ChangedSpecialMod.Content.NPCs
             }
         );
 
-        public static DialogueObject DialoguePirates = new DialogueObject(
-            "Puro.Pirates",
-            new List<DialogueElement>
-            {
-                new DialogueElement("Pirates1"),
-                new DialogueElement("Pirates2"),
-                new DialogueElement("Pirates3"),
-                new DialogueElement("Pirates4"),
-                new DialogueElement("Pirates5")
-            }
-        );
-
-        public static DialogueObject DialogueMartians = new DialogueObject(
-            "Puro.Martians",
-            new List<DialogueElement>
-            {
-                new DialogueElement("Martians1"),
-                new DialogueElement("Martians2"),
-                new DialogueElement("Martians3")
-            }
-        );
-
-        public static DialogueObject DialogueBloodMoon = new DialogueObject(
-            "Puro.BloodMoon",
-            new List<DialogueElement>
-            {
-                new DialogueElement("BloodMoon1", "Question"),
-                new DialogueElement("BloodMoon2", "Evil"),
-                new DialogueElement("BloodMoon3", "Evil"),
-                new DialogueElement("BloodMoon4", "Evil"),
-                new DialogueElement("BloodMoon5", "Evil"),
-            }
-        );
-
-        public static DialogueObject DialogueEclipse = new DialogueObject(
-            "Puro.Eclipse",
-            new List<DialogueElement>
-            {
-                new DialogueElement("Eclipse1"),
-                new DialogueElement("Eclipse2"),
-                new DialogueElement("Eclipse3"),
-            }
-        );
-
-        public static DialogueObject DialogueParty = new DialogueObject(
-            "Puro.Party",
-            new List<DialogueElement>
-            {
-                new DialogueElement("Party1", "Shocked"),
-                new DialogueElement("Party2"),
-                new DialogueElement("Party3", "Question"),
-                new DialogueElement("Party4", "Happy"),
-                new DialogueElement("Party5"),
-                new DialogueElement("Party6", "Embarrassed"),
-                new DialogueElement("Party7", "Question"),
-                new DialogueElement("Party8", "Derp"),
-                new DialogueElement("Party9", "Happy"),
-                new DialogueElement("Party10"),
-                new DialogueElement("Party11"),
-                new DialogueElement("Party12", "Happy")
-            }
-        );
+        public static DialogueObject DialoguePirates = new DialogueObject("Puro", "Pirates");
+        public static DialogueObject DialogueMartians = new DialogueObject("Puro", "Martians");
+        public static DialogueObject DialogueBloodMoon = new DialogueObject("Puro", "BloodMoon");
+        public static DialogueObject DialogueEclipse = new DialogueObject("Puro", "Eclipse");
+        public static DialogueObject DialogueParty = new DialogueObject("Puro", "Party");
     }
+    */
 }

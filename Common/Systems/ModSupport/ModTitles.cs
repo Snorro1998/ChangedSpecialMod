@@ -23,6 +23,7 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
         public static string Calamity = "CalamityMod";
         public static string Coralite = "Coralite";
         public static string Redemption = "Redemption";
+        public static string ShanHai = "ShanHai";
         public static string Spirit = "SpiritMod";
         public static string SpiritReforged = "SpiritReforged";
         public static string Spooky = "Spooky";

@@ -1,10 +1,12 @@
 using ChangedSpecialMod.Common.Systems;
-using ChangedSpecialMod.Common.Systems.ModSupport;
 using ChangedSpecialMod.Utilities;
-using Microsoft.Xna.Framework.Input;
+using System;
 using System.Linq;
+using System.Reflection;
+using System.Text.RegularExpressions;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace ChangedSpecialMod.Content.Items.Debug
@@ -23,10 +25,71 @@ namespace ChangedSpecialMod.Content.Items.Debug
 
         public override bool? UseItem(Player player)
         {
+            try
+            {
+                var results = ChangedUtils.GetNPCChats("Puro", "Eclipse");
+                int j = 0;
+                foreach (var result in results)
+                {
+                    if (j > 50)
+                        break;
+                    ChangedSpecialMod.Instance.Logger.Info(result.Key);
+                    j++;
+                }
+                //PrintProjectile();
+            }
+            catch
+            {
+
+            }
             //PrintModTileNames("PuroCompanion");
             //SayTileUnderPlayer(player);
-            DumpChatKeywords();
+            //DumpChatKeywords();
+            
             return true;
+        }
+
+        public void PrintProjectile()
+        {
+            if (ModLoader.TryGetMod("ShanHai", out Mod mod))
+            {
+                if (mod.TryFind("TamedBeastMinionProj", out ModProjectile modProjectile))
+                {
+                    var projectileInWorld = Main.projectile.FirstOrDefault(
+                        x => x.active && x.type == modProjectile.Type
+                    );
+
+                    if (projectileInWorld != null)
+                    {
+                        var kindProperty = projectileInWorld.ModProjectile?.GetType().GetProperty(
+                            "Kind",
+                            BindingFlags.Instance |
+                            BindingFlags.NonPublic |
+                            BindingFlags.Public
+                        );
+
+                        if (kindProperty != null)
+                        {
+                            var kind = kindProperty.GetValue(projectileInWorld.ModProjectile);
+                            if (kind != null)
+                                Main.NewText((int)kind);
+                            return;// kind != null && (int)kind == 2;
+                        }
+                    }
+                }
+                /*
+                var projs = mod.GetContent<ModProjectile>();
+
+                foreach (var proj in projs)
+                {
+                    if (Main.projectile.FirstOrDefault(x => x.active && x.type == proj.Type) != null)
+                    {
+                        Main.NewText(proj.DisplayName);
+                        Main.NewText(proj.Name);
+                    }
+                }
+                */
+            }
         }
 
         private void PrintModTileNames(string modName)

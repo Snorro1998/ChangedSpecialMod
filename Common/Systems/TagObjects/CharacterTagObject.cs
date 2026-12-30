@@ -5,6 +5,7 @@ using Terraria;
 
 namespace ChangedSpecialMod.Common.Systems.TagObjects
 {
+    // Used as character names for generating titles for the lost books
     public class CharacterTagObject : TagObject
     {
         public string lastName = null;
@@ -14,6 +15,7 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
         public bool isAnime = false;
         public bool isFamous = false;
         public bool isReal = false;
+        public bool isDead = false;
 
         public string profession = null;
 
@@ -376,7 +378,9 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 {
                     name = "Poseidon",
                     isFamous = true,
-                    profession = "god"
+                    profession = "god",
+                    isFromTribe = true,
+                    tribe = "Sea"
                 },
 
                 new CharacterTagObject()
@@ -412,6 +416,53 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 {
                     name = "Wallace",
                     lastName = "Breen"
+                },
+            };
+
+            // Harry Potter
+            var charsHarryPotter = new List<CharacterTagObject>()
+            {
+                new CharacterTagObject()
+                {
+                    name = "Albus",
+                    lastName = "Dumbledore"
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Draco",
+                    lastName = "Malfoy"
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Harry",
+                    lastName = "Potter"
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Hermoine",
+                    lastName = "Granger",
+                    isMale = false
+                },
+                
+                new CharacterTagObject()
+                {
+                    name = "Jacob",
+                    lastName = "Kowalski"
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Ron",
+                    lastName = "Weasley"
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Severus",
+                    lastName = "Snape"
                 },
             };
 
@@ -548,6 +599,20 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                     name = "Nitro",
                     profession = "doctor"
                 }
+            };
+
+            // Nekojishi
+            var charsNekojishi = new List<CharacterTagObject>()
+            {
+                new CharacterTagObject()
+                {
+                    name = "Likulau",
+                    species = "leopard",
+                    isFurry = true,
+                    profession = "warrior",
+                    isFromTribe = true,
+                    tribe = "Rukai"
+                },
             };
 
             // Phineas and Ferb
@@ -687,6 +752,35 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 },
             };
 
+            // Top Gear
+            var charsTopGear = new List<CharacterTagObject>()
+            {
+                new CharacterTagObject()
+                {
+                    name = "James",
+                    lastName = "May"
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Jeremy",
+                    lastName = "Clarkson"
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Richard",
+                    lastName = "Hammond"
+                },
+            };
+
+            foreach (var element in charsTopGear)
+            {
+                element.isFamous = true;
+                element.isReal = true;
+                element.profession = "racer";
+            }
+
             // Zootopia
             var charsZootopia = new List<CharacterTagObject>()
             {
@@ -707,65 +801,6 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                     species = "fox",
                     isFurry = true,
                     isFamous = true
-                }
-            };
-
-            // Random names
-            var charsWarriors = new List<CharacterTagObject>()
-            {
-                new CharacterTagObject()
-                {
-                    name = "Aruk",
-                    isFromTribe = true,
-                    profession = "warrior"
-                },
-                new CharacterTagObject()
-                {
-                    name = "Aruvok",
-                    isFromTribe = true,
-                    profession = "warrior"
-                },
-                new CharacterTagObject()
-                {
-                    name = "Auralok",
-                    isFromTribe = true,
-                    profession = "warrior"
-                },
-                new CharacterTagObject()
-                {
-                    name = "Bratok",
-                    isFromTribe = true,
-                    profession = "warrior"
-                },
-                new CharacterTagObject()
-                {
-                    name = "Drakanu",
-                    isFromTribe = true,
-                    profession = "warrior"
-                },
-                new CharacterTagObject()
-                {
-                    name = "Dravok",
-                    isFromTribe = true,
-                    profession = "warrior"
-                },
-                new CharacterTagObject()
-                {
-                    name = "Rheel",
-                    isFromTribe = true,
-                    profession = "warrior"
-                },
-                new CharacterTagObject()
-                {
-                    name = "Tharuk",
-                    isFromTribe = true,
-                    profession = "warrior"
-                },
-                new CharacterTagObject()
-                {
-                    name = "Vaelukan",
-                    isFromTribe = true,
-                    profession = "warrior"
                 }
             };
 
@@ -806,90 +841,14 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 },
             };
 
-            // Furries
-            var charsFurries = new List<CharacterTagObject>()
-            {
-                /*
-                // Boyo
-                new CharacterTagObject()
-                {
-                    name = "Boykisser",
-                    species = "wolf",
-                    isFurry = true,
-                    isFamous = true
-                },
-
-                // FBTW
-                new CharacterTagObject()
-                {
-                    name = "Ranok",
-                    species = "wolf"
-                },
-
-                new CharacterTagObject()
-                {
-                    name = "Vulgor",
-                    species = "wolf",
-                    profession = "butcher"
-                },
-                */
-
-                // Nekojishi
-                new CharacterTagObject()
-                {
-                    name = "Likulau",
-                    species = "leopard",
-                    profession = "warrior",
-                    isFromTribe = true,
-                    tribe = "Rukai"
-                },
-
-                /*
-                // Kemo Coli
-                new CharacterTagObject()
-                {
-                    name = "Volga",
-                    species = "husky"
-                },
-
-                // Lyre
-                new CharacterTagObject()
-                {
-                    name = "Lyall",
-                    species = "wolf"
-                },
-
-                // Moontouched
-                new CharacterTagObject()
-                {
-                    name = "Kirik",
-                    species = "wolf"
-                },
-
-                new CharacterTagObject()
-                {
-                    name = "Noakai",
-                    species = "wolf"
-                },
-
-
-
-                // Tavern of Spear
-                new CharacterTagObject()
-                {
-                    name = "Eyvind",
-                    species = "wolf"
-                }
-                */
-            };
-
-            foreach (var element in charsFurries)
-            {
-                element.isFurry = true;
-            }
-
             var charsCelebs = new List<CharacterTagObject>()
             {
+                new CharacterTagObject()
+                {
+                    name = "Adele",
+                    isMale = false
+                },
+
                 new CharacterTagObject()
                 {
                     name = "Al Pacino"
@@ -897,12 +856,16 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
 
                 new CharacterTagObject()
                 {
-                    name = "Albert Einstein"
+                    name = "Albert",
+                    lastName = "Einstein",
+                    profession = "inventor",
+                    isDead = true
                 },
 
                 new CharacterTagObject()
                 {
-                    name = "Arnold Schwarzenegger"
+                    name = "Arnold",
+                    lastName = "Schwarzenegger"
                 },
 
                 new CharacterTagObject()
@@ -917,7 +880,45 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
 
                 new CharacterTagObject()
                 {
-                    name = "David Bowie"
+                    name = "Britney Spears",
+                    isMale = false
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Bruce Lee",
+                    isDead = true
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Bruce",
+                    lastName = "Springsteen"
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Celine",
+                    lastName = "Dion",
+                    isMale = false
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Chuck Norris",
+                    isDead = true
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Danny DeVito"
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "David",
+                    lastName = "Bowie",
+                    isDead = true
                 },
 
                 new CharacterTagObject()
@@ -927,7 +928,14 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
 
                 new CharacterTagObject()
                 {
-                    name = "Elon Musk"
+                    name = "Eddie",
+                    lastName = "Murphy"
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Elon",
+                    lastName = "Musk"
                 },
 
                 new CharacterTagObject()
@@ -937,17 +945,27 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
 
                 new CharacterTagObject()
                 {
-                    name = "Freddie Mercury"
+                    name = "Elvis",
+                    lastName = "Presley",
+                    isDead = true
                 },
 
                 new CharacterTagObject()
                 {
-                    name = "Gordon Ramsay"
+                    name = "Freddie Mercury",
+                    isDead = true
                 },
 
                 new CharacterTagObject()
                 {
-                    name = "Hulk Hogan"
+                    name = "Gordon",
+                    lastName = "Ramsay"
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Hulk Hogan",
+                    isDead = true
                 },
 
                 new CharacterTagObject()
@@ -955,149 +973,107 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                     name = "Jackie Chan"
                 },
 
+                new CharacterTagObject
+                {
+                    name = "Jim Carrey"
+                },
+
+                new CharacterTagObject
+                {
+                    name = "Johnny",
+                    lastName = "Depp"
+                },
+
+                // El Risitas
                 new CharacterTagObject()
                 {
-                    name = "James May"
+                    name = "Juan Joya Borja",
+                    isDead = true
                 },
 
                 new CharacterTagObject()
                 {
-                    name = "Jeremy Clarkson"
+                    name = "Justin",
+                    lastName = "Bieber"
                 },
 
                 new CharacterTagObject()
                 {
-                    name = "Justin Bieber"
+                    name = "Kanye West"
                 },
 
                 new CharacterTagObject()
                 {
-                    name = "Michael Jackson"
+                    name = "Keanu",
+                    lastName = "Reeves"
                 },
 
                 new CharacterTagObject()
                 {
-                    name = "Rowan Atkinson"
+                    name = "Lady Gaga",
+                    isMale = false
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Michael",
+                    lastName = "Jackson",
+                    isDead = true
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Miley",
+                    lastName = "Cyrus",
+                    isMale = false
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Ozzy Osbourne",
+                    isDead = true
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Rowan",
+                    lastName = "Atkinson"
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Taylor Swift",
+                    isMale = false
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Tina",
+                    lastName = "Turner",
+                    isMale = false,
+                    isDead = true
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Tutankhamun",
+                    profession = "Pharaoh",
+                    isFromTribe = true,
+                    tribe = "Ancient Egypt",
+                    isDead = true
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Whitney",
+                    lastName = "Houston",
+                    isMale = false
+                },
+
+                new CharacterTagObject()
+                {
+                    name = "Zlatan Ibrahimović"
                 }
-
-                /*
-                "Johnny Depp",
-
-                "Keanu Reeves",
-
-                "Leonardo DiCaprio",
-
-                "Mariah Carey",
-                "Morgan Freeman",
-
-                "Richard Hammond",
-
-                "Steve Jobs",
-
-                "Walt Disney",
-                "Will Smith",
-
-
-                "Tom Cruise",
-                "Robert Downey Jr.",
-                "Ryan Reynolds",
-                "Jim Carrey",
-                "Sylvester Stallone",
-                "Bruce Willis",
-                "Tom Hanks",
-                "Robert De Niro",
-                "Samuel L. Jackson",
-                "Angelina Jolie",
-                "Jennifer Aniston",
-                "Scarlett Johansson",
-                "Jennifer Lopez",
-                "Taylor Swift",
-                "Beyoncé",
-                "Rihanna",
-                "Lady Gaga",
-                "Madonna",
-                "Elvis Presley",
-                "Eminem",
-                "Snoop Dogg",
-                "Drake",
-                "Kanye West",
-                "Ed Sheeran",
-                "Adele",
-                "Britney Spears",
-                "Katy Perry",
-                "Bruno Mars",
-                "Shakira",
-                "Cristiano Ronaldo",
-                "Lionel Messi",
-                "David Beckham",
-                "Mike Tyson",
-                "Muhammad Ali",
-                "LeBron James",
-                "Michael Jordan",
-                "Serena Williams",
-                "Roger Federer",
-                "Usain Bolt",
-                "Tiger Woods",
-                "Stephen Hawking",
-
-                "Neil deGrasse Tyson",
-                "David Attenborough",
-                "Oprah Winfrey",
-                "Ellen DeGeneres",
-                "Jimmy Fallon",
-                "James Corden",
-                "Stephen Colbert",
-                "Conan O'Brien",
-                "Rowan Atkinson",
-                "Mr. Bean",
-                "Danny DeVito",
-                "Jack Black",
-                "Adam Sandler",
-                "Chris Rock",
-                "Eddie Murphy",
-                "Bill Murray",
-                "Harrison Ford",
-                "Mark Wahlberg",
-                "Matt Damon",
-                "Ben Affleck",
-                "George Clooney",
-                "Hugh Jackman",
-                "Jason Statham",
-                "Vin Diesel",
-                "Chuck Norris",
-                "Dolly Parton",
-                "Cher",
-                "Celine Dion",
-                "Whitney Houston",
-                "Tina Turner",
-                "Stevie Wonder",
-                "Bob Marley",
-                "Kurt Cobain",
-                "Mick Jagger",
-                "Keith Richards",
-                "Ozzy Osbourne",
-                "Slash",
-                "Gene Simmons",
-                "Bruce Springsteen",
-                "Phil Collins",
-                "Rod Stewart",
-                "Ronaldinho",
-                "Neymar",
-                "Kylian Mbappé",
-                "Zlatan Ibrahimović",
-                "Wayne Rooney",
-                "Conor McGregor",
-                "Floyd Mayweather Jr.",
-                "Ronda Rousey",
-                "Mike Wazowski",
-
-                "Mark Zuckerberg",
-                "Jeff Bezos",
-                "Donald Trump",
-                "Barack Obama"
-                //"Queen Elizabeth II",
-                //"King Charles III"
-                */
             };
 
             foreach (var element in charsCelebs)
@@ -1105,16 +1081,6 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 element.isFamous = true;
                 element.isReal = true;
             }
-
-            /*
-            var charsGenericMale = new List<CharacterTagObject>() { };
-            foreach (var name in optionsNameMan)
-                charsGenericMale.Add(new CharacterTagObject() { name = name });
-
-            var charsGenericFemale = new List<CharacterTagObject>() { };
-            foreach (var name in optionsNameWoman)
-                charsGenericMale.Add(new CharacterTagObject() { name = name, isMale = false });
-            */
 
             elements =
             [
@@ -1127,21 +1093,23 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 .. charsFortnite,
                 .. charsFNAF,
                 .. charsGods,
+                .. charsHalfLife,
+                .. charsHarryPotter,
                 .. charsHelluva,
+                .. charsLooneyTunes,
                 .. charsLOTR,
                 .. charsMontana,
+                .. charsNekojishi,
                 .. charsPhineasFerb,
                 .. charsPokemon,
                 .. charsRickAndMorty,
                 .. charsSonic,
                 .. charsStarFox,
                 .. charsStarWars,
+                .. charsTopGear,
+                .. charsZootopia,
                 .. chars,
-                .. charsFurries,
                 .. charsCelebs,
-                //.. charsWarriors,
-                //.. charsGenericMale,
-                //.. charsGenericFemale
             ];
         }
 
@@ -1162,7 +1130,6 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
             "Caleb",
             "Charlie",
             "Christopher",
-            "Clumsy", // Capybara
             "Colin",
             "Daniel",
             "Dave",

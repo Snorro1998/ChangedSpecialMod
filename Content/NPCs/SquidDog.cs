@@ -118,12 +118,15 @@ namespace ChangedSpecialMod.Content.NPCs
             base.AI();
             if (Main.netMode != NetmodeID.MultiplayerClient)
             {
+                if (!NPC.HasValidTarget)
+                    return;
+
                 var player = Main.player[NPC.target];
                 var projectileType = ModContent.ProjectileType<NPCMollashProjectileStraight>();
                 var mollashProjectile = Main.projectile.FirstOrDefault(x => x.active && x.type == projectileType);
-                if (NPC.HasValidTarget && NPC.Distance(player.Center) < 200 && mollashProjectile == null && Main.rand.NextBool(100) && Collision.CanHit(NPC.Center, 1, 1, player.Center, 1, 1))
+
+                if (NPC.Distance(player.Center) < 200 && mollashProjectile == null && Main.rand.NextBool(100) && Collision.CanHit(NPC.Center, 1, 1, player.Center, 1, 1))
                 {
-                    var target = Main.player[NPC.target];
                     // For some strange reason, projectile damage is doubled
                     var whipDamage = (int)(NPC.damage * 0.75f);
                     Projectile.NewProjectile(
@@ -135,7 +138,7 @@ namespace ChangedSpecialMod.Content.NPCs
                         2f,                                         // knockback
                         -1,
                         NPC.whoAmI,
-                        (target.Center - NPC.Center).ToRotation(),  // ai[1] = direction
+                        (player.Center - NPC.Center).ToRotation(),  // ai[1] = direction
                         NPC.spriteDirection
                     );
                 }

@@ -46,6 +46,18 @@ Mods: {
 			LabCouldntUseDoor: Nie udało się znaleźć drzwi docelowych! Prawdopodobnie oznacza to, że zostały one zniszczone przez inny mod podczas tworzenia świata.
 		}
 
+		DeathReasons: {
+			// Transfur: "{0} was transfurred."
+			// DarkLatexCubOfDoom1: "{0} was squished in cuddles."
+			// PuroWorm1: "{0} was swallowed whole."
+			// PuroWorm2: "{0} was turned into worm food."
+			// Raccoon1: "{0} got knocked over too hard."
+			// Raccoon2: "{0} became a bowling pin."
+			// SquidDog1: "{0} got tangled in tentacles."
+			// SquidDog2: "{0} got strangled by tentacles."
+			// CrystalDragonSlam: "{0} got crushed by a dragon."
+		}
+
 		WorldGenerationPasses: {
 			GetRegions: Poszukiwanie odpowiednich lokalizacji dla obiektów budowlanych
 			Labs: Budować laboratoria

@@ -36,6 +36,14 @@ namespace ChangedSpecialMod.Common.Systems
             {
                 keyWords = new Dictionary<string, string>();
 
+                AddIf(true, "EmotionDerp");
+                AddIf(true, "EmotionEmbarrassed");
+                AddIf(true, "EmotionEvil");
+                AddIf(true, "EmotionHappy");
+                AddIf(true, "EmotionNaughty");
+                AddIf(true, "EmotionQuestion");
+                AddIf(true, "EmotionShocked");
+
                 AddNPCIdentifiers();
 
                 foreach (var mod in ModSupportSystem.externalMods)
@@ -43,7 +51,7 @@ namespace ChangedSpecialMod.Common.Systems
                     if (mod == null)
                         continue;
 
-                    mod.AddChatKeywords();
+                    mod.AddChatKeywords(npc);
                 }
 
                 AddDownedBosses();
@@ -58,12 +66,13 @@ namespace ChangedSpecialMod.Common.Systems
                 var player = Main.LocalPlayer;
                 if (player != null)
                 {
-                    // Check if playing with any race from MrPlagues mod, or a race mod dependant from it.
-                    // If so, call the player by the race name, instead of 'human'
-                    var raceName = GetMrPlaguesRaceDisplayName(player);
-                    if (raceName == null)
-                        raceName = Language.GetTextValue("Mods.ChangedSpecialMod.Races.Other.Human");
-                    AddIf(true, "PlayerRace", raceName);
+                    // Used "human" if no race mod is enabled
+                    // If there is a race mod enabled, GetChatKeywords from MrPlague ModSupport will handle this
+                    if (!ModSupportSystem.IsModActive(ModTitles.MrPlagueRaces))
+                    {
+                        var raceName = Language.GetTextValue("Mods.ChangedSpecialMod.Races.Other.Human");
+                        AddIf(true, "PlayerRace", raceName);
+                    }
 
                     AddIf(true, "NamePlayer", player.name);
                     AddItems(player);
@@ -329,173 +338,6 @@ namespace ChangedSpecialMod.Common.Systems
                 if (nearestPaintingName != null)
                     AddIf(true, $"NearPainting{nearestPaintingName}", string.Empty);
             }
-        }
-
-        public static string GetMrPlaguesRaceDisplayName(Player player)
-        {
-            var modMrPlagueRaces = ModSupportSystem.modMrPlagueRaces;
-
-            if (modMrPlagueRaces == null)
-                return null;
-
-            try
-            {
-                Type modPlayerType = ModSupportSystem.modMrPlagueRaces.Code.GetType("MrPlagueRaces.MrPlagueRacesPlayer");
-
-                if (modPlayerType == null)
-                    return null;
-
-                // Find MrPlaguesRaces' PlayerMod attached to this player.
-                ModPlayer modPlayer = null;
-
-                foreach (ModPlayer mp in player.ModPlayers)
-                {
-                    if (mp.GetType() == modPlayerType)
-                    {
-                        modPlayer = mp;
-                        break;
-                    }
-                }
-
-                // Get the race field
-                FieldInfo raceField = modPlayerType.GetField(
-                    "race",
-                    BindingFlags.Public | BindingFlags.Instance
-                );
-
-                object race = raceField?.GetValue(modPlayer);
-
-                if (race == null)
-                    return null;
-
-                // Get the RaceDisplayName property of the race
-                FieldInfo displayNameProperty = race.GetType().GetField(
-                    "DisplayName",
-                    BindingFlags.Public | BindingFlags.Instance
-                );
-
-                if (displayNameProperty == null)
-                    return null;
-
-                var result = displayNameProperty?.GetValue(race) as string;
-
-                if (result != null)
-                {
-                    result = DetermineRaceName(player, result);
-                }
-                // Check the name field of the race if displayname is empty (which is true for ZeraoraRace mod)
-                else
-                {
-                    // Get the RaceDisplayName property
-                    PropertyInfo nameProperty = race.GetType().GetProperty(
-                        "Name",
-                        BindingFlags.Public | BindingFlags.Instance
-                    );
-
-                    if (nameProperty == null)
-                        return null;
-
-                    result = nameProperty?.GetValue(race) as string;
-                    result = DetermineRaceName(player, result);
-                }
-
-                return result;
-            }
-            catch
-            {
-                return null;
-            }
-        }
-
-        public static string DetermineRaceName(Player player, string name)
-        {
-            if (name == null)
-                return null;
-
-            // Remove color tag so the text doesn't appear in a different color
-            name = StringUtils.RemoveColorTag(name);
-            name = name.ToLower();
-            name = RemovePrefix(name);
-            name = name.Trim();
-
-            switch (name)
-            {
-                case "buzzling":
-                    name = "bee";
-                    break;
-                case "hyenid":
-                    name = "hyena";
-                    break;
-                case "mausling":
-                    name = "mouse";
-                    break;
-                case "merfolk":
-                    name = player.Male ? "merfolk male" : "merfolk female";
-                    break;
-                case "mushfolk":
-                    name = player.Male ? "mushfolk male" : "mushfolk female";
-                    break;
-                case "Otterian":
-                    name = "otter";
-                    break;
-                case "serpentfolk":
-                    name = "serpent";
-                    break;
-                case "betsy":
-                    name = "dragon";
-                    break;
-                case "fenrir":
-                    name = "wolf";
-                    break;
-                default:
-                    break;
-            }
-
-            var localizationName = StringUtils.ToPascalCase(name);
-            if (localizationName != null)
-            {
-                var categories = new List<string>()
-                {
-                    "Animals",
-                    "Fantasy",
-                    "Furry",
-                    "Minecraft",
-                    "Pokemon",
-                    "Other"
-                };
-
-                foreach (var category in categories)
-                {
-                    var path = $"Mods.ChangedSpecialMod.Races.{category}.{localizationName}";
-                    if (Language.Exists(path))
-                    {
-                        name = Language.GetTextValue(path);
-                        break;
-                    }
-                }
-            }
-
-            return name;
-        }
-
-        public static string RemovePrefix(string name)
-        {
-            if (string.IsNullOrEmpty(name))
-                return name;
-
-            // Clean up names used in Turtlerens
-            // Would be cleaner if we replaced all ' characters, but maybe other race mods use them too
-            // Examples:
-            // l'il dragon
-            // t'iny raptor
-            // b'ig dragon
-            // big fuzzy bunny
-            return name
-                .Replace("l'il ", "")
-                .Replace("t'iny ", "")
-                .Replace("b'ig ", "")
-                .Replace("big ", "")
-                .Replace("fuzzy ", "");
         }
     }
 }

@@ -14,7 +14,7 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
             if (mod == null)
                 return;
 
-            AddTownNPC("DrK", "PuroCompanionDrK"); //NPCDrK
+            AddTownNPC("DrK", "PuroCompanionDrK");
             AddNPC("LatexLeaper", "PuroCompanionLatexLeaper", true);
             AddNPC("LatexCeilingHunter", "PuroCompanionLatexCeilingHunter", true);
             AddNPC("CrystalBurrower", "PuroCompanionCrystalBurrower", false, true);
@@ -31,10 +31,9 @@ namespace ChangedSpecialMod.Common.Systems.ModSupport
 
             AddProjectile("PuroMinion");
             AddProjectile("HellMinion");
-            var b = Main.remixWorld;
         }
 
-        public override void AddChatKeywords()
+        public override void AddChatKeywords(NPC npc)
         {
             // Player has Puro as a companion
             // Puro can say things like: I didn't know I had a twin brother

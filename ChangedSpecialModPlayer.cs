@@ -6,6 +6,7 @@ using ChangedSpecialMod.Content.Buffs;
 using ChangedSpecialMod.Content.Items.Armor;
 using ChangedSpecialMod.Content.Mounts;
 using ChangedSpecialMod.Content.NPCs;
+using ChangedSpecialMod.Content.NPCs.Drunk;
 using ChangedSpecialMod.Content.Projectiles;
 using ChangedSpecialMod.Content.Tiles.Furniture;
 using ChangedSpecialMod.Content.Walls;
@@ -19,6 +20,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent.Events;
 using Terraria.GameInput;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace ChangedSpecialMod
@@ -265,7 +267,7 @@ namespace ChangedSpecialMod
             for (int y = -5; y < 0; y++)
             {
                 var tmpTile = Framing.GetTileSafely(pos.X, pos.Y + y);
-                if (tmpTile.HasTile && tmpTile.TileType == fanTileType)
+                if (tmpTile.HasTile && tmpTile.TileType == fanTileType && tmpTile.TileFrameX >= 18 * 3)
                 {
                     belowFan = true;
                     break;
@@ -653,6 +655,28 @@ namespace ChangedSpecialMod
                     var hurtProjectile = Projectile.NewProjectileDirect(Player.GetSource_FromThis(), npc.Center, projectileVelocity, ModContent.ProjectileType<InvisibleProjectile>(), projectileDamage, projectileKb, Player.whoAmI, npc.whoAmI);
                 }
             }
+        }
+
+        public override bool PreKill(double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genGore, ref PlayerDeathReason damageSource)
+        {
+            if (damageSource.TryGetCausingEntity(out var Entity2) && Entity2 is NPC)
+            {
+                var deathReasonPath = "Mods.ChangedSpecialMod.DeathReasons.";
+
+                var npc = Entity2 as NPC;
+                if (npc.type == ModContent.NPCType<DarkLatexCubOfDoom>())
+                    damageSource = PlayerDeathReason.ByCustomReason(Language.GetText($"{deathReasonPath}DarkLatexCubOfDoom1").ToNetworkText(Player.name));
+                else if (npc.type == ModContent.NPCType<PuroWormHead>())
+                    damageSource = PlayerDeathReason.ByCustomReason(Language.GetText($"{deathReasonPath}PuroWorm{Main.rand.Next(1, 2 + 1)}").ToNetworkText(Player.name));
+                else if (npc.type == ModContent.NPCType<SquidDog>())
+                    damageSource = PlayerDeathReason.ByCustomReason(Language.GetText($"{deathReasonPath}SquidDog{Main.rand.Next(1, 2 + 1)}").ToNetworkText(Player.name));
+                else if (npc.type == ModContent.NPCType<Raccoon>())
+                    damageSource = PlayerDeathReason.ByCustomReason(Language.GetText($"{deathReasonPath}Raccoon{Main.rand.Next(1, 2 + 1)}").ToNetworkText(Player.name));
+                else if (npc.type == ModContent.NPCType<CrystalDragonBoss>() && npc.ai[0] == 2)
+                    damageSource = PlayerDeathReason.ByCustomReason(Language.GetText($"{deathReasonPath}CrystalDragonSlam").ToNetworkText(Player.name));
+            }
+
+            return true;
         }
     }
 }

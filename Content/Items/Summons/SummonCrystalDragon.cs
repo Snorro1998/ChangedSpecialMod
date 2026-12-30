@@ -2,6 +2,7 @@ using ChangedSpecialMod.Content.Items.Food;
 using ChangedSpecialMod.Content.Items.Placeable.Crystals;
 using ChangedSpecialMod.Content.NPCs;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -26,6 +27,7 @@ namespace ChangedSpecialMod.Content.Items.Summons
             if (NPC.AnyNPCs(bossType))
                 return true;
 
+            SoundEngine.PlaySound(SoundID.Roar, player.Center);
             NPC.SpawnOnPlayer(player.whoAmI, bossType);
             return true;
         }

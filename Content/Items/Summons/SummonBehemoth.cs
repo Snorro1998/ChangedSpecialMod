@@ -3,6 +3,7 @@ using ChangedSpecialMod.Content.Items.Placeable.Furniture;
 using ChangedSpecialMod.Content.NPCs;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -42,6 +43,7 @@ namespace ChangedSpecialMod.Content.Items.Summons
 
                 if (npcIndex >= 0)
                 {
+                    SoundEngine.PlaySound(SoundID.Roar, player.Center);
                     NPC bossNPC = Main.npc[npcIndex];
 
                     if (!bossNPC.AI_AttemptToFindTeleportSpot(

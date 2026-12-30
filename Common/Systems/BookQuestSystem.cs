@@ -2,38 +2,169 @@
 using ChangedSpecialMod.Common.Systems.TagObjects;
 using ChangedSpecialMod.Utilities;
 using Microsoft.CodeAnalysis;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using Terraria;
+using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace ChangedSpecialMod.Common.Systems
 {
-    public class BookQuestSystem
+    public class BookQuestSystem : ModSystem
     {
-        private static List<string> optionsNamesOther = new List<string>()
+        public static CharacterTagObjectList tagsCharacterNames;
+        public static AnimalTagObjectList tagsAnimals;
+        public static FruitTagObjectList tagsFruit;
+        public static VegetableTagObjectList tagsVegetable;
+        public static CityTagObjectList tagsCities;
+        public static CountryTagObjectList tagsCountry;
+        public static PlanetTagObjectList tagsPlanets;
+        public static VehicleTagObjectList tagsVehicles;
+        public static VideoGameTagObjectList tagsVideoGames;
+
+        public static string[] sentenceOptions = new string[]
         {
-            // Minecraft
-            "Herobrine",
-            
-            // Mod of Redemption
-            "Calavia",
-            "Daerel",
-            "Erhan",
-            "Kari Johansson",    // Patient zero
-            "Zephos"
+            // Adventure
+            "adventures in {cityCountry1}",
+            "the first astronaut on {planetWithSolidSurface1}",
+
+            // Ancient Civilization
+            "the remains of the {ancientCivilization1}",
+            "the rise and downfall of the {ancientCivilization1}",
+            "the final days of the {ancientCivilization1}",
+
+            // Animal
+            "a {animal1}, a {animal2} and a {animal3} walk into a bar",
+            "a {nationality1}, a {nationality2} and a {nationality3} walk into a bar",
+            "the very hungry {animal1}",
+            "the boy and the {animal1}",
+            "the woman and the {animal1}",
+            "the {animalFromCountry1} from {country1}", // at the door
+            "the {animal1} and the {animal2}",
+            "the {animal1}, who went to {country1}",
+            "{charCeleb1} VS {number1} {animals1}",
+            "why {animals1} fear {charCeleb1}",
+
+            // Conflict
+            "the battle for {city1}",
+            "the {number1} year war between {country1} and {country2}",
+
+            // Cooking
+            "the ultimate {vegetable1} cookbook",
+            "{number1} {vegetable1} recipes",
+            "{number1} ideas for {fruit1} smoothies",
+            "{number1} delicacies from {country1}",
+            "{nationalityFromCountry1} street food",
+
+            // How to
+            "how to grow a {fruit1} tree",
+            "how you can make adorable plushies from {animalWithFur1} fur",
+            "how to knit {thingToKnit}",
+            "how to fold an origami {animal1}",
+
+            // Inventions
+            "how the {invention1} changed the world",
+            "{number1} inventions from {country1}",
+            "the inventions of {charDoctor}",
+
+            // Kids books
+            "[k]{charKidsBookNameSpecies} - {charKidsBookPoss} Birthday",
+            "[k]{charKidsBookNameSpecies} - {charKidsBookName} Goes to School",
+
+            // Location
+            "the {landmark} of {cityWithLandmark}",
+            "the catacombs of {cityWithCatacombs1}",
+            "the {countryPlace} of {country1}",
+            "the history of {cityCountry1}",
+            "the streets of {city1}",
+
+            // Mystery
+            "the mystery of the missing {randomWord}",
+
+            // Person
+            "{charFromTribe1} - {charFromTribe1Profession} of the {charFromTribe1Tribe}",
+            "the life and epic adventures of {char1}",
+            "the legacy of {charDead1}",
+            "the adventures of {charTerraria}",
+            "alone with {charManWoman}",
+            "trapped in {charManWomanPoss} basement",
+            "caught by {charManWoman}",
+
+            // Planet
+            "life on {planetWithSolidSurface1}",
+            "the dark side of {planet1}",
+            "planets beyond {planet1}",
+            "planet of the {animals1}",
+
+            // Silly
+            "what {animals1} try to hide from us",
+            "help! my {familyMemberMan} turned himself into a {animal1}",
+            "help! my {familyMemberWoman} turned herself into a {animal1}",
+            "how I accidentally bought {number1} {animals1} on the internet",
+            "why {charCeleb1} was banned from {videoGameSocialShooter}",
+
+            // Story
+            "{char1}s diary",
+            "stories from {cityCountry1}",
+            "{charCeleb1} - an autobiography",
+
+            // Topography
+            "islands of {countryIslandInRegionRegion} - {countryIslandInRegion}",
+            "regions of {countryInRegionRegion1} - {countryInRegion1}",
+            "countries of the world - {country1}",
+
+            // Treasure
+            "the lost treasure of {cityCountry1}",
+
+            // Misc
+            "{charDoctor} and the laboratory of doom",
+            "the {wordStartingWithC} {wordStartingWithC2}",
+            "the possessed {wordStartingWithP}",
+            "the {wordStartingWithS} saga",
+            "words of the world - {randomWord}",
+            "creatures from Chinese folklore - {chineseCreature}"
         };
 
-        private static List<string> optionsNounTimePeriod = new List<string>()
+        public static string[] sentenceOptions2;
+        public static int SentenceIndex = 0;
+
+        public override void PostSetupContent()
         {
-            "moments", 
-            "hours", 
-            "days", 
-            "weeks", 
-            "months", 
-            "years"
-        };
+            tagsCharacterNames = new CharacterTagObjectList();
+            tagsCharacterNames.Init();
+
+            tagsAnimals = new AnimalTagObjectList();
+            tagsAnimals.Init();
+
+            tagsFruit = new FruitTagObjectList();
+            tagsFruit.Init();
+
+            tagsVegetable = new VegetableTagObjectList();
+            tagsVegetable.Init();
+
+            tagsCities = new CityTagObjectList();
+            tagsCities.Init();
+
+            tagsCountry = new CountryTagObjectList();
+            tagsCountry.Init();
+
+            tagsPlanets = new PlanetTagObjectList();
+            tagsPlanets.Init();
+
+            tagsVehicles = new VehicleTagObjectList();
+            tagsVehicles.Init();
+
+            tagsVideoGames = new VideoGameTagObjectList();
+            tagsVideoGames.Init();
+
+            sentenceOptions2 = (string[])sentenceOptions.Clone();
+            sentenceOptions2 = sentenceOptions2.ToList().OrderBy(_ => ChangedUtils.WorldGenRandNext(0, Int32.MaxValue)).ToArray();
+
+            SentenceIndex = 0;
+        }
 
         private static T Choose<T>(params T[] items)
         {
@@ -57,8 +188,361 @@ namespace ChangedSpecialMod.Common.Systems
 
         public static List<int> IndecisPerCategory = new List<int>();
 
+        public static bool UseAltMethod = true;
+
+        public static List<string> usedSentences = new List<string>();
+        public static List<string> usedTopics = new List<string>();
+
+        public static TagObject GetTagObjectStartingWithLetter(string letter)
+        {
+            var wordsStartingWithLetter = new List<TagObject>();
+
+            var fruitStartingWithLetter = tagsFruit.PickRandom(null, x => x.NameStartsWithLetter(letter));
+            if (fruitStartingWithLetter != null)
+                wordsStartingWithLetter.Add(fruitStartingWithLetter);
+
+            var vegetableStartingWithLetter = tagsVegetable.PickRandom(null, x => x.NameStartsWithLetter(letter));
+            if (vegetableStartingWithLetter != null)
+                wordsStartingWithLetter.Add(vegetableStartingWithLetter);
+
+            var animalStartingWithLetter = tagsAnimals.PickRandom(null, x => x.NameStartsWithLetter(letter));
+            if (animalStartingWithLetter != null)
+                wordsStartingWithLetter.Add(animalStartingWithLetter);
+
+            if (wordsStartingWithLetter.Any())
+                return Utils.SelectRandom(Main.rand, wordsStartingWithLetter.ToArray());
+
+            return null;
+        }
+
+        public static string GetStringWithTags(string tmpString)
+        {
+            var keywords = new Dictionary<string, string>();
+            keywords.Add("number1", (Main.rand.Next(1, 20) * 100).ToString());
+            keywords.Add("largeAmount", Choose("thousands", "millions", "billions"));
+
+            var animalObj1 = tagsAnimals.PickRandom();
+            keywords.Add("animal1", animalObj1.GetName());
+            keywords.Add("animals1", tagsAnimals.PickRandom().GetPlural());
+            var animalObj2 = tagsAnimals.PickRandom(new List<AnimalTagObject> { animalObj1 });
+            keywords.Add("animal2", animalObj2.GetName());
+            keywords.Add("animal3", tagsAnimals.PickRandom(new List<AnimalTagObject> { animalObj1, animalObj2 }).GetName());
+            keywords.Add("animalWithFur1", tagsAnimals.PickRandom(null, x => x.hasFur).GetName());
+
+            var nationalityObj1 = tagsCountry.PickRandom(null, x => !string.IsNullOrWhiteSpace(x.nationalityName));
+            var nationalityObj2 = tagsCountry.PickRandom(new List<CountryTagObject> { nationalityObj1 }, x => !string.IsNullOrWhiteSpace(x.nationalityName));
+            var nationalityObj3 = tagsCountry.PickRandom(new List<CountryTagObject> { nationalityObj1, nationalityObj2 }, x => !string.IsNullOrWhiteSpace(x.nationalityName));
+            keywords.Add("nationality1", nationalityObj1.nationalityName);
+            keywords.Add("nationality2", nationalityObj2.nationalityName);
+            keywords.Add("nationality3", nationalityObj3.nationalityName);
+
+            var nationalityFromCountryObj1 = tagsCountry.PickRandom(null, x => !string.IsNullOrWhiteSpace(x.fromCountry));
+            keywords.Add("nationalityFromCountry1", nationalityFromCountryObj1.fromCountry);
+
+            var fruitObj1 = tagsFruit.PickRandom();
+            keywords.Add("fruit1", fruitObj1.GetName());
+            var vegetableObj1 = tagsVegetable.PickRandom();
+            keywords.Add("vegetable1", vegetableObj1.GetName());
+
+            // Person
+            keywords.Add("thePerson1", Choose($"{nationalityObj1.nationalityName}", $"{animalObj1.GetName()}", $"{nationalityObj1.nationalityName} {animalObj1.GetName()}"));
+            keywords.Add("char1", tagsCharacterNames.PickRandom().GetCharacterName());
+            keywords.Add("charFurry1", tagsCharacterNames.PickRandom(null, x => x.isFurry && x.isFamous).GetCharacterName());
+            keywords.Add("charCeleb1", tagsCharacterNames.PickRandom(null, x => x.isFamous && x.isReal == true).GetCharacterName());
+            var charFromTribeObj1 = tagsCharacterNames.PickRandom(null, x => x.isFromTribe && !string.IsNullOrWhiteSpace(x.tribe));
+            keywords.Add("charFromTribe1", charFromTribeObj1.name);
+            keywords.Add("charFromTribe1Profession", charFromTribeObj1.profession);
+            keywords.Add("charFromTribe1Tribe", charFromTribeObj1.tribe);
+            keywords.Add("charRacer1", tagsCharacterNames.PickRandom(null, x => !string.IsNullOrWhiteSpace(x.profession) && x.profession == "racer").GetCharacterName());
+            keywords.Add("charDead1", tagsCharacterNames.PickRandom(null, x => x.isDead).GetCharacterName());
+
+            var charTerraria = "Jack the Guide";
+            var charTerrariaNPCs = Main.npc.Where(x => x.active && x.aiStyle == NPCAIStyleID.Passive).ToList();
+            if (charTerrariaNPCs.Any())
+            {
+                var charTerrariaNPCObj = PickRandom(charTerrariaNPCs);
+                charTerraria = charTerrariaNPCObj.FullName;
+            }
+
+            keywords.Add("charTerraria", charTerraria);
+
+            // Place
+            var cityObj1 = tagsCities.PickRandom();
+            keywords.Add("city1", cityObj1.GetName());
+            keywords.Add("cityWithCatacombs1", tagsCities.PickRandom(null, x => x.hasCatacombs).GetName());
+            
+            var countryObj1 = tagsCountry.PickRandom(null, x => x.isReal);
+            keywords.Add("country1", countryObj1.GetName());
+            var country2Obj = tagsCountry.PickRandom(new List<CountryTagObject> { countryObj1 }, x => x.isReal);
+            keywords.Add("country2", country2Obj.GetName());
+
+            keywords.Add("cityCountry1", Choose(cityObj1.GetName(), countryObj1.GetName()));
+
+            var countryInRegionObj1 = tagsCountry.PickRandom(null, x => x.isRegion && !string.IsNullOrWhiteSpace(x.continent));
+            var countryInRegionRegion1 = countryInRegionObj1.continent;
+            keywords.Add("countryInRegionRegion1", countryInRegionRegion1);
+            var countryInRegion1 = countryInRegionObj1.name;
+            keywords.Add("countryInRegion1", countryInRegion1);
+
+            var countryIslandInRegion = tagsCountry.PickRandom(null, x => x.subregion != null && x.isIsland == true);
+            keywords.Add("countryIslandInRegion", countryIslandInRegion.GetName());
+            keywords.Add("countryIslandInRegionRegion", countryIslandInRegion.subregion);
+
+            var ancientCivilization1 = Choose(
+                "Achaemenid Empire",
+                "Akkadian Empire",
+                "Byzantine Empire",
+                "Chola Empire",
+                "Hittite Empire",
+                "Ottoman Empire",
+                "Persian Empire",
+                "Roman Empire",
+
+                "Ayutthaya Kingdom",
+                "Hoysala Kingdom",
+                "Kingdom of Kush",
+                "Pagan Kingdom",
+                "Ptolemaic Kingdom",
+                "Rattanakosin Kingdom",
+                "Viking Kingdom",
+
+                "Maya civilization"
+            );
+
+            keywords.Add("ancientCivilization1", ancientCivilization1);
+
+            // Space
+            keywords.Add("planet1", tagsPlanets.PickRandom().GetName());
+            keywords.Add("planetWithSolidSurface1", tagsPlanets.PickRandom(null, p => !p.isGasPlanet).GetName());
+
+            // Video Games
+            keywords.Add("videoGame1", tagsVideoGames.PickRandom().GetName());
+            keywords.Add("videoGameSocialShooter", tagsVideoGames.PickRandom(null, x => x.isShootingGame || x.isSocialGame).GetName());
+            keywords.Add("videoGameRacer1", tagsVideoGames.PickRandom(null, x => x.isRacingGame).GetName());
+            var videoGameWithCharactersObj = PickRandom(tagsVideoGames.elements.Where(x => x.characterNames.Any()).ToList());
+            keywords.Add("videoGameWithCharacters", videoGameWithCharactersObj.GetName());
+            keywords.Add("videoGameWithCharactersCharacter1", PickRandom(videoGameWithCharactersObj.characterNames));
+
+            var familyMemberMan = Choose(
+                "brother",
+                "father",
+                "grandpa",
+                "uncle"
+            );
+            keywords.Add("familyMemberMan", familyMemberMan);
+
+            var familyMemberWoman = Choose(
+                "aunt",
+                "grandma",
+                "mother",
+                "sister"
+            );
+            keywords.Add("familyMemberWoman", familyMemberWoman);
+
+            var thingToKnit = Choose(
+                "a scarf",
+                "a beanie",
+                "socks",
+                "mittens",
+                "a sweater",
+                "doll clothes"
+            );
+            keywords.Add("thingToKnit", thingToKnit);
+
+            var invention1 = Choose(
+                "airplane",
+                "automobile",
+                "internet",
+                "light bulb",
+                "mobile phone",
+                "printing press",
+                "radio",
+                "steam engine",
+                "wheel"
+            );
+            keywords.Add("invention1", invention1);
+
+            var vehicleRace1 = Choose(
+                "double-decker bus",
+                "lawnmower",
+                "tractor"
+            );
+            keywords.Add("vehicleRace1", vehicleRace1);
+
+            var countryPlace = Choose(
+                "forests",
+                "caves",
+                "mountains"
+            );
+            keywords.Add("countryPlace", countryPlace);
+
+            var cityWithLandmarkObj = tagsCities.PickRandom(null, x => !string.IsNullOrWhiteSpace(x.landmark));
+            keywords.Add("landmark", cityWithLandmarkObj.landmark);
+            keywords.Add("cityWithLandmark", cityWithLandmarkObj.GetName());
+            keywords.Add("randomWord", Choose(fruitObj1.GetName(), vegetableObj1.GetName(), animalObj1.GetName()));
+
+            var wordStartingWithC = GetTagObjectStartingWithLetter("c");
+            if (wordStartingWithC != null)
+                keywords.Add("wordStartingWithC", wordStartingWithC.GetName());
+
+            var wordStartingWithC2 = Choose(
+                "calamity",
+                //"carnage",
+                //"catacombs",
+                "catastrophe",
+                "chronicles"
+            );
+            keywords.Add("wordStartingWithC2", wordStartingWithC2);
+
+            var wordStartingWithP = GetTagObjectStartingWithLetter("p");
+            if (wordStartingWithP != null)
+                keywords.Add("wordStartingWithP", wordStartingWithP.GetName());
+
+            var wordStartingWithS = GetTagObjectStartingWithLetter("s");
+            if (wordStartingWithS != null)
+                keywords.Add("wordStartingWithS", wordStartingWithS.GetName());
+
+            var charDoctorObj = tagsCharacterNames.PickRandomDoctor();
+            keywords.Add("charDoctor", charDoctorObj.GetCharacterName());
+
+            var animalFromCountry1 = tagsAnimals.PickRandom(null, x => x.NameStartsWithLetter(countryObj1.GetName().ToLower().Substring(0, 1)));
+            if (animalFromCountry1 == null)
+                animalFromCountry1 = tagsAnimals.PickRandom();
+            keywords.Add("animalFromCountry1", animalFromCountry1.GetName());
+
+            var nameMan = tagsCharacterNames.PickRandom(null, x => x.isMale && !x.isFromKidsBook);
+            var nameWoman = tagsCharacterNames.PickRandom(null, x => !x.isMale && !x.isFromKidsBook);
+            var nameManWoman = Choose(nameMan, nameWoman);
+            keywords.Add("charManWoman", nameManWoman.GetCharacterName());
+            keywords.Add("charManWomanPoss", nameManWoman.GetPossiveName());
+
+            var charKidsBook = tagsCharacterNames.PickRandomKidsBookCharacter();
+            keywords.Add("charKidsBookNameSpecies", charKidsBook.GetNameSpecies());
+            keywords.Add("charKidsBookPoss", charKidsBook.GetPossiveName());
+            keywords.Add("charKidsBookName", charKidsBook.name);
+
+            var chineseCreature = Choose(
+                "Ao",
+                
+                "Bijianshou",
+                "Bishuijinjingshou",
+                "Bo",
+
+                "Chenghuang",
+                "Chenshimingji",
+
+                "Donghaikuiniu",
+
+                "Feifei",
+                "Fengguanniangzi",
+                
+                "Gongzhouchengsanguai",
+
+                "Jiulingyuanshengliusun",
+
+                "Qingchunshijiedawangxiaoyuewang",
+
+                "Yupei",
+
+                "Zhanyanjiejiebulaopopo"
+            );
+
+            keywords.Add("chineseCreature", chineseCreature);
+
+            var keys = keywords.Keys;
+            foreach (var key in keys)
+            {
+                var val = keywords[key];
+                if (val != null)
+                    tmpString = tmpString.Replace("{" + key + "}", keywords[key]);
+            }
+
+            return tmpString;
+        }
+
+        public static string GetBookNameAlt()
+        {
+            try
+            {
+                var allOptions = new List<string>()
+                {
+
+                };
+
+                /*
+                var options = allOptions.Where(x => !usedSentences.Contains(x)).ToList();
+
+                if (!options.Any())
+                {
+                    usedSentences.Clear();
+                    usedTopics.Clear();
+                    options = allOptions;
+                }
+
+                var filteredOptions = new List<string>();
+                foreach (var option in options)
+                {
+                    var matches = Regex.Matches(option, @"\{([^}]*)\}");
+                    List<string> topicsInSentence = matches.Cast<Match>().Select(m => m.Groups[1].Value).ToList();
+
+                    if (!topicsInSentence.Any())
+                    {
+                        filteredOptions.Add(option);
+                    }
+                    else
+                    {
+                        var dupes = topicsInSentence.Where(x => usedTopics.Contains(x)).ToList();
+                        if (!dupes.Any())
+                            filteredOptions.Add(option);
+                    }
+                }
+
+                if (!filteredOptions.Any())
+                {
+                    usedTopics.Clear();
+                    filteredOptions = options;
+                }
+
+                if (filteredOptions.Any())
+                {
+                    var sentence = PickRandom(filteredOptions);
+                    usedSentences.Add(sentence);
+                    var matches = Regex.Matches(sentence, @"\{([^}]*)\}");
+                    
+                    List<string> topicsInSentence = matches.Cast<Match>().Select(m => m.Groups[1].Value).ToList();
+                    if (topicsInSentence.Any())
+                    {
+                        usedTopics.AddRange(topicsInSentence);
+                    }
+
+                    return GetStringWithTags(sentence);
+                }
+                */
+
+                if (sentenceOptions2 == null)
+                    return "lost book";
+
+                if (SentenceIndex < 0 || SentenceIndex >= sentenceOptions2.Length)
+                    SentenceIndex = 0;
+
+                var sentence = sentenceOptions2[SentenceIndex];
+                SentenceIndex++;
+                return GetStringWithTags(sentence);
+
+                //return "lost book";
+            }
+            catch(Exception e)
+            {
+                ChangedSpecialMod.Instance.Logger.Error(e.Message);
+                return "lost book";
+            }
+        }
+
         public static string GetBookName()
         {
+            if (UseAltMethod)
+                return GetBookNameAlt();
+
             try
             {
                 BookSentenceBuilder builder = null;
@@ -89,26 +573,6 @@ namespace ChangedSpecialMod.Common.Systems
 
                 if (builder == null)
                     return "Lost Book";
-
-                // Setup
-                var tagsFruit = new FruitTagObjectList();
-                tagsFruit.Init();
-                var tagsVegetable = new VegetableTagObjectList();
-                tagsVegetable.Init();
-                var tagsVehicles = new VehicleTagObjectList();
-                tagsVehicles.Init();
-                var tagsCountry = new CountryTagObjectList();
-                tagsCountry.Init();
-                var tagsAnimals = new AnimalTagObjectList();
-                tagsAnimals.Init();
-                var tagsVideoGames = new VideoGameTagObjectList();
-                tagsVideoGames.Init();
-                var tagsCities = new CityTagObjectList();
-                tagsCities.Init();
-                var tagsPlanets = new PlanetTagObjectList();
-                tagsPlanets.Init();
-                var tagsCharacterNames = new CharacterTagObjectList();
-                tagsCharacterNames.Init();
 
                 var number1 = (Main.rand.Next(1, 20) * 100).ToString();
                 var number2 = (Main.rand.Next(1, 10) * 10).ToString();
@@ -368,16 +832,6 @@ namespace ChangedSpecialMod.Common.Systems
 
                 var optionLists = new List<List<string>>
             {
-                // Adventure
-                new List<string>
-                {
-                    $"adventures in {cityCountryCivilization1}",
-                    $"exploring the catacombs of {city1}",
-                    $"climbing the mountains of {country1}",
-                    $"wandering through {city1}",
-                    $"the space expedition to {planet1}",
-                },
-
                 // Food
                 new List<string>
                 {
@@ -397,22 +851,11 @@ namespace ChangedSpecialMod.Common.Systems
                     $"the history of {cityCountryCivilization1}",
                 },
 
-                // How
-                new List<string>
-                {
-                    $"how you can make adorable plushies from {animalWithFur1} fur",
-                    $"how to knit {thingToKnit}",
-                    $"how to fold an origami {animal1}",
-                    $"How {charAnimeObj1.GetCharacterName()} popularized anime in {country1}",
-                    $"how {charFurryObj1.GetCharacterName()} turned {largeAmount} into furries",
-                },
-
                 // Kid
                 new List<string>
                 {
                     $"[k]coloring with {charKidsBook.GetNameSpecies()}",
-                    $"[k]{charKidsBook.GetNameSpecies()} - {charKidsBook.GetPossiveName()} Birthday",
-                    $"[k]{charKidsBook.GetNameSpecies()} - {charKidsBook.name} Goes to School",
+
                     $"[k]{charKidsBook.name} and Friends - Sleepover"
                 },
 
@@ -422,14 +865,12 @@ namespace ChangedSpecialMod.Common.Systems
                     $"{nameManWoman.GetPossiveName()} diary",
                     $"{charDoctorObj1.GetCharacterName()} and the Laboratory of Doom",
                     $"{charDoctorObj1.GetCharacterName()} eater of {eaterOf}",
-                    $"{personFromTribe.name}: {personFromTribe.profession} of the {personFromTribe.tribe}"
                 },
 
                 // Why
                 new List<string>
                 {
                     $"why everyone loves {nameManWoman.GetCharacterName()}",
-                    $"why {famousPersonIRL.GetCharacterName()} was banned from {Choose(videoGameSocial, videoGameShooter)}",
                     $"why {animals1} fear {famousPersonIRL.GetCharacterName()}",
                     $"why is there {animal1.GetNameWithArt()} in my {placeInHouse}?",
                     $"why is there {animal1.GetNameWithArt()} with a {weapon}?",
@@ -441,29 +882,8 @@ namespace ChangedSpecialMod.Common.Systems
                     $"countries of {countryInRegion.subregion}: {countryInRegion.name}",
                     $"islands of {islandInRegion.subregion}: {islandInRegion.name}",
                     $"topograhpy of {country1}",
-                    $"words of the World: {fruit1}",
                     $"{thingForBeginners} for beginners",
                 },
-
-                // Silly
-                new List<string>
-                {
-                    $"{animal1.GetNameWithArt()}, {animal2.GetNameWithArt()} and {animal3.GetNameWithArt()} walk into a bar",
-
-                    Choose(
-                        $"Help! My {familyMemberMan} turned himself into {animal1.GetNameWithArt()}",
-                        $"Help! My {familyMemberWoman} turned herself into {animal1.GetNameWithArt()}"
-                    ),
-
-                    Choose(
-                        $"alone with {nameManWoman.GetCharacterName()}",
-                        $"caught by {nameManWoman.GetCharacterName()}",
-                        $"trapped in {nameManWoman.GetPossiveName()} basement"
-                    ),
-
-                    $"planet of the {animals1}",
-                    $"I accidentally bought {number1} {animals1} on the internet",
-                }
             };
 
                 if (culture != "en-US")

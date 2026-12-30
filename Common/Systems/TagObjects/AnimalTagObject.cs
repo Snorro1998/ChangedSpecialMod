@@ -204,6 +204,11 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
 
                 new AnimalTagObject()
                 {
+                    name = "eagle"
+                },
+
+                new AnimalTagObject()
+                {
                     name = "parrot",
                     regionRainforest = true,
                 },
@@ -212,6 +217,11 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 {
                     name = "penguin",
                     regionPolar = true,
+                },
+
+                new AnimalTagObject()
+                {
+                    name = "swan"
                 },
 
                 new AnimalTagObject()
@@ -346,6 +356,12 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
             {
                 new AnimalTagObject()
                 {
+                    name = "bear",
+                    hasFur = true
+                },
+
+                new AnimalTagObject()
+                {
                     name = "panda",
                     regionRainforest = true,
                     hasFur = true
@@ -366,34 +382,58 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
             {
                 new AnimalTagObject()
                 {
-                    name = "dolphin",
-                    regionWater = true
+                    name = "arapaima"
                 },
 
                 new AnimalTagObject()
                 {
-                    name = "orca",
-                    regionWater = true
+                    name = "dolphin"
                 },
 
                 new AnimalTagObject()
                 {
-                    name = "shark",
-                    regionWater = true,
+                    name = "orca"
                 },
 
                 new AnimalTagObject()
                 {
-                    name = "whale",
-                    regionWater = true,
+                    name = "shark"
+                },
+
+                new AnimalTagObject()
+                {
+                    name = "stingray"
+                },
+
+                new AnimalTagObject()
+                {
+                    name = "whale"
                 },
             };
 
             foreach (var animal in animalsFish)
+            {
+                animal.regionWater = true;
                 animal.isFish = true;
+            }
 
             var animalsOther = new List<AnimalTagObject>()
             {
+                new AnimalTagObject()
+                {
+                    name = "alligator"
+                },
+
+                new AnimalTagObject()
+                {
+                    name = "antelope"
+                },
+
+                new AnimalTagObject()
+                {
+                    name = "axolotl"
+                },
+
                 new AnimalTagObject()
                 {
                     name = "capybara",
@@ -403,6 +443,18 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 new AnimalTagObject()
                 {
                     name = "giraffe"
+                },
+
+                new AnimalTagObject()
+                {
+                    name = "salamander"
+                },
+
+                new AnimalTagObject()
+                {
+                    name = "sloth",
+                    hasFur = true,
+                    regionRainforest = true
                 },
 
                 new AnimalTagObject()

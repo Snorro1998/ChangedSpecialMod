@@ -17,6 +17,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -570,6 +571,46 @@ namespace ChangedSpecialMod.Utilities
             { ModContent.TileType<PillarWhite>(), 4 },
             { ModContent.TileType<Blocks>(), 4 },
         };
+
+        public static LocalizedText[] GetNPCChats(string npcName, string eventName = null)
+        {
+            if (string.IsNullOrWhiteSpace(npcName))
+                return null;
+
+            string pattern = $"^Mods.ChangedSpecialMod.NPCs.Dialogue.{Regex.Escape(npcName)}\\.";
+
+            if (!string.IsNullOrWhiteSpace(eventName))
+                pattern += $"{Regex.Escape(eventName)}\\.";
+
+            return Language.FindAll(new Regex(pattern));
+        }
+
+        public static LocalizedText[] GetNPCChatsFromExternalMods(string npcName, string eventName = null)
+        {
+            if (string.IsNullOrWhiteSpace(npcName))
+                return null;
+
+            var result = new List<LocalizedText>();
+            foreach (var mod in ModLoader.Mods)
+            {
+                var modName = mod.Name;
+                if (string.IsNullOrWhiteSpace(modName) || modName == ChangedSpecialMod.Instance.Name)
+                    continue;
+
+                string pattern = $"^Mods.ChangedSpecialMod.NPCs.ExternalModDialogue.{Regex.Escape(modName)}\\.{Regex.Escape(npcName)}\\.";
+
+                if (!string.IsNullOrWhiteSpace(eventName))
+                    pattern += $"{Regex.Escape(eventName)}\\.";
+
+                var results = Language.FindAll(new Regex(pattern));
+                result.AddRange(results);
+            }
+
+            if (result.Count == 0)
+                return null;
+
+            return result.ToArray();
+        }
 
         public static int GetNumberOfStylesPerItem(int itemId)
         {

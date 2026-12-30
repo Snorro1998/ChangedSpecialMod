@@ -62,7 +62,7 @@ namespace ChangedSpecialMod.Content.NPCs
         // This should add up to 1 or it will break (so don't use something like 0.3)
         public float animationSpeed = 1.0f;
 
-        public static DialogueObject DialogueNormal = new DialogueObject(
+        public static DialogueObject DialogueNormal; /* = new DialogueObject(
             "DrK",
             new List<DialogueElement>
             {
@@ -174,8 +174,9 @@ namespace ChangedSpecialMod.Content.NPCs
                 new DialogueElement("PuroCompanionMod.DrKPresent"),
             }
         );
+        */
 
-        public static DialogueObject DialoguePirates = new DialogueObject(
+        public static DialogueObject DialoguePirates; /* = new DialogueObject(
             "DrK.Pirates",
             new List<DialogueElement>
             {
@@ -184,8 +185,9 @@ namespace ChangedSpecialMod.Content.NPCs
                 new DialogueElement("Pirates3", "Angry"),
             }
         );
+        */
 
-        public static DialogueObject DialogueMartians = new DialogueObject(
+        public static DialogueObject DialogueMartians; /* = new DialogueObject(
             "DrK.Martians",
             new List<DialogueElement>
             {
@@ -193,8 +195,9 @@ namespace ChangedSpecialMod.Content.NPCs
                 new DialogueElement("Martians2")
             }
         );
+        */
 
-        public static DialogueObject DialogueBloodMoon = new DialogueObject(
+        public static DialogueObject DialogueBloodMoon; /* = new DialogueObject(
             "DrK.BloodMoon",
             new List<DialogueElement>
             {
@@ -203,8 +206,9 @@ namespace ChangedSpecialMod.Content.NPCs
                 new DialogueElement("BloodMoon3", "Evil")
             }
         );
+        */
 
-        public static DialogueObject DialogueEclipse = new DialogueObject(
+        public static DialogueObject DialogueEclipse; /* = new DialogueObject(
             "DrK.Eclipse",
             new List<DialogueElement>
             {
@@ -213,8 +217,9 @@ namespace ChangedSpecialMod.Content.NPCs
                 new DialogueElement("Eclipse3"),
             }
         );
+        */
 
-        public static DialogueObject DialogueParty = new DialogueObject(
+        public static DialogueObject DialogueParty; /* = new DialogueObject(
             "DrK.Party",
             new List<DialogueElement>
             {
@@ -227,6 +232,7 @@ namespace ChangedSpecialMod.Content.NPCs
                 new DialogueElement("Party7", "Happy")
             }
         );
+        */
 
         public override void SetStaticDefaults()
         {
@@ -304,6 +310,32 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.HatYOffset = -48;
             changedNPC.BeerXOffset = -6;
             changedNPC.BeerYOffset = -3;
+
+            InitDialogue();
+        }
+
+        private void InitDialogue()
+        {
+            DialogueNormal = new DialogueObject("Puro", "Normal");
+            DialogueNormal.Append("Puro", "NPCs");
+            DialogueNormal.Append("Puro", "Weather");
+            DialogueNormal.Append("Puro", "Books");
+            DialogueNormal.Append("Puro", "Oranges");
+            DialogueNormal.Append("Puro", "NearPainting");
+
+            DialogueNormal.Append("Puro", "Valentine");
+            //DialogueNormal.Append("Puro", "Easter");
+            DialogueNormal.Append("Puro", "Oktoberfest");
+            DialogueNormal.Append("Puro", "Halloween");
+            DialogueNormal.Append("Puro", "Xmas");
+
+            DialogueNormal.AppendFromExternalMods("Puro");
+
+            DialoguePirates = new DialogueObject("Puro", "Pirates");
+            DialogueMartians = new DialogueObject("Puro", "Martians");
+            DialogueBloodMoon = new DialogueObject("Puro", "BloodMoon");
+            DialogueEclipse = new DialogueObject("Puro", "Eclipse");
+            DialogueParty = new DialogueObject("Puro", "Party");
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

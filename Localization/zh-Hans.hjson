@@ -46,6 +46,18 @@ Mods: {
 			LabCouldntUseDoor: 找不到目标门！这很可能是因为另一个模组在创建世界时将其摧毁了。
 		}
 
+		DeathReasons: {
+			// Transfur: "{0} was transfurred."
+			// DarkLatexCubOfDoom1: "{0} was squished in cuddles."
+			// PuroWorm1: "{0} was swallowed whole."
+			// PuroWorm2: "{0} was turned into worm food."
+			// Raccoon1: "{0} got knocked over too hard."
+			// Raccoon2: "{0} became a bowling pin."
+			// SquidDog1: "{0} got tangled in tentacles."
+			// SquidDog2: "{0} got strangled by tentacles."
+			// CrystalDragonSlam: "{0} got crushed by a dragon."
+		}
+
 		WorldGenerationPasses: {
 			GetRegions: 寻找适合建造构筑物的地点
 			Labs: 建造实验室

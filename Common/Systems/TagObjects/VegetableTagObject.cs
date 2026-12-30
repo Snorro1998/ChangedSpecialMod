@@ -38,6 +38,8 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
                 new VegetableTagObject() { name = "radish" },
                 new VegetableTagObject() { name = "rhubarb" },
                 new VegetableTagObject() { name = "spinach" },
+                new VegetableTagObject() { name = "squash" },
+                new VegetableTagObject() { name = "sweetcorn" },
                 new VegetableTagObject() { name = "tomato" },
                 new VegetableTagObject() { name = "turnip" },
                 new VegetableTagObject() { name = "wasabi" },

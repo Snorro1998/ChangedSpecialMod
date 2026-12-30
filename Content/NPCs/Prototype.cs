@@ -81,50 +81,9 @@ namespace ChangedSpecialMod.Content.NPCs
         // This should add up to 1 or it will break (so don't use something like 0.3)
         public float animationSpeed = 1.0f;
 
-        public static DialogueObject DialogueNormal = new DialogueObject(
-            "Prototype",
-            new List<DialogueElement>
-            {
-                new DialogueElement("Emotion1"),
-                new DialogueElement("Emotion2", "Shocked"),
-                new DialogueElement("Emotion3"),
-                new DialogueElement("Emotion4"),
-                new DialogueElement("Emotion5"),
-                new DialogueElement("Emotion6", "Naughty"),
-
-                new DialogueElement("NearPainting.CheesyPizzaPoster"),
-                new DialogueElement("NearPainting.HangingSkeleton"),
-                new DialogueElement("NearPainting.GuidePicasso"),
-                new DialogueElement("NearPainting.Sunflowers"),
-                new DialogueElement("NearPainting.TheCursedMan"),
-                new DialogueElement("NearPainting.Waldo"),
-                new DialogueElement("NearPainting.WallSkeleton"),
-                new DialogueElement("NearPainting.YuumaTheBlueTiger"),
-
-                new DialogueElement("ModLoonaNPC.LeashPaintingPlaced"),
-                new DialogueElement("ModLoonaNPC.LoonaPresentAndLoonaCompanion"),
-            }
-        );
-
-        public static DialogueObject DialogueInjured = new DialogueObject(
-            "Prototype.Injured",
-            new List<DialogueElement>
-            {
-                new DialogueElement("Injured1"),
-                new DialogueElement("Injured2"),
-                new DialogueElement("Injured3")
-            }
-        );
-
-        public static DialogueObject DialogueNearlyDead = new DialogueObject(
-            "Prototype.NearlyDead",
-            new List<DialogueElement>
-            {
-                new DialogueElement("NearlyDead1"),
-                new DialogueElement("NearlyDead2"),
-                new DialogueElement("NearlyDead3")
-            }
-        );
+        public static DialogueObject DialogueNormal;
+        public static DialogueObject DialogueInjured;
+        public static DialogueObject DialogueNearlyDead;
 
         private Color lightColor = Color.Blue;
 
@@ -211,6 +170,28 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.AddHat(new HatStruct(ItemID.JackOLanternMask, HatType.Halloween, new int[] { 0, 6 }));
             changedNPC.RemoveHat(ItemID.GarlandHat);
             changedNPC.AddHat(new HatStruct(ItemID.GarlandHat, HatType.Valentine, new int[] { 0, 1 }));
+
+            InitDialogue();
+            /*
+            List<DialogueElement> dialogueElems = [.. DialogueElemsNormal];
+
+            foreach (var externalMod in ModSupportSystem.externalMods)
+            {
+                if (externalMod.dialoguePrototype != null && externalMod.dialoguePrototype.Count > 0)
+                    dialogueElems.AddRange(externalMod.dialoguePrototype);
+            }
+
+            DialogueNormal = new DialogueObject("Prototype", dialogueElems);
+            */
+        }
+
+        private void InitDialogue()
+        {
+            DialogueNormal = new DialogueObject("Prototype", "Normal");
+            DialogueNormal.Append("Prototype", "NearPainting");
+            DialogueNormal.AppendFromExternalMods("Prototype");
+            DialogueInjured = new DialogueObject("Prototype", "Injured");
+            DialogueNearlyDead = new DialogueObject("Prototype", "NearlyDead");
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

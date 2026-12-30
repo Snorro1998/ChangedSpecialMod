@@ -48,6 +48,14 @@ namespace ChangedSpecialMod.Common.Systems.TagObjects
             return name;
         }
 
+        // This does not take translations into consideration yet
+        public bool NameStartsWithLetter(string letter)
+        {
+            if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(letter) || letter.Length > 1)
+                return false;
+            return name.ToLower()[0] == letter[0];
+        }
+
         public string GetPlural()
         {
             // Check if there is an entry in localization files

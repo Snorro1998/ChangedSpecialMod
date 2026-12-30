@@ -69,7 +69,14 @@ namespace ChangedSpecialMod.Content.NPCs
 
         public bool questBookButtonVisible = false;
 
-		public override void SetStaticDefaults() 
+        public static DialogueObject DialogueNormal = new DialogueObject("Puro", "Normal");
+        public static DialogueObject DialoguePirates = new DialogueObject("Puro", "Pirates");
+        public static DialogueObject DialogueMartians = new DialogueObject("Puro", "Martians");
+        public static DialogueObject DialogueBloodMoon = new DialogueObject("Puro", "BloodMoon");
+        public static DialogueObject DialogueEclipse = new DialogueObject("Puro", "Eclipse");
+        public static DialogueObject DialogueParty = new DialogueObject("Puro", "Party");
+
+        public override void SetStaticDefaults() 
 		{
 			Main.npcFrameCount[Type] = 44;
 			NPCID.Sets.ExtraFramesCount[Type] = 28;
@@ -139,6 +146,31 @@ namespace ChangedSpecialMod.Content.NPCs
             changedNPC.DefaultHitEffect = true;
             changedNPC.GooType = GooType.Black;
             changedNPC.CanHaveBeer = true;
+            InitDialogue();
+        }
+
+        private void InitDialogue()
+        {
+            DialogueNormal = new DialogueObject("Puro", "Normal");
+            DialogueNormal.Append("Puro", "NPCs");
+            DialogueNormal.Append("Puro", "Weather");
+            DialogueNormal.Append("Puro", "Books");
+            DialogueNormal.Append("Puro", "Oranges");
+            DialogueNormal.Append("Puro", "NearPainting");
+            
+            DialogueNormal.Append("Puro", "Valentine");
+            //DialogueNormal.Append("Puro", "Easter");
+            DialogueNormal.Append("Puro", "Oktoberfest");
+            DialogueNormal.Append("Puro", "Halloween");
+            DialogueNormal.Append("Puro", "Xmas");
+            
+            DialogueNormal.AppendFromExternalMods("Puro");
+
+            DialoguePirates = new DialogueObject("Puro", "Pirates");
+            DialogueMartians = new DialogueObject("Puro", "Martians");
+            DialogueBloodMoon = new DialogueObject("Puro", "BloodMoon");
+            DialogueEclipse = new DialogueObject("Puro", "Eclipse");
+            DialogueParty = new DialogueObject("Puro", "Party");
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
