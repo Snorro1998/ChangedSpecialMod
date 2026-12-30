@@ -62,177 +62,12 @@ namespace ChangedSpecialMod.Content.NPCs
         // This should add up to 1 or it will break (so don't use something like 0.3)
         public float animationSpeed = 1.0f;
 
-        public static DialogueObject DialogueNormal; /* = new DialogueObject(
-            "DrK",
-            new List<DialogueElement>
-            {
-				// NPC
-                new DialogueElement("NPCNurse"),
-                new DialogueElement("NPCAngler", "Happy"),
-                new DialogueElement("NPCZoologist"),
-
-                // Mod NPCs
-                new DialogueElement("NPCAncientsAwakenedAnubis", "Naughty"),
-                
-				// Normal
-                new DialogueElement("Normal1", "Happy"),
-                new DialogueElement("Normal2"),
-                new DialogueElement("Normal3"),
-                new DialogueElement("Normal4", "Happy"),
-                new DialogueElement("Normal5"),
-                new DialogueElement("Normal6"),
-                new DialogueElement("Normal7", "Happy"),
-                new DialogueElement("Normal8"),
-                new DialogueElement("Normal9"),
-                new DialogueElement("Normal10"),
-                new DialogueElement("Normal11"),
-                new DialogueElement("Normal12"),
-                new DialogueElement("Normal13"),
-
-                // World Evil
-                new DialogueElement("Crimson1", "Tired"),
-                new DialogueElement("Crimson2"),
-                new DialogueElement("Corruption1", "Tired"),
-                new DialogueElement("Corruption2"),
-                new DialogueElement("BothWorldEvils1", "Tired"),
-
-                //Thunder
-                new DialogueElement("Thunder1"),
-                new DialogueElement("Thunder2"),
-
-                //Windy
-                new DialogueElement("Windy1", "Angry"),
-
-                // Valentine
-                new DialogueElement("Valentine1"),
-                new DialogueElement("Valentine2"),
-
-                //Oktoberfest
-                new DialogueElement("Oktoberfest1"),
-                new DialogueElement("Oktoberfest2"),
-                new DialogueElement("Oktoberfest3"),
-                new DialogueElement("Oktoberfest4"),
-
-                //Halloween
-                new DialogueElement("Halloween1"),
-                new DialogueElement("Halloween2"),
-                new DialogueElement("Halloween3"),
-                new DialogueElement("Halloween4"),
-
-                //Xmas
-                new DialogueElement("Xmas1"),
-                new DialogueElement("Xmas2"),
-                new DialogueElement("Xmas3"),
-                new DialogueElement("Xmas4"),
-
-                //Items
-                new DialogueElement("PlayerHasGoldenShower"),
-                new DialogueElement("PlayerIsWearingWeddingDress"),
-                new DialogueElement("PlayerHasPurrpurr"),
-
-                // Near paintings
-                new DialogueElement("NearPainting.CheesyPizzaPoster"),
-                new DialogueElement("NearPainting.HangingSkeleton"),
-                new DialogueElement("NearPainting.GuidePicasso"),
-                new DialogueElement("NearPainting.Sunflowers"),
-                new DialogueElement("NearPainting.TheCursedMan"),
-                new DialogueElement("NearPainting.Waldo"),
-                new DialogueElement("NearPainting.WallSkeleton"),
-                new DialogueElement("NearPainting.YuumaTheBlueTiger"),
-
-                // Redemption
-                new DialogueElement("ModRedemption.Lab1"),
-                new DialogueElement("ModRedemption.Lab2"),
-
-                // Terra Guardian
-                // Teasing the player for having many normal sized furries in his party
-                // (which is much bigger than the player)
-                new DialogueElement("ModTerraGuardian.PlayerPartyBigFurries", "Naughty"),
-                new DialogueElement("ModTerraGuardian.PlayerPartyBigFurryMen", "Naughty"),
-                new DialogueElement("ModTerraGuardian.PlayerPartyBigFurryWomen", "Naughty"),
-
-                // Teasing the player for having many shrunken furries in his party
-                // (which is the same size as the player)
-                new DialogueElement("ModTerraGuardian.PlayerPartySmallFurries", "Naughty"),
-                new DialogueElement("ModTerraGuardian.PlayerPartySmallFurryMen", "Naughty"),
-                new DialogueElement("ModTerraGuardian.PlayerPartySmallFurryWomen", "Naughty"),
-
-                //new DialogueElement("ModTerraGuardian.PlayerPartyAllShrunkenFurries"),
-                new DialogueElement("ModTerraGuardian.MacroFurryManPresent", "Naughty"),
-                new DialogueElement("ModTerraGuardian.MacroFurryWomanPresent", "Naughty"),
-
-                // Terra Guardians
-                new DialogueElement("ModTerraGuardian.Alex", "Angry"),
-                new DialogueElement("ModTerraGuardian.Blue"),
-                new DialogueElement("ModTerraGuardian.Rococo"),
-                new DialogueElement("ModTerraGuardian.Scaleforth"),
-
-                // Loona NPC
-                new DialogueElement("ModLoonaNPC.LeashPaintingPlaced", "Naughty"),
-
-                // Puro Companion
-                new DialogueElement("PuroCompanionMod.DrKPresent"),
-            }
-        );
-        */
-
-        public static DialogueObject DialoguePirates; /* = new DialogueObject(
-            "DrK.Pirates",
-            new List<DialogueElement>
-            {
-                new DialogueElement("Pirates1", "Angry"),
-                new DialogueElement("Pirates2"),
-                new DialogueElement("Pirates3", "Angry"),
-            }
-        );
-        */
-
-        public static DialogueObject DialogueMartians; /* = new DialogueObject(
-            "DrK.Martians",
-            new List<DialogueElement>
-            {
-                new DialogueElement("Martians1"),
-                new DialogueElement("Martians2")
-            }
-        );
-        */
-
-        public static DialogueObject DialogueBloodMoon; /* = new DialogueObject(
-            "DrK.BloodMoon",
-            new List<DialogueElement>
-            {
-                new DialogueElement("BloodMoon1", "Evil"),
-                new DialogueElement("BloodMoon2", "Evil"),
-                new DialogueElement("BloodMoon3", "Evil")
-            }
-        );
-        */
-
-        public static DialogueObject DialogueEclipse; /* = new DialogueObject(
-            "DrK.Eclipse",
-            new List<DialogueElement>
-            {
-                new DialogueElement("Eclipse1"),
-                new DialogueElement("Eclipse2"),
-                new DialogueElement("Eclipse3"),
-            }
-        );
-        */
-
-        public static DialogueObject DialogueParty; /* = new DialogueObject(
-            "DrK.Party",
-            new List<DialogueElement>
-            {
-                new DialogueElement("Party1"),
-                new DialogueElement("Party2"),
-                new DialogueElement("Party3"),
-                new DialogueElement("Party4", "Happy"),
-                new DialogueElement("Party5", "Happy"),
-                new DialogueElement("Party6", "Naughty"),
-                new DialogueElement("Party7", "Happy")
-            }
-        );
-        */
+        public static DialogueObject DialogueNormal;
+        public static DialogueObject DialoguePirates;
+        public static DialogueObject DialogueMartians;
+        public static DialogueObject DialogueBloodMoon;
+        public static DialogueObject DialogueEclipse;
+        public static DialogueObject DialogueParty;
 
         public override void SetStaticDefaults()
         {
@@ -316,26 +151,24 @@ namespace ChangedSpecialMod.Content.NPCs
 
         private void InitDialogue()
         {
-            DialogueNormal = new DialogueObject("Puro", "Normal");
-            DialogueNormal.Append("Puro", "NPCs");
-            DialogueNormal.Append("Puro", "Weather");
-            DialogueNormal.Append("Puro", "Books");
-            DialogueNormal.Append("Puro", "Oranges");
-            DialogueNormal.Append("Puro", "NearPainting");
+            DialogueNormal = new DialogueObject("DrK", "Normal");
+            DialogueNormal.Append("DrK", "NPCs");
+            DialogueNormal.Append("DrK", "Weather");
+            DialogueNormal.Append("DrK", "NearPainting");
 
-            DialogueNormal.Append("Puro", "Valentine");
+            DialogueNormal.Append("DrK", "Valentine");
             //DialogueNormal.Append("Puro", "Easter");
-            DialogueNormal.Append("Puro", "Oktoberfest");
-            DialogueNormal.Append("Puro", "Halloween");
-            DialogueNormal.Append("Puro", "Xmas");
+            DialogueNormal.Append("DrK", "Oktoberfest");
+            DialogueNormal.Append("DrK", "Halloween");
+            DialogueNormal.Append("DrK", "Xmas");
 
-            DialogueNormal.AppendFromExternalMods("Puro");
+            DialogueNormal.AppendFromExternalMods("DrK");
 
-            DialoguePirates = new DialogueObject("Puro", "Pirates");
-            DialogueMartians = new DialogueObject("Puro", "Martians");
-            DialogueBloodMoon = new DialogueObject("Puro", "BloodMoon");
-            DialogueEclipse = new DialogueObject("Puro", "Eclipse");
-            DialogueParty = new DialogueObject("Puro", "Party");
+            DialoguePirates = new DialogueObject("DrK", "Pirates");
+            DialogueMartians = new DialogueObject("DrK", "Martians");
+            DialogueBloodMoon = new DialogueObject("DrK", "BloodMoon");
+            DialogueEclipse = new DialogueObject("DrK", "Eclipse");
+            DialogueParty = new DialogueObject("DrK", "Party");
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

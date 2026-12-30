@@ -1,20 +1,20 @@
 # This is very hacky, we add conditions as parameters and fill them with nothing. If not all parameters are filled then it won't be chosen
 LoonaNPC: {
 	DrK: {
-		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}ルーナを描いた、とても興味深い絵を飾っていますね。彼女に、あなたに対しても同じことをしてほしいということですか？"
-		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}ルーナが二人？ということは、楽しさも二倍にしたいということかな？"
+		NearLoonaLeashPainting: "{EmotionNaughty}{LoonaNPCNearLoonaLeashPainting}ルーナを描いた、とても興味深い絵を飾っていますね。彼女に、あなたに対しても同じことをしてほしいということですか？"
+		LoonaPresentAndLoonaCompanion: "{EmotionNaughty}{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}ルーナが二人？ということは、楽しさも二倍にしたいということかな？"
 	}
 
 	Prototype: {
 		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}大きなルーナ :3"
-		// NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}Cotton Candy :3"
+		NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}綿菓子 :3"
 		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}2匹のルーナ :3"
 	}
 
 	Puro: {
-		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}{PlayerRace}、あの絵の中で、ルーナは何をしているの？"
-		NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}あの絵に描かれている女性は誰ですか？もしかして、女王蜂でしょうか？"
-		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}ルーナに双子の妹がいるとは知らなかった。"
+		NearLoonaLeashPainting: "{EmotionShocked}{LoonaNPCNearLoonaLeashPainting}{PlayerRace}、あの絵の中で、ルーナは何をしているの？"
+		NearBeelzebubPainting: "{EmotionQuestion}{LoonaNPCNearBeelzebubPainting}あの絵に描かれている女性は誰ですか？もしかして、女王蜂でしょうか？"
+		LoonaPresentAndLoonaCompanion: "{EmotionDerp}{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}ルーナに双子の妹がいるとは知らなかった。"
 	}
 }
 
@@ -25,7 +25,7 @@ PuroCompanion: {
 	}
 
 	Puro: {
-		PlayerHasPuro: "{PuroCompanionPlayerHasPuro}自分に双子の兄弟がいるとは知らなかった。"
+		PlayerHasPuro: "{EmotionDerp}{PuroCompanionPlayerHasPuro}自分に双子の兄弟がいるとは知らなかった。"
 		PlayerHasLoona: "{PuroCompanionPlayerHasLoona}こんにちは {PlayerRace}、こんにちはルーナ。お二人とも素晴らしいです。"
 	}
 }
@@ -39,58 +39,58 @@ Redemption: {
 
 ShanHai: {
 	Prototype: {
-		// PlayerHasBeastScarletFox: "{ShanHaiPlayerHasBeastScarletFox}Fox :3"
-		// PlayerHasBeastMengji: "{ShanHaiPlayerHasBeastMengji}Snep :3"
+		PlayerHasBeastScarletFox: "{ShanHaiPlayerHasBeastScarletFox}キツネ :3"
+		PlayerHasBeastMengji: "{ShanHaiPlayerHasBeastMengji}ユキヒョウ :3"
 	}
 }
 
 TDateMod: {
 	DrK: {
-		// Normal1: If you want to go on a date with me, I will warm you up like one of my beakers.
-		// Normal2: If you want to go on a date with me, I will warm you up like one of my beakers.
+		// Normal1: "{TODO}{EmotionNaughty}If you want to go on a date with me, I will warm you up like one of my beakers."
+		// Normal2: "{TODO}{EmotionNaughty}If you want to go on a date with me, I will warm you up like one of my beakers."
 	}
 
 	Puro: {
-		// Normal1: Human, could you explain to me what 'dating' is?
-		// Normal2: Human, could you explain to me what 'dating' is?
+		// Normal1: "{TODO}{EmotionQuestion}{PlayerRace}, could you explain to me what 'dating' is?"
+		// Normal2: "{TODO}{EmotionQuestion}{PlayerRace}, could you explain to me what 'dating' is?"
 	}
 }
 
 terraguardians: {
 	DrK: {
-		// PlayerHasTerraGuardian: TODO
-		PlayerPartyBigFurries: "{PlayerPartyBigFurries}大きなケモノキャラが本当に好きなんだね？"
-		PlayerPartyBigFurryMen: "{PlayerPartyBigFurryMen}大きなオスのケモノキャラが本当に好きなんだね？"
-		PlayerPartyBigFurryWomen: "{PlayerPartyBigFurryWomen}君、大きくてメスのケモノキャラが本当に好きなんだね？"
-		PlayerPartySmallFurries: "{PlayerPartySmallFurries}君、ケモノキャラが本当に好きなんだね？"
-		PlayerPartySmallFurryMen: "{PlayerPartySmallFurryMen}君、ケモノキャラが本当に好きなんだね？"
-		PlayerPartySmallFurryWomen: "{PlayerPartySmallFurryWomen}君、ケモノキャラが本当に好きなんだね？"
-		// PlayerPartyAllShrunkenFurries: "{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
+		// PlayerHasTerraGuardian: "{TODO}TODO"
+		PlayerPartyBigFurries: "{EmotionNaughty}{PlayerPartyBigFurries}大きなケモノキャラが本当に好きなんだね？"
+		PlayerPartyBigFurryMen: "{EmotionNaughty}{PlayerPartyBigFurryMen}大きなオスのケモノキャラが本当に好きなんだね？"
+		PlayerPartyBigFurryWomen: "{EmotionNaughty}{PlayerPartyBigFurryWomen}君、大きくてメスのケモノキャラが本当に好きなんだね？"
+		PlayerPartySmallFurries: "{EmotionNaughty}{PlayerPartySmallFurries}君、ケモノキャラが本当に好きなんだね？"
+		PlayerPartySmallFurryMen: "{EmotionNaughty}{PlayerPartySmallFurryMen}君、ケモノキャラが本当に好きなんだね？"
+		PlayerPartySmallFurryWomen: "{EmotionNaughty}{PlayerPartySmallFurryWomen}君、ケモノキャラが本当に好きなんだね？"
+		// PlayerPartyAllShrunkenFurries: "{TODO}{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
 		# Macro
-		MacroFurryManPresent: "{MacroFurryManPresent}{MacroTerraGuardianName}に踏まれないよう、彼の近くでは気をつけてね。"
-		MacroFurryWomanPresent: "{MacroFurryWomanPresent}{MacroTerraGuardianName}ンに踏まれないよう、彼女のそばでは気をつけてね。"
+		MacroFurryManPresent: "{EmotionNaughty}{MacroFurryManPresent}{MacroTerraGuardianName}に踏まれないよう、彼の近くでは気をつけてね。"
+		MacroFurryWomanPresent: "{EmotionNaughty}{MacroFurryWomanPresent}{MacroTerraGuardianName}ンに踏まれないよう、彼女のそばでは気をつけてね。"
 		# Guardians
-		Alex: あの雑種犬の{TerraGuardianAlexName}を、ここから遠ざけておいてくれ！前回は、あいつの泥だらけの足跡を部屋からこすり落とすのに何時間もかかったんだからな！
-		// Alexander: TODO
+		Alex: "{EmotionAngry}あの雑種犬の{TerraGuardianAlexName}を、ここから遠ざけておいてくれ！前回は、あいつの泥だらけの足跡を部屋からこすり落とすのに何時間もかかったんだからな！"
+		// Alexander: "{TODO}TODO"
 		Blue: "{TerraGuardianBlueName}に、彼女の毛並み用のローションを作ってくれないかと頼まれた。作れないことはないけれど、彼女は体がとても大きいから、かなりの量の材料が必要になりそうだ。"
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
+		// Brutus: "{TODO}TODO"
+		// Ich: "{TODO}TODO"
+		// Leona: "{TODO}TODO"
+		// Monica: "{TODO}TODO"
 		Rococo: "{TerraGuardianRococoName}が他のアライグマたちみたいにゴロゴロ転がり回ったりしないといいんだけど。もし何かにぶつかったら、大変な被害になりそうだ。"
 		Scaleforth: "{TerraGuardianScaleforthName}が引っ越してきてくれて嬉しいです。彼はとても頼りになる助手で、ビーカーを温めることさえしてくれます。"
 	}
 
 	Puro: {
 		PlayerHasTerraGuardian: "{PlayerHasTerraGuardian}{PlayerRace}さん、私もテラ・ガーディアンになれるかな？あなたと一緒に冒険に出たいんだ！"
-		Alex: "{TerraGuardianAlexName}に棒を投げてやったのだが、あいつは木の幹をくわえて戻ってきた。"
-		// Alexander: TODO
+		Alex: "{EmotionShocked}{TerraGuardianAlexName}に棒を投げてやったのだが、あいつは木の幹をくわえて戻ってきた。"
+		// Alexander: "{TODO}TODO"
 		Blue: "{TerraGuardianBlueName}と比べると、ウルフ・キングはとても小さく見える。いっそ「ウルフ・クイーン」と呼ぶべきかもしれない。"
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
+		// Brutus: "{TODO}TODO"
+		// Ich: "{TODO}TODO"
+		// Leona: "{TODO}TODO"
+		// Monica: "{TODO}TODO"
 		Rococo: "{TerraGuardianRococoName}は遊びたがっていたのだけれど、転んだ拍子に私を押しつぶしてしまった。幸い、私の体は柔らかいから、すぐに元の形に戻れるんだ。"
-		Scaleforth: 寒かったので、{TerraGuardianScaleforthName}に火の息で温めてくれないかと頼んだ。すると、彼は危うく私の家を燃やしてしまうところだった。
+		Scaleforth: "{EmotionShocked}寒かったので、{TerraGuardianScaleforthName}に火の息で温めてくれないかと頼んだ。すると、彼は危うく私の家を燃やしてしまうところだった。"
 	}
 }

@@ -46,6 +46,18 @@ Mods: {
 			LabCouldntUseDoor: De bestemmingsdeur kon niet worden gevonden! Dit betekent waarschijnlijk dat een andere mod deze heeft vernietigd tijdens het aanmaken van de wereld.
 		}
 
+		DeathReasons: {
+			// Transfur: "{0} was transfurred."
+			DarkLatexCubOfDoom1: "{0} werd bedolven onder knuffels."
+			PuroWorm1: "{0} werd in zijn geheel opgeslokt."
+			PuroWorm2: "{0} werd voedsel voor de wormen."
+			Raccoon1: "{0} werd te hard omvergeworpen."
+			Raccoon2: "{0} veranderde in een kegel."
+			SquidDog1: "{0} raakte verstrikt in tentakels."
+			SquidDog2: "{0} werd door tentakels gewurgd."
+			CrystalDragonSlam: "{0} werd verpletterd door een draak."
+		}
+
 		WorldGenerationPasses: {
 			GetRegions: Zoeken naar geschikte locaties voor bouwwerken
 			Labs: Laboratoria bouwen

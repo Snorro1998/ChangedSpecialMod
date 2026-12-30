@@ -1,96 +1,96 @@
 # This is very hacky, we add conditions as parameters and fill them with nothing. If not all parameters are filled then it won't be chosen
 LoonaNPC: {
 	DrK: {
-		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}Ich sehe, dass du ein sehr interessantes Gem‰lde von Loona aufgeh‰ngt hast. Ist es das, was sie dir antun soll?"
-		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Zwei Loonas? Du warst also auf der Suche nach doppeltem Spaﬂ?"
+		NearLoonaLeashPainting: "{EmotionNaughty}{LoonaNPCNearLoonaLeashPainting}Ich sehe, dass du ein sehr interessantes Gem√§lde von Loona aufgeh√§ngt hast. Ist es das, was sie dir antun soll?"
+		LoonaPresentAndLoonaCompanion: "{EmotionNaughty}{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Zwei Loonas? Du warst also auf der Suche nach doppeltem Spa√ü?"
 	}
 
 	Prototype: {
-		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}Groﬂe Loona :3"
-		// NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}Cotton Candy :3"
+		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}Gro√üe Loona :3"
+		NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}Zuckerwatte :3"
 		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Zwei Loonas :3"
 	}
 
 	Puro: {
-		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}{PlayerRace}, Was macht Loona auf diesem Gem‰lde?"
-		NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}Wer ist die Frau auf diesem Gem‰lde? Ist das die Bienenkˆnigin?"
-		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Ich wusste nicht, dass Loona eine Zwillingsschwester hat."
+		NearLoonaLeashPainting: "{EmotionShocked}{LoonaNPCNearLoonaLeashPainting}{PlayerRace}, Was macht Loona auf diesem Gem√§lde?"
+		NearBeelzebubPainting: "{EmotionQuestion}{LoonaNPCNearBeelzebubPainting}Wer ist die Frau auf diesem Gem√§lde? Ist das die Bienenk√∂nigin?"
+		LoonaPresentAndLoonaCompanion: "{EmotionDerp}{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Ich wusste nicht, dass Loona eine Zwillingsschwester hat."
 	}
 }
 
 PuroCompanion: {
 	DrK: {
 		DrKPresent: "{PuroCompanionDrKPresent}Ich wusste nicht, dass ich einen Zwillingsbruder habe."
-		// PlayerHasLoona: "{PuroCompanionPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
+		// PlayerHasLoona: "{TODO}{PuroCompanionPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
 	}
 
 	Puro: {
-		PlayerHasPuro: "{PuroCompanionPlayerHasPuro}Ich wusste nicht, dass ich einen Zwillingsbruder habe."
-		PlayerHasLoona: "{PuroCompanionPlayerHasLoona}Hallo {PlayerRace}, hallo Loona. Ihr seid beide groﬂartig."
+		PlayerHasPuro: "{EmotionDerp}{PuroCompanionPlayerHasPuro}Ich wusste nicht, dass ich einen Zwillingsbruder habe."
+		PlayerHasLoona: "{PuroCompanionPlayerHasLoona}Hallo {PlayerRace}, hallo Loona. Ihr seid beide gro√üartig."
 	}
 }
 
 Redemption: {
 	DrK: {
-		UndergroundLab1: Wenn du glaubst, dass die Thunder Science-Labore gef‰hrliche Orte sind, dann warte erst einmal, bis du die unterirdische Forschungseinrichtung von TeoChrome entdeckst.
-		UndergroundLabDownedJanitor: "{ModRedemptionDownedJanitor}Willst du damit sagen, dass alle bei TeoChrome mit dem Xenomite-Virus infiziert und in Zombies verwandelt wurden? Das klingt ja noch schlimmer als das, was uns bei Thunder Science widerfahren ist ñ denn die Schleimmonster sind wenigstens niedlich."
+		UndergroundLab1: Wenn du glaubst, dass die Thunder Science-Labore gef√§hrliche Orte sind, dann warte erst einmal, bis du die unterirdische Forschungseinrichtung von TeoChrome entdeckst.
+		UndergroundLabDownedJanitor: "{ModRedemptionDownedJanitor}Willst du damit sagen, dass alle bei TeoChrome mit dem Xenomite-Virus infiziert und in Zombies verwandelt wurden? Das klingt ja noch schlimmer als das, was uns bei Thunder Science widerfahren ist ‚Äì denn die Schleimmonster sind wenigstens niedlich."
 	}
 }
 
 ShanHai: {
 	Prototype: {
-		// PlayerHasBeastScarletFox: "{ShanHaiPlayerHasBeastScarletFox}Fox :3"
-		// PlayerHasBeastMengji: "{ShanHaiPlayerHasBeastMengji}Snep :3"
+		PlayerHasBeastScarletFox: "{ShanHaiPlayerHasBeastScarletFox}Fuchs :3"
+		PlayerHasBeastMengji: "{ShanHaiPlayerHasBeastMengji}Schneeleopard :3"
 	}
 }
 
 TDateMod: {
 	DrK: {
-		// Normal1: If you want to go on a date with me, I will warm you up like one of my beakers.
-		// Normal2: If you want to go on a date with me, I will warm you up like one of my beakers.
+		// Normal1: "{TODO}{EmotionNaughty}If you want to go on a date with me, I will warm you up like one of my beakers."
+		// Normal2: "{TODO}{EmotionNaughty}If you want to go on a date with me, I will warm you up like one of my beakers."
 	}
 
 	Puro: {
-		// Normal1: Human, could you explain to me what 'dating' is?
-		// Normal2: Human, could you explain to me what 'dating' is?
+		// Normal1: "{TODO}{EmotionQuestion}{PlayerRace}, could you explain to me what 'dating' is?"
+		// Normal2: "{TODO}{EmotionQuestion}{PlayerRace}, could you explain to me what 'dating' is?"
 	}
 }
 
 terraguardians: {
 	DrK: {
-		// PlayerHasTerraGuardian: TODO
-		PlayerPartyBigFurries: "{PlayerPartyBigFurries}Du stehst also wirklich auf groﬂe Furries, was?"
-		PlayerPartyBigFurryMen: "{PlayerPartyBigFurryMen}Du stehst also wirklich auf groﬂe, Furry-M‰nner, was?"
-		PlayerPartyBigFurryWomen: "{PlayerPartyBigFurryWomen}Du stehst also wirklich auf groﬂe, Furry-Frauen, was?"
+		// PlayerHasTerraGuardian: "{TODO}TODO"
+		PlayerPartyBigFurries: "{PlayerPartyBigFurries}Du stehst also wirklich auf gro√üe Furries, was?"
+		PlayerPartyBigFurryMen: "{PlayerPartyBigFurryMen}Du stehst also wirklich auf gro√üe, Furry-M√§nner, was?"
+		PlayerPartyBigFurryWomen: "{PlayerPartyBigFurryWomen}Du stehst also wirklich auf gro√üe, Furry-Frauen, was?"
 		PlayerPartySmallFurries: "{PlayerPartySmallFurries}Du stehst also wirklich auf Furries, was?"
-		PlayerPartySmallFurryMen: "{PlayerPartySmallFurryMen}Du stehst also wirklich auf Furry-M‰nner, was?"
+		PlayerPartySmallFurryMen: "{PlayerPartySmallFurryMen}Du stehst also wirklich auf Furry-M√§nner, was?"
 		PlayerPartySmallFurryWomen: "{PlayerPartySmallFurryWomen}Du stehst also wirklich auf Furry-Frauen, was?"
-		// PlayerPartyAllShrunkenFurries: "{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
+		// PlayerPartyAllShrunkenFurries: "{TODO}{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
 		# Macro
 		MacroFurryManPresent: "{MacroFurryManPresent}Du solltest bei {MacroTerraGuardianName} vorsichtig sein, damit sie nicht auf dich tritt."
 		MacroFurryWomanPresent: "{MacroFurryWomanPresent}Du solltest bei {MacroTerraGuardianName} vorsichtig sein, damit er nicht auf dich tritt."
 		# Guardians
-		Alex: Halt diesen Kˆter {TerraGuardianAlexName} von hier fern! Letztes Mal habe ich stundenlang gebraucht, um seine schlammigen Pfotenabdr¸cke aus dem Zimmer zu schrubben!
-		// Alexander: TODO
-		Blue: "{TerraGuardianBlueName} fragte mich, ob ich eine Lotion f¸r ihr Fell herstellen kˆnnte. Ich meine, das kˆnnte ich schon, aber bei jemandem, der so groﬂ ist, br‰uchte ich deutlich mehr Zutaten."
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
-		Rococo: Ich hoffe sehr, dass {TerraGuardianRococoName} nicht so herumkugelt wie die anderen Waschb‰ren. Der Schaden w‰re enorm, wenn er gegen irgendetwas prallen w¸rde.
-		Scaleforth: Ich bin froh, dass {TerraGuardianScaleforthName} eingezogen ist. Er ist ein sehr hilfsbereiter Assistent und kann sogar meine Bechergl‰ser erhitzen.
+		Alex: Halt diesen K√∂ter {TerraGuardianAlexName} von hier fern! Letztes Mal habe ich stundenlang gebraucht, um seine schlammigen Pfotenabdr√ºcke aus dem Zimmer zu schrubben!
+		// Alexander: "{TODO}TODO"
+		Blue: "{TerraGuardianBlueName} fragte mich, ob ich eine Lotion f√ºr ihr Fell herstellen k√∂nnte. Ich meine, das k√∂nnte ich schon, aber bei jemandem, der so gro√ü ist, br√§uchte ich deutlich mehr Zutaten."
+		// Brutus: "{TODO}TODO"
+		// Ich: "{TODO}TODO"
+		// Leona: "{TODO}TODO"
+		// Monica: "{TODO}TODO"
+		Rococo: Ich hoffe sehr, dass {TerraGuardianRococoName} nicht so herumkugelt wie die anderen Waschb√§ren. Der Schaden w√§re enorm, wenn er gegen irgendetwas prallen w√ºrde.
+		Scaleforth: Ich bin froh, dass {TerraGuardianScaleforthName} eingezogen ist. Er ist ein sehr hilfsbereiter Assistent und kann sogar meine Bechergl√§ser erhitzen.
 	}
 
 	Puro: {
-		PlayerHasTerraGuardian: "{PlayerHasTerraGuardian}{PlayerRace}, kann ich auch ein Terra-W‰chter werden? Ich mˆchte mit dir auf ein Abenteuer gehen!"
-		Alex: Ich habe einen Stock f¸r {TerraGuardianAlexName} geworfen, aber er kam mit einem Baumstamm zur¸ck.
-		// Alexander: TODO
-		Blue: Der Wolfskˆnig wirkt im Vergleich zu {TerraGuardianBlueName} so winzig. Vielleicht sollten wir sie die Wolfskˆnigin nennen.
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
-		Rococo: "{TerraGuardianRococoName} wollte spielen, aber er fiel um und dr¸ckte mich platt. Zum Gl¸ck kann sich mein weicher Kˆrper einfach wieder in seine urspr¸ngliche Form zur¸ckverwandeln."
-		Scaleforth: Mir war kalt, und ich fragte {TerraGuardianScaleforthName}, ob er mich mit seinem Feueratem aufw‰rmen kˆnne. Er h‰tte beinahe mein Haus in Brand gesetzt.
+		PlayerHasTerraGuardian: "{PlayerHasTerraGuardian}{PlayerRace}, kann ich auch ein Terra-W√§chter werden? Ich m√∂chte mit dir auf ein Abenteuer gehen!"
+		Alex: Ich habe einen Stock f√ºr {TerraGuardianAlexName} geworfen, aber er kam mit einem Baumstamm zur√ºck.
+		// Alexander: "{TODO}TODO"
+		Blue: Der Wolfsk√∂nig wirkt im Vergleich zu {TerraGuardianBlueName} so winzig. Vielleicht sollten wir sie die Wolfsk√∂nigin nennen.
+		// Brutus: "{TODO}TODO"
+		// Ich: "{TODO}TODO"
+		// Leona: "{TODO}TODO"
+		// Monica: "{TODO}TODO"
+		Rococo: "{TerraGuardianRococoName} wollte spielen, aber er fiel um und dr√ºckte mich platt. Zum Gl√ºck kann sich mein weicher K√∂rper einfach wieder in seine urspr√ºngliche Form zur√ºckverwandeln."
+		Scaleforth: Mir war kalt, und ich fragte {TerraGuardianScaleforthName}, ob er mich mit seinem Feueratem aufw√§rmen k√∂nne. Er h√§tte beinahe mein Haus in Brand gesetzt.
 	}
 }

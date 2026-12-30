@@ -58,25 +58,25 @@ TDateMod: {
 
 terraguardians: {
 	DrK: {
-		// PlayerHasTerraGuardian: TODO
+		// PlayerHasTerraGuardian: "{TODO}TODO"
 		// PlayerPartyBigFurries: "{PlayerPartyBigFurries}You really like big furries huh?"
 		// PlayerPartyBigFurryMen: "{PlayerPartyBigFurryMen}You really like big, furry men huh?"
 		// PlayerPartyBigFurryWomen: "{PlayerPartyBigFurryWomen}You really like big, furry women huh?"
 		// PlayerPartySmallFurries: "{PlayerPartySmallFurries}You really like furries, don't you?"
 		// PlayerPartySmallFurryMen: "{PlayerPartySmallFurryMen}You really like furry men, don't you?"
 		// PlayerPartySmallFurryWomen: "{PlayerPartySmallFurryWomen}You really like furry women, don't you?"
-		// PlayerPartyAllShrunkenFurries: "{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
+		// PlayerPartyAllShrunkenFurries: "{TODO}{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
 		# Macro
 		// MacroFurryManPresent: "{MacroFurryManPresent}You should be careful around {MacroTerraGuardianName} so he doesn't step on you."
 		// MacroFurryWomanPresent: "{MacroFurryWomanPresent}You should be careful around {MacroTerraGuardianName} so she doesn't step on you."
 		# Guardians
 		// Alex: Keep that mutt {TerraGuardianAlexName} away from here! Last time it took me hours to scrub off his muddy pawprints from the room!
-		// Alexander: TODO
+		// Alexander: "{TODO}TODO"
 		// Blue: "{TerraGuardianBlueName} asked me if I could make a lotion for her fur. I mean I could, but I would need a lot more ingredients for someone so large."
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
+		// Brutus: "{TODO}TODO"
+		// Ich: "{TODO}TODO"
+		// Leona: "{TODO}TODO"
+		// Monica: "{TODO}TODO"
 		// Rococo: I sure hope that {TerraGuardianRococoName} won't roll around like the other raccoons. The damage would be enormous if he crashed into something.
 		// Scaleforth: I'm glad that {TerraGuardianScaleforthName} has moved in. He is a very helpful assistant and he can even heat my beakers.
 	}
@@ -84,12 +84,12 @@ terraguardians: {
 	Puro: {
 		// PlayerHasTerraGuardian: "{PlayerHasTerraGuardian}{PlayerRace}, can I also become a Terra Guardian? I want to go on an adventure with you!"
 		// Alex: I threw a stick for {TerraGuardianAlexName}, but he came back with a tree trunk.
-		// Alexander: TODO
+		// Alexander: "{TODO}TODO"
 		// Blue: The Wolf King looks so tiny compared to {TerraGuardianBlueName}. Maybe we should call her the Wolf Queen.
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
+		// Brutus: "{TODO}TODO"
+		// Ich: "{TODO}TODO"
+		// Leona: "{TODO}TODO"
+		// Monica: "{TODO}TODO"
 		// Rococo: "{TerraGuardianRococoName} wanted to play, but he fell over and flattened me. Luckily my squishy body can just reform itself."
 		// Scaleforth: I was cold and asked if {TerraGuardianScaleforthName} could warm me up with his fire breath. He nearly set my house on fire.
 	}

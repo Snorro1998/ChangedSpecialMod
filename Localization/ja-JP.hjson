@@ -46,6 +46,18 @@ Mods: {
 			LabCouldntUseDoor: 移動先のドアが見つかりませんでした！おそらく、ワールド生成時に別のMODがそのドアを破壊してしまったものと思われます。
 		}
 
+		DeathReasons: {
+			// Transfur: "{0} was transfurred."
+			DarkLatexCubOfDoom1: "{0}は抱擁の山に埋もれていた。"
+			PuroWorm1: "{0}は丸呑みにされた。"
+			PuroWorm2: "{0}は、ミミズの餌となった。"
+			Raccoon1: "{0}はあまりに強く突き飛ばされ、倒れてしまった。"
+			Raccoon2: "{0}はボウリングのピンになった。"
+			SquidDog1: "{0}は触手に絡め取られた。"
+			SquidDog2: "{0}は触手に締め殺された。"
+			CrystalDragonSlam: "{0}はドラゴンに押しつぶされた。"
+		}
+
 		WorldGenerationPasses: {
 			GetRegions: 構造物の設置に適した場所の検討
 			Labs: 研究施設の建設

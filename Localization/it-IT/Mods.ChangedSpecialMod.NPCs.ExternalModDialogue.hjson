@@ -1,20 +1,20 @@
 # This is very hacky, we add conditions as parameters and fill them with nothing. If not all parameters are filled then it won't be chosen
 LoonaNPC: {
 	DrK: {
-		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}Vedo che hai appeso un quadro molto interessante di Loona. È questo che vorresti che lei ti facesse?"
-		// LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Due Loona? Quindi cercavi il doppio del divertimento?"
+		NearLoonaLeashPainting: "{EmotionNaughty}{LoonaNPCNearLoonaLeashPainting}Vedo che hai appeso un quadro molto interessante di Loona. Ãˆ questo che vorresti che lei ti facesse?"
+		LoonaPresentAndLoonaCompanion: "{EmotionNaughty}{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Due Loona? Quindi cercavi il doppio del divertimento?"
 	}
 
 	Prototype: {
 		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}Grande Loona :3"
-		// NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}Cotton Candy :3"
+		NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}Zucchero filato :3"
 		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Due Loonas :3"
 	}
 
 	Puro: {
-		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}{PlayerRace}, cosa sta facendo Loona in quel dipinto?"
-		NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}Chi è la donna in quel dipinto? È forse l'ape regina?"
-		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Non sapevo che Loona avesse una sorella gemella."
+		NearLoonaLeashPainting: "{EmotionShocked}{LoonaNPCNearLoonaLeashPainting}{PlayerRace}, cosa sta facendo Loona in quel dipinto?"
+		NearBeelzebubPainting: "{EmotionQuestion}{LoonaNPCNearBeelzebubPainting}Chi Ã¨ la donna in quel dipinto? Ãˆ forse l'ape regina?"
+		LoonaPresentAndLoonaCompanion: "{EmotionDerp}{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Non sapevo che Loona avesse una sorella gemella."
 	}
 }
 
@@ -25,7 +25,7 @@ PuroCompanion: {
 	}
 
 	Puro: {
-		PlayerHasPuro: "{PuroCompanionPlayerHasPuro}Non sapevo di avere un fratello gemello."
+		PlayerHasPuro: "{EmotionDerp}{PuroCompanionPlayerHasPuro}Non sapevo di avere un fratello gemello."
 		PlayerHasLoona: "{PuroCompanionPlayerHasLoona}Ciao {PlayerRace}, ciao Loona. Siete entrambi fantastici."
 	}
 }
@@ -39,58 +39,58 @@ Redemption: {
 
 ShanHai: {
 	Prototype: {
-		// PlayerHasBeastScarletFox: "{ShanHaiPlayerHasBeastScarletFox}Fox :3"
-		// PlayerHasBeastMengji: "{ShanHaiPlayerHasBeastMengji}Snep :3"
+		PlayerHasBeastScarletFox: "{ShanHaiPlayerHasBeastScarletFox}Volpe :3"
+		PlayerHasBeastMengji: "{ShanHaiPlayerHasBeastMengji}Leopardo delle nevi :3"
 	}
 }
 
 TDateMod: {
 	DrK: {
-		// Normal1: If you want to go on a date with me, I will warm you up like one of my beakers.
-		// Normal2: If you want to go on a date with me, I will warm you up like one of my beakers.
+		// Normal1: "{TODO}{EmotionNaughty}If you want to go on a date with me, I will warm you up like one of my beakers."
+		// Normal2: "{TODO}{EmotionNaughty}If you want to go on a date with me, I will warm you up like one of my beakers."
 	}
 
 	Puro: {
-		// Normal1: Human, could you explain to me what 'dating' is?
-		// Normal2: Human, could you explain to me what 'dating' is?
+		// Normal1: "{TODO}{EmotionQuestion}{PlayerRace}, could you explain to me what 'dating' is?"
+		// Normal2: "{TODO}{EmotionQuestion}{PlayerRace}, could you explain to me what 'dating' is?"
 	}
 }
 
 terraguardians: {
 	DrK: {
-		// PlayerHasTerraGuardian: TODO
-		PlayerPartyBigFurries: "{PlayerPartyBigFurries}Ti piacciono davvero tanto gli furries giganti, vero?"
-		PlayerPartyBigFurryMen: "{PlayerPartyBigFurryMen}Ti piacciono davvero tanto gli uomini-furry giganti, vero?"
-		PlayerPartyBigFurryWomen: "{PlayerPartyBigFurryWomen}Ti piacciono davvero tanto gli donne-furry giganti, vero?"
-		PlayerPartySmallFurries: "{PlayerPartySmallFurries}Ti piacciono davvero tanto gli furries, vero?"
-		PlayerPartySmallFurryMen: "{PlayerPartySmallFurryMen}Ti piacciono davvero tanto gli uomini-furry, vero?"
-		PlayerPartySmallFurryWomen: "{PlayerPartySmallFurryWomen}Ti piacciono davvero tanto gli donne-furry, vero?"
-		// PlayerPartyAllShrunkenFurries: "{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
+		// PlayerHasTerraGuardian: "{TODO}TODO"
+		PlayerPartyBigFurries: "{EmotionNaughty}{PlayerPartyBigFurries}Ti piacciono davvero tanto gli furries giganti, vero?"
+		PlayerPartyBigFurryMen: "{EmotionNaughty}{PlayerPartyBigFurryMen}Ti piacciono davvero tanto gli uomini-furry giganti, vero?"
+		PlayerPartyBigFurryWomen: "{EmotionNaughty}{PlayerPartyBigFurryWomen}Ti piacciono davvero tanto gli donne-furry giganti, vero?"
+		PlayerPartySmallFurries: "{EmotionNaughty}{PlayerPartySmallFurries}Ti piacciono davvero tanto gli furries, vero?"
+		PlayerPartySmallFurryMen: "{EmotionNaughty}{PlayerPartySmallFurryMen}Ti piacciono davvero tanto gli uomini-furry, vero?"
+		PlayerPartySmallFurryWomen: "{EmotionNaughty}{PlayerPartySmallFurryWomen}Ti piacciono davvero tanto gli donne-furry, vero?"
+		// PlayerPartyAllShrunkenFurries: "{TODO}{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
 		# Macro
-		MacroFurryManPresent: "{MacroFurryManPresent}Dovresti fare attenzione vicino a {MacroTerraGuardianName}, così non ti calpesta."
-		MacroFurryWomanPresent: "{MacroFurryWomanPresent}Dovresti fare attenzione vicino a {MacroTerraGuardianName}, così non ti calpesta."
+		MacroFurryManPresent: "{EmotionNaughty}{MacroFurryManPresent}Dovresti fare attenzione vicino a {MacroTerraGuardianName}, cosÃ¬ non ti calpesta."
+		MacroFurryWomanPresent: "{EmotionNaughty}{MacroFurryWomanPresent}Dovresti fare attenzione vicino a {MacroTerraGuardianName}, cosÃ¬ non ti calpesta."
 		# Guardians
 		Alex: Tieni quel bastardino di {TerraGuardianAlexName} lontano da qui! L'ultima volta ci ho messo ore a ripulire la stanza dalle impronte fangose ??delle sue zampe!
-		// Alexander: TODO
-		Blue: "{TerraGuardianBlueName} mi ha chiesto se potessi preparare una lozione per il suo pelo. Insomma, potrei anche farlo, ma per qualcuno di dimensioni così grandi mi servirebbero molti più ingredienti."
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
+		// Alexander: "{TODO}TODO"
+		Blue: "{TerraGuardianBlueName} mi ha chiesto se potessi preparare una lozione per il suo pelo. Insomma, potrei anche farlo, ma per qualcuno di dimensioni cosÃ¬ grandi mi servirebbero molti piÃ¹ ingredienti."
+		// Brutus: "{TODO}TODO"
+		// Ich: "{TODO}TODO"
+		// Leona: "{TODO}TODO"
+		// Monica: "{TODO}TODO"
 		Rococo: Spero proprio che {TerraGuardianRococoName} non si metta a rotolare in giro come gli altri procioni. Se andasse a sbattere contro qualcosa, i danni sarebbero enormi.
-		Scaleforth: Sono contento che {TerraGuardianScaleforthName} si sia trasferito qui. È un assistente molto disponibile e sa persino riscaldare i miei becher.
+		Scaleforth: Sono contento che {TerraGuardianScaleforthName} si sia trasferito qui. Ãˆ un assistente molto disponibile e sa persino riscaldare i miei becher.
 	}
 
 	Puro: {
 		PlayerHasTerraGuardian: "{PlayerHasTerraGuardian}{PlayerRace}, posso diventare anch'io un Guardiano della Terra? Voglio vivere un'avventura insieme a te!"
-		Alex: Ho lanciato un bastone a {TerraGuardianAlexName}, ma lui è tornato con un tronco d'albero.
-		// Alexander: TODO
-		Blue: Il Re Lupo sembra così minuscolo al confronto di {TerraGuardianBlueName}. Forse dovremmo chiamarla Regina Lupa.
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
-		Rococo: "{TerraGuardianRococoName} voleva giocare, ma è caduto e mi ha schiacciato. Per fortuna, il mio corpo morbido può semplicemente tornare alla sua forma originale."
-		Scaleforth: Avevo freddo e ho chiesto a {TerraGuardianScaleforthName} se potesse riscaldarmi con il suo soffio infuocato. Per poco non ha dato fuoco a casa mia.
+		Alex: "{EmotionShocked}Ho lanciato un bastone a {TerraGuardianAlexName}, ma lui Ã¨ tornato con un tronco d'albero."
+		// Alexander: "{TODO}TODO"
+		Blue: Il Re Lupo sembra cosÃ¬ minuscolo al confronto di {TerraGuardianBlueName}. Forse dovremmo chiamarla Regina Lupa.
+		// Brutus: "{TODO}TODO"
+		// Ich: "{TODO}TODO"
+		// Leona: "{TODO}TODO"
+		// Monica: "{TODO}TODO"
+		Rococo: "{TerraGuardianRococoName} voleva giocare, ma Ã¨ caduto e mi ha schiacciato. Per fortuna, il mio corpo morbido puÃ² semplicemente tornare alla sua forma originale."
+		Scaleforth: "{EmotionShocked}Avevo freddo e ho chiesto a {TerraGuardianScaleforthName} se potesse riscaldarmi con il suo soffio infuocato. Per poco non ha dato fuoco a casa mia."
 	}
 }

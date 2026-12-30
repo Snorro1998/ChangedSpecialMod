@@ -2,12 +2,12 @@
 Puro: {
 	Normal: {
 		Crimson1: "{Crimson}Wusstest du, dass in Crimson einige Bäume Blutorangen tragen? Könntest du mir vielleicht eine besorgen?"
-		Crimson2: "{Crimson}Seid vorsichtig in der Nähe des Labors beim Crimson. Ich habe dort einen riesigen, muskulösen Tiger gesehen."
-		Corruption1: "{Corruption}Sei vorsichtig im Labor in der Nähe der Korruption. Ich habe dort eine riesige, lila Katze gesehen."
+		Crimson2: "{EmotionShocked}{Crimson}Seid vorsichtig in der Nähe des Labors beim Crimson. Ich habe dort einen riesigen, muskulösen Tiger gesehen."
+		Corruption1: "{EmotionShocked}{Corruption}Sei vorsichtig im Labor in der Nähe der Korruption. Ich habe dort eine riesige, lila Katze gesehen."
 		Changed1: Hast du meine Zeichnungen im Labor gesehen? Möchtest du, dass ich eine Zeichnung von dir anfertige?
 		Changed2: "{DownedBehemoth}Ich möchte so groß werden wie der Gigant, damit ich dich wie eine Puppe in meinen Pfoten halten und dich beschützen kann."
-		Normal1: Ich brauche keine Ausrüstung, um mich zu schützen, denn ich habe große Krallen, Pfoten und ein großes Maul!
-		Normal2: Hallo! Wie geht es meinem Lieblings{PlayerRace} heute?
+		Normal1: "{EmotionHappy}Ich brauche keine Ausrüstung, um mich zu schützen, denn ich habe große Krallen, Pfoten und ein großes Maul!"
+		Normal2: "{EmotionHappy}Hallo! Wie geht es meinem Lieblings{PlayerRace} heute?"
 		TransfurCub: "{TransfurCub}Hallo kleiner Welpe. Du bist so klein und süß! Darf ich dich bitte halten?"
 		PlayerHasOrange: "{PlayerHasOrange}*Schnüff* {PlayerRace}, hast du etwa saftige Orangen dabei? Kann ich bitte eine haben?"
 		PlayerHasBook: "{PlayerHasBook}Ist das ein Buch, das du da hast, {PlayerRace}? Möchtest du es zusammen lesen?"
@@ -16,53 +16,53 @@ Puro: {
 		PlayerHasGoldenShower: "{PlayerHasGoldenShower}Oh, du hast mir noch ein Buch mitgebracht? Äh, warum heißt es denn „Goldener Schauer“?"
 		PlayerIsWearingBalloon: "{PlayerIsWearingBalloon}Oh, ein glitzernder Ballon! Darf ich ihn bitte halten?"
 		PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}Das ist ja ein schickes Kleid, {PlayerRace}. Du siehst darin irgendwie süß aus, hehehe."
-		PlayerHasPurrpurr: "{PlayerHasPurrpurr}Wow, {PlayerRace}, wer ist denn diese Katze? Die ist ja riesig!"
+		PlayerHasPurrpurr: "{EmotionShocked}{PlayerHasPurrpurr}Wow, {PlayerRace}, wer ist denn diese Katze? Die ist ja riesig!"
 		// Fiesta1: "{Siesta1}Hola, you seem to have caught me... mid suavemente."
 	}
 
 	NPCs: {
-		NPCAngler: "{NameAngler} ist so leichtsinnig. Gestern wäre er beim Angeln beinahe von einer Tintenfischhund ins Wasser gezogen worden."
-		// NPCArmsDealer: TODO
-		// NPCClothier: TODO
-		// NPCCyborg: TODO
-		// NPCDemolitionist: TODO
-		NPCDryad: Ich frage mich, ob {NameDryad} weiß, wie man einen Orangenbaum zieht.
-		// NPCDyeTrader: TODO
-		// NPCGoblinTinkerer: TODO
-		// NPCGolfer: TODO
-		NPCGuide: Glaubst du, {NameGuide} kann mir sagen, was ich außer Getränken und Gerichten noch alles aus meinen Orangen machen kann?
-		// NPCMechanic: TODO
-		NPCMerchant: Wenn {NameMerchant} Orangensaft verkaufen würde, wäre er reich!
-		NPCNurse: "{NameNurse} meinte, es sei gesund, zwei Stück Obst am Tag zu essen. Ich sagte ihr, ich esse zehn Orangen am Tag!"
-		// NPCOldMan: TODO
-		NPCPainter: Sollte ich {NamePainter} bitten, mein Zimmer orange zu streichen? Oder sollte ich ihn bitten, eine Tapete mit Orangen anzubringen?
-		// NPCPartyGirl: TODO
-		NPCPirate: Warum nennt mich {NamePirate} ständig „Schwarzbart“? Ich habe doch gar keinen Bart.
-		// NPCPrincess: TODO
-		// NPCSantaClaus: TODO
-		// NPCSkeletonMerchant: TODO
-		// NPCSteampunker: TODO
-		// NPCStylist: TODO
+		NPCAngler: "{EmotionAngry}{NameAngler} ist so leichtsinnig. Gestern wäre er beim Angeln beinahe von einer Tintenfischhund ins Wasser gezogen worden."
+		// NPCArmsDealer: "{TODO}TODO"
+		// NPCClothier: "{TODO}TODO"
+		// NPCCyborg: "{TODO}TODO"
+		// NPCDemolitionist: "{TODO}TODO"
+		NPCDryad: "{EmotionQuestion}Ich frage mich, ob {NameDryad} weiß, wie man einen Orangenbaum zieht."
+		// NPCDyeTrader: "{TODO}TODO"
+		// NPCGoblinTinkerer: "{TODO}TODO"
+		// NPCGolfer: "{TODO}TODO"
+		NPCGuide: "{EmotionQuestion}Glaubst du, {NameGuide} kann mir sagen, was ich außer Getränken und Gerichten noch alles aus meinen Orangen machen kann?"
+		// NPCMechanic: "{TODO}TODO"
+		NPCMerchant: "{EmotionHappy}Wenn {NameMerchant} Orangensaft verkaufen würde, wäre er reich!"
+		NPCNurse: "{EmotionHappy}{NameNurse} meinte, es sei gesund, zwei Stück Obst am Tag zu essen. Ich sagte ihr, ich esse zehn Orangen am Tag!"
+		// NPCOldMan: "{TODO}TODO"
+		NPCPainter: "{EmotionQuestion}Sollte ich {NamePainter} bitten, mein Zimmer orange zu streichen? Oder sollte ich ihn bitten, eine Tapete mit Orangen anzubringen?"
+		// NPCPartyGirl: "{TODO}TODO"
+		NPCPirate: "{EmotionQuestion}Warum nennt mich {NamePirate} ständig „Schwarzbart“? Ich habe doch gar keinen Bart."
+		// NPCPrincess: "{TODO}TODO"
+		// NPCSantaClaus: "{TODO}TODO"
+		// NPCSkeletonMerchant: "{TODO}TODO"
+		// NPCSteampunker: "{TODO}TODO"
+		// NPCStylist: "{TODO}TODO"
 		NPCTavernKeep: Ich habe {NameTavernKeep} vorgeschlagen, seine Speisekarte um Getränke und Gerichte mit Orange zu erweitern! Stell dir all die leckeren Möglichkeiten vor: Zitrussalat, Orangenkuchen, Orangensaft – und natürlich Mimosa! Mmmh, Mimosa...
-		NPCTaxCollector: "{PlayerRace}, was sind denn „Steuern“? {NameTaxCollector} war sehr mürrisch und meinte, ich solle sie bezahlen."
-		// NPCTravellingMerchant: TODO
-		// NPCTruffle: TODO
-		// NPCWitchDoctor: TODO
-		NPCWizard: Ich verstehe nicht, warum {NameWizard} mich seine Bücher nicht lesen lässt. Es ist ja nicht so, als würde ich sie mit meinen weichen Pfoten beschädigen.
-		NPCZoologist: "{NameZoologist} ist so süß mit ihren großen Ohren und ihrem flauschigen Schwanz. Aber nicht so süß wie du, hehehe..."
-		NPCAncientsAwakenedAnubis: "{NameAncientsAwakenedAnubis} ist so groß und stark! Ich möchte so werden wie er!"
+		NPCTaxCollector: "{EmotionQuestion}{PlayerRace}, was sind denn „Steuern“? {NameTaxCollector} war sehr mürrisch und meinte, ich solle sie bezahlen."
+		// NPCTravellingMerchant: "{TODO}TODO"
+		// NPCTruffle: "{TODO}TODO"
+		// NPCWitchDoctor: "{TODO}TODO"
+		NPCWizard: "{EmotionQuestion}Ich verstehe nicht, warum {NameWizard} mich seine Bücher nicht lesen lässt. Es ist ja nicht so, als würde ich sie mit meinen weichen Pfoten beschädigen."
+		NPCZoologist: "{EmotionHappy}{NameZoologist} ist so süß mit ihren großen Ohren und ihrem flauschigen Schwanz. Aber nicht so süß wie du, hehehe..."
+		NPCAncientsAwakenedAnubis: "{EmotionLove}{NameAncientsAwakenedAnubis} ist so groß und stark! Ich möchte so werden wie er!"
 		NPCCoraliteCrystalRobot: "{CoraliteCrystalRobotPresent}{NameCoraliteCrystalRobot} erzählte mir allerlei Dinge über „Magie“, aber ich wollte nur wissen, ob man daraus Orangen machen kann."
 		NPCThoriumCobbler: "{ThoriumCobblerPresent}{NameThoriumCobbler} hat so viele Schuhe, aber sie sind alle zu klein für meine Pfoten."
-		NPCStarsModPackFarmer: Dank {NameStarsModPackFarmer} kann ich jetzt noch mehr Orangen anbauen!
+		NPCStarsModPackFarmer: "{EmotionHappy}Dank {NameStarsModPackFarmer} kann ich jetzt noch mehr Orangen anbauen!"
 	}
 
 	Weather: {
 		Rain1: "{Rain}Wenn dir vom Regen kalt ist und du dich aufwärmen möchtest, kannst du dich in mein flauschiges Fell einkuscheln!"
 		Rain2: "{Rain}Ich habe mein Fell ausgeschüttelt, um mich abzutrocknen, und jetzt bin ich besonders flauschig!"
 		Thunder1: "{Thunder}Ich habe keine Angst vor Blitzen. Mein ganzer Körper besteht aus Schleim, also selbst wenn ich vom Blitz getroffen würde, wäre ich völlig unversehrt!"
-		Thunder2: "{Thunder}Bei all diesen hellen Blitzen brauche ich kaum eine Lampe zum Lesen meiner Bücher."
+		Thunder2: "{EmotionShocked}{Thunder}Bei all diesen hellen Blitzen brauche ich kaum eine Lampe zum Lesen meiner Bücher."
 		Windy1: "{Windy}Möchtest du mit mir einen Drachen steigen lassen, {PlayerRace}?"
-		Windy2: "{Windy}Der Wind ist heute so stark, dass mein Fell ganz durcheinander ist."
+		Windy2: "{EmotionShocked}{Windy}Der Wind ist heute so stark, dass mein Fell ganz durcheinander ist."
 		Windy3: "{Windy}Ich wünschte, ich hätte Flügel, damit ich fliegen und dich überall hin mitnehmen könnte."
 	}
 
@@ -70,31 +70,31 @@ Puro: {
 		Book1: Ich beurteile Bücher wie Orangen: danach, wie befriedigend sie bis zur letzten Seite oder dem letzten Stück sind.
 		Book2: Hallo {PlayerRace}! Hast du mein Buch gesehen?
 		Book3: Hilfst du mir, den größten Bücherturm zu bauen?
-		Book4: "{PlayerRace}! Schau dir dieses fantastische Buch an, das ich gerade gefunden habe!"
-		Book5: Eines Tages werde ich ein Buch über die unglaublichen Abenteuer von {NamePlayer} schreiben!
+		Book4: "{EmotionHappy}{PlayerRace}! Schau dir dieses fantastische Buch an, das ich gerade gefunden habe!"
+		Book5: "{EmotionHappy}Eines Tages werde ich ein Buch über die unglaublichen Abenteuer von {NamePlayer} schreiben!"
 		Book6: Gestern habe ich ein Kochbuch mit so vielen lecker aussehenden Rezepten gefunden. Hättest du Lust, mit mir zusammen etwas zu backen, {PlayerRace}?
-		Book7: Ich bin der klebrige Glabgalab und ich liebe Bücher.
+		Book7: "{EmotionDerp}Ich bin der klebrige Glabgalab und ich liebe Bücher."
 	}
 
 	Oranges: {
 		Orange1: Was ist deine Lieblingsfarbe? Meine Lieblingsfarbe ist Orange.
-		Orange2: Mmm *mampf* Orange *mampf* Oh, hallo {PlayerRace}.
+		Orange2: "{EmotionDerp}Mmm *mampf* Orange *mampf* Oh, hallo {PlayerRace}."
 		Orange3: Ich habe kein Lieblingskind, aber wenn ich eins hätte, wäre es diese Orange.
-		Orange4: Letzte Nacht träumte ich, ich wäre in einem Bällebad voller Orangen.
+		Orange4: "{EmotionNeutral}Letzte Nacht träumte ich, ich wäre in einem Bällebad voller Orangen."
 		Orange5: Wenn du mich glücklich machen willst, gib mir einfach eine perfekt reife Orange.
 		Orange6: Ich kenne mich bestens mit Orangen aus, man könnte also sagen, ich bin ein Zitrusfrucht-Kenner!
-		Orange7: Ich habe drei Tage lang nichts anderes getan, als Orangen zu teleportieren.
+		Orange7: "{EmotionDerp}Ich habe drei Tage lang nichts anderes getan, als Orangen zu teleportieren."
 	}
 
 	NearPainting: {
 		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Mmm, ich hätte jetzt wirklich Lust auf eine Pizza."
 		HangingSkeleton: "{NearPaintingHangingSkeleton}Wer ist da an der Wand? Hängt er da einfach nur so herum?"
-		GuidePicasso: "{NearPaintingGuidePicasso}Ist das ein Gemälde von {NameGuide}? Hehehe, er sieht so dumm aus."
+		GuidePicasso: "{EmotionHappy}{NearPaintingGuidePicasso}Ist das ein Gemälde von {NameGuide}? Hehehe, er sieht so dumm aus."
 		Sunflowers: "{NearPaintingSunflowers}Das ist ein schönes Gemälde. Ich mag Sonnenblumen."
-		TheCursedMan: "{NearPaintingTheCursedMan}{PlayerRace}, wer ist der Mann auf diesem Gemälde? Ist das der Weihnachtsmann?"
-		Waldo: "{NearPaintingWaldo}{PlayerRace}! Ich habe Waldo gefunden! Er ist genau hier!"
+		TheCursedMan: "{EmotionQuestion}{NearPaintingTheCursedMan}{PlayerRace}, wer ist der Mann auf diesem Gemälde? Ist das der Weihnachtsmann?"
+		Waldo: "{EmotionHappy}{NearPaintingWaldo}{PlayerRace}! Ich habe Waldo gefunden! Er ist genau hier!"
 		WallSkeleton: "{NearPaintingWallSkeleton}Wer ist da an der Wand? Hängt er da einfach nur so herum?"
-		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}{PlayerRace}, warum schaut mich dieser Tiger so an?"
+		YuumaTheBlueTiger: "{EmotionQuestion}{NearPaintingYuumaTheBlueTiger}{PlayerRace}, warum schaut mich dieser Tiger so an?"
 	}
 
 	Valentine: {
@@ -109,7 +109,7 @@ Puro: {
 	}
 
 	Oktoberfest: {
-		Oktoberfest1: "{Oktoberfest}Es ist die Zeit des Jahres für viel Bier! PROST!"
+		Oktoberfest1: "{EmotionHappy}{Oktoberfest}Es ist die Zeit des Jahres für viel Bier! PROST!"
 		Oktoberfest2: "{Oktoberfest}Menschhhh... Liegt es am Bier oder sahst du schon immer so hübsch aus?"
 		Oktoberfest3: "{Oktoberfest}Mmm. Dieses Bier ist echt gutes Zeug."
 		Oktoberfest4: "{Oktoberfest}Mir geht's gut. Gebt mir nur noch einen Steinnn."
@@ -117,62 +117,62 @@ Puro: {
 
 	Halloween: {
 		Halloween1: "{Halloween}Zitrusfrucht, Saft und Samen, schenke mir Wärme in der Stunde der Not. Saures verfliegt und Süßes bleibt, Zitrusfrucht schützt vor allem Übel!"
-		Halloween2: "{Halloween}Wuuuuh! Ich bin Buh-ro!"
-		Halloween3: "{Halloween}BUH! Hehe, ich hab dich erschreckt, nicht wahr?"
-		Halloween4: "{Halloween}Grrrr! Ich bin der böse Zaubererwolf. Und ich werde dich in eine saftige Orange verwandeln und dich im Ganzen verschlingen!"
-		Halloween5: "{Halloween}Ich werde alle erschrecken und ihnen ihre Süßigkeiten wegnehmen!"
+		Halloween2: "{EmotionEvil}{Halloween}Wuuuuh! Ich bin Buh-ro!"
+		Halloween3: "{EmotionEvil}{Halloween}BUH! Hehe, ich hab dich erschreckt, nicht wahr?"
+		Halloween4: "{EmotionEvil}{Halloween}Grrrr! Ich bin der böse Zaubererwolf. Und ich werde dich in eine saftige Orange verwandeln und dich im Ganzen verschlingen!"
+		Halloween5: "{EmotionEvil}{Halloween}Ich werde alle erschrecken und ihnen ihre Süßigkeiten wegnehmen!"
 	}
 
 	Xmas: {
 		Xmas1: "{Xmas}Ho ho ho! Hallo {PlayerRace}!"
-		Xmas2: "{Xmas}Was soll ich mir vom Weihnachtsmann wünschen? Mehr Bücher oder mehr Orangen?"
-		Xmas3: "{Xmas}Schlittenfahrt, Schlittenfahrt, Glocken klingen hell."
+		Xmas2: "{EmotionQuestion}{Xmas}Was soll ich mir vom Weihnachtsmann wünschen? Mehr Bücher oder mehr Orangen?"
+		Xmas3: "{EmotionHappy}{Xmas}Schlittenfahrt, Schlittenfahrt, Glocken klingen hell."
 		Xmas4: "{Xmas}Möchtest du mir helfen, meinen Orangenbaum mit Weihnachtsschmuck zu schmücken?"
 		Xmas5: "{Xmas}Stille Nacht, heilige Nacht! Alles schläft, einsam wacht."
 	}
 
 	BloodMoon: {
-		BloodMoon1: Halt dich von mir fern, {PlayerRace}. Mir geht es heute nicht gut.
-		BloodMoon2: Hallo saftige Orange, sag hallo zu meinem Mund.
-		BloodMoon3: Grrrr.. brauche... mehr... Orangen!
-		BloodMoon4: Möchtest du assimiliert werden?
+		BloodMoon1: "{EmotionQuestion}Halt dich von mir fern, {PlayerRace}. Mir geht es heute nicht gut."
+		BloodMoon2: "{EmotionEvil}Hallo saftige Orange, sag hallo zu meinem Mund."
+		BloodMoon3: "{EmotionEvil}Grrrr.. brauche... mehr... Orangen!"
+		BloodMoon4: "{EmotionEvil}Möchtest du assimiliert werden?"
 		# Great Mighty Poo - Conkers Bad Fur Day
-		BloodMoon5: Ich bin der Große Mächtige Schleim, und ich werde meine Bücher nach dir werfen!
+		BloodMoon5: "{EmotionEvil}Ich bin der Große Mächtige Schleim, und ich werde meine Bücher nach dir werfen!"
 	}
 
 	Pirates: {
-		Pirates1: ARRRG! Ich bin Kapitän Puro! Und ich komme, um eure Orangen zu holen!
-		Pirates2: Ahoi! Bleib dicht bei Kapitän Puro, mein Lieber. Ich beschütze dich vor diesen Bilgenratten!
-		Pirates3: Nein! Ladet meine kostbaren Orangen nicht in die Kanonen!
-		Pirates4: Fürchtet den mächtigen Puro und meine Seeräuberbande!
-		Pirates5: Arrr, seid ihr bereit, die sieben Weltmeere des Orangensafts zu befahren?
+		Pirates1: "{EmotionEvil}ARRRG! Ich bin Kapitän Puro! Und ich komme, um eure Orangen zu holen!"
+		Pirates2: "{EmotionEvil}Ahoi! Bleib dicht bei Kapitän Puro, mein Lieber. Ich beschütze dich vor diesen Bilgenratten!"
+		Pirates3: "{EmotionShocked}Nein! Ladet meine kostbaren Orangen nicht in die Kanonen!"
+		Pirates4: "{EmotionEvil}Fürchtet den mächtigen Puro und meine Seeräuberbande!"
+		Pirates5: "{EmotionEvil}Arrr, seid ihr bereit, die sieben Weltmeere des Orangensafts zu befahren?"
 	}
 
 	Martians: {
-		Martians1: Kreaturen aus einer anderen Welt? Erst erfahre ich, dass es eine ganze Welt außerhalb des Labors gibt, und jetzt sagen Sie mir, dass es da draußen noch eine andere Welt gibt?
-		Martians2: Ich will so eine Marspistole, damit ich pew pew Puro sein kann!
-		Martians3: "{PlayerRace}, was ist ein UFO? Eine unglaublich fruchtige Orange?"
+		Martians1: "{EmotionQuestion}Kreaturen aus einer anderen Welt? Erst erfahre ich, dass es eine ganze Welt außerhalb des Labors gibt, und jetzt sagen Sie mir, dass es da draußen noch eine andere Welt gibt?"
+		Martians2: "{EmotionHappy}Ich will so eine Marspistole, damit ich pew pew Puro sein kann!"
+		Martians3: "{EmotionQuestion}{PlayerRace}, was ist ein UFO? Eine unglaublich fruchtige Orange?"
 	}
 
 	Eclipse: {
-		Eclipse1: "{PlayerRace}! Bitte geh heute nicht nach draußen. Es ist viel zu gefährlich!"
+		Eclipse1: "{EmotionShocked}{PlayerRace}! Bitte geh heute nicht nach draußen. Es ist viel zu gefährlich!"
 		Eclipse2: Ich glaube, ich bleibe drinnen und lese ein paar Bücher, bis die Sonne wieder scheint.
 		Eclipse3: Ich habe heute versucht, Orangen zu pflücken, aber es ist einfach viel zu dunkel.
 	}
 
 	Party: {
-		Party1: "{PlayerHasNoPartyHat}{PlayerRace}! Wo ist dein Partyhut?"
+		Party1: "{EmotionShocked}{PlayerHasNoPartyHat}{PlayerRace}! Wo ist dein Partyhut?"
 		Party2: Halt mal meinen Teller. Nein, warte, gib mir deinen auch.
-		Party3: Falls jemand den Orangenkuchen sucht... äh, lasst es lieber. Ich habe ihn komplett aufgegessen.
-		Party4: Ich möchte ein Ballon-Tier machen, das genau wie du aussieht. Süß und knuddelig!
+		Party3: "{EmotionQuestion}Falls jemand den Orangenkuchen sucht... äh, lasst es lieber. Ich habe ihn komplett aufgegessen."
+		Party4: "{EmotionHappy}Ich möchte ein Ballon-Tier machen, das genau wie du aussieht. Süß und knuddelig!"
 		Party5: Ja, ich hätte gern etwas zu trinken! Und gern noch einen Nachschlag. Und vielleicht sogar noch einen Nachschlag vom Nachschlag.
-		Party6: Was? Ich bin doch kein Vielfraß. Ich bin nur ein großes, starkes Tier, das viel Futter braucht, um in Form zu bleiben.
-		Party7: Glaubst du, sie werden sauer sein, wenn ich alles aufesse und sie es herausfinden?
-		Party8: *Manf* *Schlürf* Mmm, das Essen ist so lecker! *Manf*
-		Party9: "{PlayerIsWearingBalloon}Ja! Genau das, was diese Party noch brauchte. Mehr Ballons! Neunundneunzig Luftballons!"
+		Party6: "{EmotionEmbarrassed}Was? Ich bin doch kein Vielfraß. Ich bin nur ein großes, starkes Tier, das viel Futter braucht, um in Form zu bleiben."
+		Party7: "{EmotionQuestion}Glaubst du, sie werden sauer sein, wenn ich alles aufesse und sie es herausfinden?"
+		Party8: "{EmotionDerp}*Manf* *Schlürf* Mmm, das Essen ist so lecker! *Manf*"
+		Party9: "{EmotionHappy}{PlayerIsWearingBalloon}Ja! Genau das, was diese Party noch brauchte. Mehr Ballons! Neunundneunzig Luftballons!"
 		Party10: Ich bin ein schwarzes Schleimmonster, und mein Maul ist ein schwarzes Loch für leckeres Essen!
 		Party11: Mmm, diese fluffigen Orangen-Cupcakes sind so lecker, aber ich habe schon so viele gegessen... Vielleicht nur noch einen.
-		Party12: Wollen wir zusammen tanzen, {PlayerRace}? Denn ich fühle mich wie ein Partytier!
+		Party12: "{EmotionHappy}Wollen wir zusammen tanzen, {PlayerRace}? Denn ich fühle mich wie ein Partytier!"
 	}
 
 	QuestBook: {
@@ -187,24 +187,24 @@ Puro: {
 
 DrK: {
 	Normal: {
-		Normal1: Perfektes Timing. Ich brauchte gerade einen Freiwilligen für mein nächstes Experiment.
+		Normal1: "{EmotionHappy}Perfektes Timing. Ich brauchte gerade einen Freiwilligen für mein nächstes Experiment."
 		Normal2: Hallo Testperson. Könnten Sie das bitte für mich halten? Es ist ziemlich schwierig für mich selbst, jetzt, wo ich große, pelzige Pfoten habe.
 		Normal3: Weißt du, all diese Schleimmonster wären noch immer eingedämmt, wenn diese dummen Randalierer das Labor nicht gestürmt hätten.
-		Normal4: Da ich nun nicht mehr an einem Heilmittel für das Virus arbeiten muss, kann ich mich darauf konzentrieren, das niedlichste Schleimmonster zu erschaffen!
+		Normal4: "{EmotionHappy}Da ich nun nicht mehr an einem Heilmittel für das Virus arbeiten muss, kann ich mich darauf konzentrieren, das niedlichste Schleimmonster zu erschaffen!"
 		Normal5: "{PuroPresent}Dieser schwarze Schleim ist... einzigartig. Ich habe noch nie einen seiner Artgenossen gesehen, der so menschenfreundlich ist."
 		Normal6: Du dachtest, der Weißschwanz wäre schlimm? Warte, bis du siehst, zu welchem Monster er einst gehörte.
-		Normal7: Keine Panik! Falls dieses Experiment schiefgeht, wird nur die Hälfte des Gebäudes zerstört sein.
+		Normal7: "{EmotionHappy}Keine Panik! Falls dieses Experiment schiefgeht, wird nur die Hälfte des Gebäudes zerstört sein."
 		Normal8: Du magst stärker geworden sein, aber die Schleimbestien auch. Am Ende hat sich also nichts geändert.
 		Normal9: Möchtest du etwas Interessantes erfahren? In meinem Originalspiel gibt es keine Bilder, auf denen ich zur Seite schaue.
 		Normal10: Es ist gut zu sehen, dass Sie nicht der einzige Mensch sind, der das blasse Virus überlebt hat.
 		Normal11: Bei so vielen verschiedenen Schleimwesen war es schwierig, sie alle zu benennen. Deshalb haben wir uns sehr wissenschaftliche Namen ausgedacht, wie zum Beispiel „Tintenfischhund“ für eine Mischung aus Tintenfisch und Hund oder „Schnurrlila“ für eine lila schnurrende Katze.
 		Normal12: Weißt du, dass die Labore früher von einem Robotikunternehmen gemietet wurden? Die Firma hat diese praktischen Kehrroboter entwickelt.
 		Normal13: Ich mag zwar zur Entstehung vieler dieser Schleimmonster beigetragen haben, aber ich habe wenig Kontrolle über sie. Wahrscheinlich, weil ich keinen Doktortitel in Tierverhalten habe.
-		Crimson1: "{Crimson}Toll, ich habe die Welt vor einem tödlichen Virus gerettet und jetzt wird sie von den Purpurnen zerstört."
+		Crimson1: "{EmotionTired}{Crimson}Toll, ich habe die Welt vor einem tödlichen Virus gerettet und jetzt wird sie von den Purpurnen zerstört."
 		Crimson2: "{Crimson}Ein riesiges rotes Ungeheuer treibt sich in der purpurnen Landschaft herum. Wenn dir dein Leben lieb ist, solltest du dich von ihm fernhalten."
-		Corruption1: "{Corruption}Toll, ich habe die Welt vor einem tödlichen Virus gerettet und jetzt wird sie von der Korruption zerstört."
+		Corruption1: "{EmotionTired}{Corruption}Toll, ich habe die Welt vor einem tödlichen Virus gerettet und jetzt wird sie von der Korruption zerstört."
 		Corruption2: "{Corruption}Hast du die große lila Katze in der Nähe der Korruption gesehen? Glaub mir, wenn nicht, solltest du das auch so beibehalten."
-		BothWorldEvils1: "{BothWorldEvils1}Toll, ich habe die Welt vor einem tödlichen Virus gerettet und jetzt wird sie von der Korruption und den Purpurnen zerstört."
+		BothWorldEvils1: "{EmotionTired}{BothWorldEvils1}Toll, ich habe die Welt vor einem tödlichen Virus gerettet und jetzt wird sie von der Korruption und den Purpurnen zerstört."
 		PlayerHasGoldenShower: "{PlayerHasGoldenShower}Bitte schlagen Sie Ihr Buch „Goldener Schauer“ hier nicht auf."
 		// PlayerHasFartGun: "{PlayerHasFartGun}Dear god, is that Doctor N's fart gun? Don't you dare use that thing around me."
 		PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}{PuroPresent}Warum trägst du ein Brautkleid? Willst du etwa deinen schwarzen Gelee-Wolf-Kumpel heiraten?"
@@ -212,16 +212,16 @@ DrK: {
 	}
 
 	NPCs: {
-		NPCAngler: "{NameAngler} ist immer draußen und angelt, und ich bin immer im Labor und suche nach Ergebnissen."
+		NPCAngler: "{EmotionHappy}{NameAngler} ist immer draußen und angelt, und ich bin immer im Labor und suche nach Ergebnissen."
 		NPCNurse: Es ist gut, dass {NameNurse} hier ist, denn mir gingen die Spritzen aus.
 		NPCZoologist: Ich frage mich, was mit {NameZoologist} passiert ist. Wurde sie nur teilweise verwandelt?
-		NPCAncientsAwakenedAnubis: "{PuroPresent}{NameAncientsAwakenedAnubis} mag zwar der Gott der Toten sein, doch sein großer, muskulöser Körper lässt Puro definitiv lebendig fühlen."
+		NPCAncientsAwakenedAnubis: "{EmotionNaughty}{PuroPresent}{NameAncientsAwakenedAnubis} mag zwar der Gott der Toten sein, doch sein großer, muskulöser Körper lässt Puro definitiv lebendig fühlen."
 	}
 
 	Weather: {
 		Thunder1: "{Thunder}Das Wetter ist perfekt für einen verrückten Wissenschaftler wie mich!"
 		Thunder2: "{Thunder}Wie passend, dass der Blitz genau in das Donner-Wissenschaftsgebäude eingeschlagen ist."
-		Windy1: "{Windy}Wer hat das Fenster offen gelassen? Jetzt liegen alle meine Notizen verstreut auf dem Boden!"
+		Windy1: "{EmotionAngry}{Windy}Wer hat das Fenster offen gelassen? Jetzt liegen alle meine Notizen verstreut auf dem Boden!"
 	}
 
 	Valentine: {
@@ -252,16 +252,16 @@ DrK: {
 	}
 
 	BloodMoon: {
-		BloodMoon1: Komm her, Testsubjekt! Ich muss ein paar Tests an dir durchführen!
+		BloodMoon1: "{EmotionEvil}Komm her, Testsubjekt! Ich muss ein paar Tests an dir durchführen!"
 		# Dr Nefario
-		BloodMoon2: Willst du explodieren?
-		BloodMoon3: Muahaha! Ich krieg dich und mache dich zu einem von uns!
+		BloodMoon2: "{EmotionEvil}Willst du explodieren?"
+		BloodMoon3: "{EmotionEvil}Muahaha! Ich krieg dich und mache dich zu einem von uns!"
 	}
 
 	Pirates: {
-		Pirates1: Wenn diese gewalttätigen, hirnlosen Diebe meine Ausrüstung zerstören, werden sie es bereuen!
+		Pirates1: "{EmotionAngry}Wenn diese gewalttätigen, hirnlosen Diebe meine Ausrüstung zerstören, werden sie es bereuen!"
 		Pirates2: Piraten sind so materialistisch und erkennen nicht, dass Wissen viel wertvoller ist als Gold.
-		Pirates3: Ich stand kurz vor dem Durchbruch, als diese verdammten Banditen meine Tür eintraten.
+		Pirates3: "{EmotionAngry}Ich stand kurz vor dem Durchbruch, als diese verdammten Banditen meine Tür eintraten."
 	}
 
 	Martians: {
@@ -279,11 +279,11 @@ DrK: {
 		Party1: "{PlayerHasNoPartyHat}Na los, Testperson, wo ist dein Partyhut? Sie halten mich für langweilig, aber selbst ich trage einen!"
 		Party2: Meinen Berechnungen zufolge gibt es auf einer Party nie genug Essen, um den Hunger eines schwarzen Schleims zu stillen.
 		Party3: Zwischen all den Ballons könnte man ein Schleimmonster leicht übersehen. Schließlich bestehen sie alle aus dem gleichen Material.
-		Party4: Möchtest du tanzen? Okay, ich zeig dir mal den Wissenschaftler-Wirbel!
+		Party4: "{EmotionHappy}Möchtest du tanzen? Okay, ich zeig dir mal den Wissenschaftler-Wirbel!"
 		# The very verbose chemist from YouTube (actually, precisely, arbitrary)
-		Party5: Seid ihr bereit für einen coolen Partytrick? Seht her, ich kann Toilettenpapier in Schwarzgebrannten verwandeln!
-		Party6: Diese Party braucht Feuerwerk. Soll ich dafür sorgen?
-		Party7: Wann hast du Geburtstag? Miriam im Januar, Marko im Februar. Wann hast du Geburtstag?
+		Party5: "{EmotionHappy}Seid ihr bereit für einen coolen Partytrick? Seht her, ich kann Toilettenpapier in Schwarzgebrannten verwandeln!"
+		Party6: "{EmotionNaughty}Diese Party braucht Feuerwerk. Soll ich dafür sorgen?"
+		Party7: "{EmotionHappy}Wann hast du Geburtstag? Miriam im Januar, Marko im Februar. Wann hast du Geburtstag?"
 	}
 
 	NearPainting: {

@@ -1,32 +1,32 @@
 # This is very hacky, we add conditions as parameters and fill them with nothing. If not all parameters are filled then it won't be chosen
 LoonaNPC: {
 	DrK: {
-		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}Вижу, ты повесил очень интересную картину с Луной. Это то, что ты хочешь, чтобы она с тобой сделала?"
-		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Две Луны? Значит, ты искал двойную порцию веселья?"
+		NearLoonaLeashPainting: "{EmotionNaughty}{LoonaNPCNearLoonaLeashPainting}Вижу, ты повесил очень интересную картину с Луной. Это то, что ты хочешь, чтобы она с тобой сделала?"
+		LoonaPresentAndLoonaCompanion: "{EmotionNaughty}{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Две Луны? Значит, ты искал двойную порцию веселья?"
 	}
 
 	Prototype: {
 		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}Большой Луна :3"
-		// NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}Cotton Candy :3"
+		NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}Сахарная вата :3"
 		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Два Луна :3"
 	}
 
 	Puro: {
-		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}{PlayerRace}, что Луна делает на этой картине?"
-		NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}Кто эта женщина на картине? Это «королева пчёл»?"
-		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Я не знал, что у Луны есть сестра-близнец."
+		NearLoonaLeashPainting: "{EmotionShocked}{LoonaNPCNearLoonaLeashPainting}{PlayerRace}, что Луна делает на этой картине?"
+		NearBeelzebubPainting: "{EmotionQuestion}{LoonaNPCNearBeelzebubPainting}Кто эта женщина на картине? Это «королева пчёл»?"
+		LoonaPresentAndLoonaCompanion: "{EmotionDerp}{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Я не знал, что у Луны есть сестра-близнец."
 	}
 }
 
 PuroCompanion: {
 	DrK: {
 		DrKPresent: "{PuroCompanionDrKPresent}Я не знал, что у меня есть брат-близнец."
-		PlayerHasLoona: "{PuroCompanionPlayerHasLoona}Привет {PlayerRace}, привет Луна. Вы оба замечательные."
+		// PlayerHasLoona: "{TODO}{PuroCompanionPlayerHasLoona}Привет {PlayerRace}, привет Луна. Вы оба замечательные."
 	}
 
 	Puro: {
-		PlayerHasPuro: "{PuroCompanionPlayerHasPuro}Я не знал, что у меня есть брат-близнец."
-		// PlayerHasLoona: "{PuroCompanionPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
+		PlayerHasPuro: "{EmotionDerp}{PuroCompanionPlayerHasPuro}Я не знал, что у меня есть брат-близнец."
+		PlayerHasLoona: "{PuroCompanionPlayerHasLoona}Привет {PlayerRace}, привет Луна. Вы оба замечательные."
 	}
 }
 
@@ -39,58 +39,58 @@ Redemption: {
 
 ShanHai: {
 	Prototype: {
-		// PlayerHasBeastScarletFox: "{ShanHaiPlayerHasBeastScarletFox}Fox :3"
-		// PlayerHasBeastMengji: "{ShanHaiPlayerHasBeastMengji}Snep :3"
+		PlayerHasBeastScarletFox: "{ShanHaiPlayerHasBeastScarletFox}Лиса :3"
+		PlayerHasBeastMengji: "{ShanHaiPlayerHasBeastMengji}Снежный барс :3"
 	}
 }
 
 TDateMod: {
 	DrK: {
-		// Normal1: If you want to go on a date with me, I will warm you up like one of my beakers.
-		// Normal2: If you want to go on a date with me, I will warm you up like one of my beakers.
+		// Normal1: "{TODO}{EmotionNaughty}If you want to go on a date with me, I will warm you up like one of my beakers."
+		// Normal2: "{TODO}{EmotionNaughty}If you want to go on a date with me, I will warm you up like one of my beakers."
 	}
 
 	Puro: {
-		// Normal1: Human, could you explain to me what 'dating' is?
-		// Normal2: Human, could you explain to me what 'dating' is?
+		// Normal1: "{TODO}{EmotionQuestion}{PlayerRace}, could you explain to me what 'dating' is?"
+		// Normal2: "{TODO}{EmotionQuestion}{PlayerRace}, could you explain to me what 'dating' is?"
 	}
 }
 
 terraguardians: {
 	DrK: {
-		// PlayerHasTerraGuardian: TODO
-		PlayerPartyBigFurries: "{PlayerPartyBigFurries}Тебе правда нравятся гигантские Фурры, да?"
-		PlayerPartyBigFurryMen: "{PlayerPartyBigFurryMen}Тебе правда нравятся гигантские Фурры-самцы, да?"
-		PlayerPartyBigFurryWomen: "{PlayerPartyBigFurryWomen}Тебе правда нравятся гигантские Фурры-самки, да?"
-		PlayerPartySmallFurries: "{PlayerPartySmallFurries}Тебе правда нравятся Фурры, да?"
-		PlayerPartySmallFurryMen: "{PlayerPartySmallFurryMen}Тебе правда нравятся Фурры-самцы, да?"
-		PlayerPartySmallFurryWomen: "{PlayerPartySmallFurryWomen}Тебе правда нравятся Фурры-самки, да?"
-		// PlayerPartyAllShrunkenFurries: "{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
+		// PlayerHasTerraGuardian: "{TODO}TODO"
+		PlayerPartyBigFurries: "{EmotionNaughty}{PlayerPartyBigFurries}Тебе правда нравятся гигантские Фурры, да?"
+		PlayerPartyBigFurryMen: "{EmotionNaughty}{PlayerPartyBigFurryMen}Тебе правда нравятся гигантские Фурры-самцы, да?"
+		PlayerPartyBigFurryWomen: "{EmotionNaughty}{PlayerPartyBigFurryWomen}Тебе правда нравятся гигантские Фурры-самки, да?"
+		PlayerPartySmallFurries: "{EmotionNaughty}{PlayerPartySmallFurries}Тебе правда нравятся Фурры, да?"
+		PlayerPartySmallFurryMen: "{EmotionNaughty}{PlayerPartySmallFurryMen}Тебе правда нравятся Фурры-самцы, да?"
+		PlayerPartySmallFurryWomen: "{EmotionNaughty}{PlayerPartySmallFurryWomen}Тебе правда нравятся Фурры-самки, да?"
+		// PlayerPartyAllShrunkenFurries: "{TODO}{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
 		# Macro
-		MacroFurryManPresent: "{MacroFurryManPresent}Тебе стоит быть осторожнее рядом с {MacroTerraGuardianName}, чтобы он на тебя не наступил."
-		MacroFurryWomanPresent: "{MacroFurryWomanPresent}Тебе стоит быть осторожнее рядом с {MacroTerraGuardianName}, чтобы она на тебя не наступила."
+		MacroFurryManPresent: "{EmotionNaughty}{MacroFurryManPresent}Тебе стоит быть осторожнее рядом с {MacroTerraGuardianName}, чтобы он на тебя не наступил."
+		MacroFurryWomanPresent: "{EmotionNaughty}{MacroFurryWomanPresent}Тебе стоит быть осторожнее рядом с {MacroTerraGuardianName}, чтобы она на тебя не наступила."
 		# Guardians
-		Alex: Держите этого пса {TerraGuardianAlexName} подальше отсюда! В прошлый раз мне пришлось потратить целые часы, чтобы оттереть из комнаты следы его грязных лап!
-		// Alexander: TODO
+		Alex: "{EmotionAngry}Держите этого пса {TerraGuardianAlexName} подальше отсюда! В прошлый раз мне пришлось потратить целые часы, чтобы оттереть из комнаты следы его грязных лап!"
+		// Alexander: "{TODO}TODO"
 		Blue: "{TerraGuardianBlueName} спросила, не могла бы я приготовить лосьон для её шерсти. В принципе, могла бы, но для такого крупного существа потребовалось бы гораздо больше ингредиентов."
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
+		// Brutus: "{TODO}TODO"
+		// Ich: "{TODO}TODO"
+		// Leona: "{TODO}TODO"
+		// Monica: "{TODO}TODO"
 		Rococo: Очень надеюсь, что {TerraGuardianRococoName} не будет кататься туда-сюда, как другие еноты. Если он во что-нибудь врежется, ущерб будет колоссальным.
 		Scaleforth: Я рад, что {TerraGuardianScaleforthName} переехал сюда. Он очень полезный помощник — может даже подогреть мои химические стаканы.
 	}
 
 	Puro: {
 		PlayerHasTerraGuardian: "{PlayerHasTerraGuardian}{PlayerRace}, а я тоже могу стать Терра-хранителем? Хочу отправиться с тобой в приключение!"
-		Alex: Я бросил {TerraGuardianAlexName} палку, а он вернулся с целым стволом дерева.
-		// Alexander: TODO
+		Alex: "{EmotionShocked}Я бросил {TerraGuardianAlexName} палку, а он вернулся с целым стволом дерева."
+		// Alexander: "{TODO}TODO"
 		Blue: Волчий король выглядит таким крошечным по сравнению с {TerraGuardianBlueName}. Может, стоит называть её Волчьей королевой?
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
+		// Brutus: "{TODO}TODO"
+		// Ich: "{TODO}TODO"
+		// Leona: "{TODO}TODO"
+		// Monica: "{TODO}TODO"
 		Rococo: "{TerraGuardianRococoName} хотел поиграть, но упал и сплющил меня. К счастью, моё податливое тело может просто принять прежнюю форму."
-		Scaleforth: Я замёрз и попросил {TerraGuardianScaleforthName} согреть меня своим огненным дыханием. Он чуть было не поджёг мой дом.
+		Scaleforth: "{EmotionShocked}Я замёрз и попросил {TerraGuardianScaleforthName} согреть меня своим огненным дыханием. Он чуть было не поджёг мой дом."
 	}
 }

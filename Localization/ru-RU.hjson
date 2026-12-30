@@ -48,14 +48,14 @@ Mods: {
 
 		DeathReasons: {
 			// Transfur: "{0} was transfurred."
-			// DarkLatexCubOfDoom1: "{0} was squished in cuddles."
-			// PuroWorm1: "{0} was swallowed whole."
-			// PuroWorm2: "{0} was turned into worm food."
-			// Raccoon1: "{0} got knocked over too hard."
-			// Raccoon2: "{0} became a bowling pin."
-			// SquidDog1: "{0} got tangled in tentacles."
-			// SquidDog2: "{0} got strangled by tentacles."
-			// CrystalDragonSlam: "{0} got crushed by a dragon."
+			DarkLatexCubOfDoom1: "{0} был погребён под грудой объятий."
+			PuroWorm1: "{0} проглотили целиком."
+			PuroWorm2: "{0} стал кормом для червей."
+			Raccoon1: "{0} сбили с ног слишком сильно."
+			Raccoon2: "{0} превратился в кеглю для боулинга."
+			SquidDog1: "{0} запутался в щупальцах."
+			SquidDog2: "{0} задушили щупальца."
+			CrystalDragonSlam: "{0} раздавил дракон."
 		}
 
 		WorldGenerationPasses: {

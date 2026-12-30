@@ -40,9 +40,12 @@ namespace ChangedSpecialMod.Common.Systems
                 AddIf(true, "EmotionEmbarrassed");
                 AddIf(true, "EmotionEvil");
                 AddIf(true, "EmotionHappy");
+                AddIf(true, "EmotionLove");
                 AddIf(true, "EmotionNaughty");
+                AddIf(true, "EmotionNeutral");
                 AddIf(true, "EmotionQuestion");
                 AddIf(true, "EmotionShocked");
+                AddIf(true, "EmotionTired");
 
                 AddNPCIdentifiers();
 
