@@ -1,0 +1,96 @@
+# This is very hacky, we add conditions as parameters and fill them with nothing. If not all parameters are filled then it won't be chosen
+LoonaNPC: {
+	DrK: {
+		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}I see that you hung up a very interesting painting of Loona. Is that what you want her to do to you?"
+		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Two Loonas? So you were looking for twice the fun?"
+	}
+
+	Prototype: {
+		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}Big Loona :3"
+		NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}Cotton Candy :3"
+		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}Two Loonas :3"
+	}
+
+	Puro: {
+		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}{PlayerRace}, what is Loona doing in that painting?"
+		NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}Who is the woman in that painting? Is that queen bee?"
+		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}I didn't know Loona had a twin sister."
+	}
+}
+
+PuroCompanion: {
+	DrK: {
+		DrKPresent: "{PuroCompanionDrKPresent}I didn't know I had a twin brother."
+		PlayerHasLoona: "{PuroCompanionPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
+	}
+
+	Puro: {
+		PlayerHasPuro: "{PuroCompanionPlayerHasPuro}I didn't know I had a twin brother."
+		PlayerHasLoona: "{PuroCompanionPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
+	}
+}
+
+Redemption: {
+	DrK: {
+		UndergroundLab1: If you think the Thunder Science laboratories are dangerous places, just wait until you discover TeoChrome's underground research facility.
+		UndergroundLabDownedJanitor: "{ModRedemptionDownedJanitor}Are you saying that everyone at TeoChrome has been infected by the xenomite virus and turned into zombies? That sounds even worse than what happened to us at Thunder Science, because the latex beasts are at least cute."
+	}
+}
+
+ShanHai: {
+	Prototype: {
+		PlayerHasBeastScarletFox: "{ShanHaiPlayerHasBeastScarletFox}Fox :3"
+		PlayerHasBeastMengji: "{ShanHaiPlayerHasBeastMengji}Snep :3"
+	}
+}
+
+TDateMod: {
+	DrK: {
+		Normal1: If you want to go on a date with me, I will warm you up like one of my beakers.
+		Normal2: If you want to go on a date with me, I will warm you up like one of my beakers.
+	}
+
+	Puro: {
+		Normal1: Human, could you explain to me what 'dating' is?
+		Normal2: Human, could you explain to me what 'dating' is?
+	}
+}
+
+terraguardians: {
+	DrK: {
+		PlayerHasTerraGuardian: TODO
+		PlayerPartyBigFurries: "{PlayerPartyBigFurries}You really like big furries huh?"
+		PlayerPartyBigFurryMen: "{PlayerPartyBigFurryMen}You really like big, furry men huh?"
+		PlayerPartyBigFurryWomen: "{PlayerPartyBigFurryWomen}You really like big, furry women huh?"
+		PlayerPartySmallFurries: "{PlayerPartySmallFurries}You really like furries, don't you?"
+		PlayerPartySmallFurryMen: "{PlayerPartySmallFurryMen}You really like furry men, don't you?"
+		PlayerPartySmallFurryWomen: "{PlayerPartySmallFurryWomen}You really like furry women, don't you?"
+		PlayerPartyAllShrunkenFurries: "{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
+		# Macro
+		MacroFurryManPresent: "{MacroFurryManPresent}You should be careful around {MacroTerraGuardianName} so he doesn't step on you."
+		MacroFurryWomanPresent: "{MacroFurryWomanPresent}You should be careful around {MacroTerraGuardianName} so she doesn't step on you."
+		# Guardians
+		Alex: Keep that mutt {TerraGuardianAlexName} away from here! Last time it took me hours to scrub off his muddy pawprints from the room!
+		Alexander: TODO
+		Blue: "{TerraGuardianBlueName} asked me if I could make a lotion for her fur. I mean I could, but I would need a lot more ingredients for someone so large."
+		Brutus: TODO
+		Ich: TODO
+		Leona: TODO
+		Monica: TODO
+		Rococo: I sure hope that {TerraGuardianRococoName} won't roll around like the other raccoons. The damage would be enormous if he crashed into something.
+		Scaleforth: I'm glad that {TerraGuardianScaleforthName} has moved in. He is a very helpful assistant and he can even heat my beakers.
+	}
+
+	Puro: {
+		PlayerHasTerraGuardian: "{PlayerHasTerraGuardian}{PlayerRace}, can I also become a Terra Guardian? I want to go on an adventure with you!"
+		Alex: I threw a stick for {TerraGuardianAlexName}, but he came back with a tree trunk.
+		Alexander: TODO
+		Blue: The Wolf King looks so tiny compared to {TerraGuardianBlueName}. Maybe we should call her the Wolf Queen.
+		Brutus: TODO
+		Ich: TODO
+		Leona: TODO
+		Monica: TODO
+		Rococo: "{TerraGuardianRococoName} wanted to play, but he fell over and flattened me. Luckily my squishy body can just reform itself."
+		Scaleforth: I was cold and asked if {TerraGuardianScaleforthName} could warm me up with his fire breath. He nearly set my house on fire.
+	}
+}

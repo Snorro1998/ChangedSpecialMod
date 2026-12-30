@@ -1,97 +1,135 @@
 # This is very hacky, we add conditions as parameters and fill them with nothing. If not all parameters are filled then it won't be chosen
 Puro: {
-	# NPCs
-	NPCAngler: "{NameAngler} es muy imprudente. Ayer casi lo arrastra un perro calamar al agua mientras pescaba."
-	// NPCArmsDealer: TODO
-	// NPCClothier: TODO
-	// NPCCyborg: TODO
-	// NPCDemolitionist: TODO
-	NPCDryad: Me pregunto si {NameDryad} sabe cómo cultivar un naranjo.
-	// NPCDyeTrader: TODO
-	// NPCGoblinTinkerer: TODO
-	// NPCGolfer: TODO
-	NPCGuide: ¿Crees que {NameGuide} me puede decir qué más puedo hacer con mis naranjas además de bebidas y platos?
-	// NPCMechanic: TODO
-	NPCMerchant: ¡Si {NameMerchant} vendiera zumo de naranja, sería rico!
-	NPCNurse: "{NameNurse} dijo que es bueno para la salud comer dos piezas de fruta al día. ¡Yo le dije que como diez naranjas al día!"
-	// NPCOldMan: TODO
-	NPCPainter: ¿Debería pedirle a {NamePainter} que pinte mi habitación de color naranja? ¿O debería pedirle que coloque papel pintado con motivos de naranjas?
-	// NPCPartyGirl: TODO
-	NPCPirate: ¿Por qué {NamePirate} sigue llamándome «Barbanegra»? Si ni siquiera tengo barba.
-	// NPCPrincess: TODO
-	// NPCSantaClaus: TODO
-	// NPCSkeletonMerchant: TODO
-	// NPCSteampunker: TODO
-	// NPCStylist: TODO
-	NPCTavernKeep: Le dije a {NameTavernKeep} que debería ampliar su menú con bebidas y platos de naranja. Piensa en todas las deliciosas posibilidades: ensalada de cítricos, bizcocho de naranja, zumo de naranja... ¡y mimosa! Mmm, mimosa...
-	NPCTaxCollector: "{PlayerRace}, ¿qué son los 'impuestos'? {NameTaxCollector} estaba muy gruñón y dijo que tenía que pagarlos."
-	// NPCTravellingMerchant: TODO
-	// NPCTruffle: TODO
-	// NPCWitchDoctor: TODO
-	NPCWizard: No entiendo por qué {NameWizard} no me deja leer sus libros. No es como si fuera a estropearlos con mis patitas suaves.
-	NPCZoologist: "{NameZoologist} es tan linda con sus grandes orejas y su cola esponjosa. Pero no tan linda como tú, jejeje..."
-	NPCAncientsAwakenedAnubis: ¡{NameAncientsAwakenedAnubis} es tan grande y fuerte! ¡Quiero ser como él!
-	NPCCoraliteCrystalRobot: "{CoraliteCrystalRobotPresent}{NameCoraliteCrystalRobot} me contó todo tipo de cosas sobre la 'magia', pero lo único que quería saber era si se pueden hacer naranjas con ella."
-	NPCThoriumCobbler: "{ThoriumCobblerPresent}{NameThoriumCobbler} tiene muchísimos zapatos, pero todos son demasiado pequeños para mis patas."
-	NPCStarsModPackFarmer: ¡Gracias a {NameStarsModPackFarmer}, ahora puedo cultivar aún más naranjas!
-	Book1: Yo juzgo los libros como juzgo las naranjas: por lo satisfactorios que resultan hasta la última página o la última rodaja.
-	Book2: ¡Hola {PlayerRace}! ¿Has visto mi libro?
-	Book3: ¿Me ayudarías a construir la torre de libros más grande?
-	Book4: ¡{PlayerRace}! ¡Mira este libro increíble que acabo de encontrar!
-	Book5: ¡Algún día escribiré un libro sobre las increíbles aventuras de {NamePlayer}!
-	Book6: Ayer encontré un libro de cocina con muchísimas recetas que se ven deliciosas. ¿Te gustaría hornear algo juntos, {PlayerRace}?
-	Book7: Soy la pegajosa glabgalab, y me encantan los libros.
-	Orange1: ¿Cuál es tu color favorito? Mi color favorito es el naranja.
-	Orange2: Mmmm *ñam* naranja *ñam* Oh hola {PlayerRace}.
-	Orange3: No tengo un hijo favorito, pero si lo tuviera, sería esta naranja.
-	Orange4: Anoche soñé que estaba en una piscina de bolas llena de naranjas.
-	Orange5: Si quieres hacerme feliz, solo dame una naranja perfectamente madura.
-	Orange6: ¡Sé todo sobre las naranjas, así que se podría decir que soy un experto en cítricos!
-	Orange7: No he hecho más que teletransportar naranjas durante 3 días.
-	# TF2
-	Crimson1: "{Crimson}¿Sabías que en algunos árboles de Carmesí dan naranjas sanguinas? ¿Crees que podrías conseguirme una?"
-	Crimson2: "{Crimson}Ten cuidado cerca del laboratorio que está junto el Carmesí. Vi un tigre enorme y corpulento allí."
-	Corruption1: "{Corruption}Ten cuidado cerca del laboratorio, cerca de la corrupción. Vi un gato enorme y morado allí."
-	Changed1: ¿Has visto mis dibujos en el laboratorio? ¿Te gustaría que te hiciera un dibujo?
-	Changed2: "{DownedBehemoth}Quiero llegar a ser tan grande como el Behemot, para poder sostenerte entre mis patas como a una muñeca y mantenerte a salvo."
-	Normal1: ¡No necesito equipo para protegerme, porque tengo grandes garras, patas y una gran boca!
-	Normal2: ¡Hola! ¿Cómo está mi {PlayerRace} favorito hoy?
-	TransfurCub: "{TransfurCub}Hola, perrito. ¡Eres tan pequeño y tierno! ¿Puedo cargarte, por favor?"
-	Rain1: "{Rain}Si tienes frío por la lluvia y quieres entrar en calor, ¡puedes acurrucarte en mi suave pelaje!"
-	Rain2: "{Rain}¡Me sacudí el pelaje para secarme y ahora estoy súper esponjoso!"
-	Thunder1: "{Thunder}No le tengo miedo a los rayos. ¡Todo mi cuerpo está hecho de goma, así que incluso si me cayera uno, estaría perfectamente bien!"
-	Thunder2: "{Thunder}Con todos esos destellos brillantes, casi no necesito una lámpara para leer mis libros."
-	Windy1: "{Windy}¿Te gustaría volar una cometa conmigo {PlayerRace}?"
-	Windy2: "{Windy}Hoy hace tanto viento que mi pelaje se ha despeinado por completo."
-	Windy3: "{Windy}Ojalá tuviera alas para poder volar y llevarte a todas partes."
-	PlayerHasOrange: "{PlayerHasOrange}*Snif* {PlayerRace}, ¿llevas naranjas jugosas? ¿Me das una, por favor?"
-	PlayerHasBook: "{PlayerHasBook}¿Tienes un libro ahí, {PlayerRace}? ¿Te gustaría leerlo juntos?"
-	PlayerHasBookOfSkulls: "{PlayerHasBookOfSkulls}¿Qué es eso? ¿'Libro de las Calaveras'? Je, la portada se parece un poco a mi máscara."
-	PlayerHasWaterBolt: "{PlayerHasWaterBolt}¿Qué tienes ahí? ¿Un libro mágico que lanza agua? Espero que no haga eso si intento leerlo."
-	PlayerHasGoldenShower: "{PlayerHasGoldenShower}Oh, ¿me trajiste otro libro? Eh, ¿por qué se llama 'Ducha Dorada'?"
-	PlayerIsWearingBalloon: "{PlayerIsWearingBalloon}¡Oh, un globo brillante! ¿Puedo sostenerlo, por favor?"
-	PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}Qué vestido tan elegante, {PlayerRace}. Te ves bastante lindo con él, jejeje."
-	PlayerHasPurrpurr: "{PlayerHasPurrpurr} Vaya, {PlayerRace}. ¿Quién es ese gato? ¡Es enorme!"
-	Valentine1: "{Valentine}¿Qué opinas, {PlayerRace}? ¿Me veo linda con esta horquilla de San Valentín?"
-	Valentine2: "{Valentine}Un ramo de flores está bien, pero si quieres ganarte mi corazón, ¡tienes que traerme un libro!"
-	// Easter1: "{Easter}What is easter about {PlayerRace}? What? It is about looking for eggs? How egg-citing!"
+	Normal: {
+		Crimson1: "{Crimson}¿Sabías que en algunos árboles de Carmesí dan naranjas sanguinas? ¿Crees que podrías conseguirme una?"
+		Crimson2: "{Crimson}Ten cuidado cerca del laboratorio que está junto el Carmesí. Vi un tigre enorme y corpulento allí."
+		Corruption1: "{Corruption}Ten cuidado cerca del laboratorio, cerca de la corrupción. Vi un gato enorme y morado allí."
+		Changed1: ¿Has visto mis dibujos en el laboratorio? ¿Te gustaría que te hiciera un dibujo?
+		Changed2: "{DownedBehemoth}Quiero llegar a ser tan grande como el Behemot, para poder sostenerte entre mis patas como a una muñeca y mantenerte a salvo."
+		Normal1: ¡No necesito equipo para protegerme, porque tengo grandes garras, patas y una gran boca!
+		Normal2: ¡Hola! ¿Cómo está mi {PlayerRace} favorito hoy?
+		TransfurCub: "{TransfurCub}Hola, perrito. ¡Eres tan pequeño y tierno! ¿Puedo cargarte, por favor?"
+		PlayerHasOrange: "{PlayerHasOrange}*Snif* {PlayerRace}, ¿llevas naranjas jugosas? ¿Me das una, por favor?"
+		PlayerHasBook: "{PlayerHasBook}¿Tienes un libro ahí, {PlayerRace}? ¿Te gustaría leerlo juntos?"
+		PlayerHasBookOfSkulls: "{PlayerHasBookOfSkulls}¿Qué es eso? ¿'Libro de las Calaveras'? Je, la portada se parece un poco a mi máscara."
+		PlayerHasWaterBolt: "{PlayerHasWaterBolt}¿Qué tienes ahí? ¿Un libro mágico que lanza agua? Espero que no haga eso si intento leerlo."
+		PlayerHasGoldenShower: "{PlayerHasGoldenShower}Oh, ¿me trajiste otro libro? Eh, ¿por qué se llama 'Ducha Dorada'?"
+		PlayerIsWearingBalloon: "{PlayerIsWearingBalloon}¡Oh, un globo brillante! ¿Puedo sostenerlo, por favor?"
+		PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}Qué vestido tan elegante, {PlayerRace}. Te ves bastante lindo con él, jejeje."
+		PlayerHasPurrpurr: "{PlayerHasPurrpurr} Vaya, {PlayerRace}. ¿Quién es ese gato? ¡Es enorme!"
+		// Fiesta1: "{Siesta1}Hola, you seem to have caught me... mid suavemente."
+	}
+
+	NPCs: {
+		NPCAngler: "{NameAngler} es muy imprudente. Ayer casi lo arrastra un perro calamar al agua mientras pescaba."
+		// NPCArmsDealer: TODO
+		// NPCClothier: TODO
+		// NPCCyborg: TODO
+		// NPCDemolitionist: TODO
+		NPCDryad: Me pregunto si {NameDryad} sabe cómo cultivar un naranjo.
+		// NPCDyeTrader: TODO
+		// NPCGoblinTinkerer: TODO
+		// NPCGolfer: TODO
+		NPCGuide: ¿Crees que {NameGuide} me puede decir qué más puedo hacer con mis naranjas además de bebidas y platos?
+		// NPCMechanic: TODO
+		NPCMerchant: ¡Si {NameMerchant} vendiera zumo de naranja, sería rico!
+		NPCNurse: "{NameNurse} dijo que es bueno para la salud comer dos piezas de fruta al día. ¡Yo le dije que como diez naranjas al día!"
+		// NPCOldMan: TODO
+		NPCPainter: ¿Debería pedirle a {NamePainter} que pinte mi habitación de color naranja? ¿O debería pedirle que coloque papel pintado con motivos de naranjas?
+		// NPCPartyGirl: TODO
+		NPCPirate: ¿Por qué {NamePirate} sigue llamándome «Barbanegra»? Si ni siquiera tengo barba.
+		// NPCPrincess: TODO
+		// NPCSantaClaus: TODO
+		// NPCSkeletonMerchant: TODO
+		// NPCSteampunker: TODO
+		// NPCStylist: TODO
+		NPCTavernKeep: Le dije a {NameTavernKeep} que debería ampliar su menú con bebidas y platos de naranja. Piensa en todas las deliciosas posibilidades: ensalada de cítricos, bizcocho de naranja, zumo de naranja... ¡y mimosa! Mmm, mimosa...
+		NPCTaxCollector: "{PlayerRace}, ¿qué son los 'impuestos'? {NameTaxCollector} estaba muy gruñón y dijo que tenía que pagarlos."
+		// NPCTravellingMerchant: TODO
+		// NPCTruffle: TODO
+		// NPCWitchDoctor: TODO
+		NPCWizard: No entiendo por qué {NameWizard} no me deja leer sus libros. No es como si fuera a estropearlos con mis patitas suaves.
+		NPCZoologist: "{NameZoologist} es tan linda con sus grandes orejas y su cola esponjosa. Pero no tan linda como tú, jejeje..."
+		NPCAncientsAwakenedAnubis: ¡{NameAncientsAwakenedAnubis} es tan grande y fuerte! ¡Quiero ser como él!
+		NPCCoraliteCrystalRobot: "{CoraliteCrystalRobotPresent}{NameCoraliteCrystalRobot} me contó todo tipo de cosas sobre la 'magia', pero lo único que quería saber era si se pueden hacer naranjas con ella."
+		NPCThoriumCobbler: "{ThoriumCobblerPresent}{NameThoriumCobbler} tiene muchísimos zapatos, pero todos son demasiado pequeños para mis patas."
+		NPCStarsModPackFarmer: ¡Gracias a {NameStarsModPackFarmer}, ahora puedo cultivar aún más naranjas!
+	}
+
+	Weather: {
+		Rain1: "{Rain}Si tienes frío por la lluvia y quieres entrar en calor, ¡puedes acurrucarte en mi suave pelaje!"
+		Rain2: "{Rain}¡Me sacudí el pelaje para secarme y ahora estoy súper esponjoso!"
+		Thunder1: "{Thunder}No le tengo miedo a los rayos. ¡Todo mi cuerpo está hecho de goma, así que incluso si me cayera uno, estaría perfectamente bien!"
+		Thunder2: "{Thunder}Con todos esos destellos brillantes, casi no necesito una lámpara para leer mis libros."
+		Windy1: "{Windy}¿Te gustaría volar una cometa conmigo {PlayerRace}?"
+		Windy2: "{Windy}Hoy hace tanto viento que mi pelaje se ha despeinado por completo."
+		Windy3: "{Windy}Ojalá tuviera alas para poder volar y llevarte a todas partes."
+	}
+
+	Books: {
+		Book1: Yo juzgo los libros como juzgo las naranjas: por lo satisfactorios que resultan hasta la última página o la última rodaja.
+		Book2: ¡Hola {PlayerRace}! ¿Has visto mi libro?
+		Book3: ¿Me ayudarías a construir la torre de libros más grande?
+		Book4: ¡{PlayerRace}! ¡Mira este libro increíble que acabo de encontrar!
+		Book5: ¡Algún día escribiré un libro sobre las increíbles aventuras de {NamePlayer}!
+		Book6: Ayer encontré un libro de cocina con muchísimas recetas que se ven deliciosas. ¿Te gustaría hornear algo juntos, {PlayerRace}?
+		Book7: Soy la pegajosa glabgalab, y me encantan los libros.
+	}
+
+	Oranges: {
+		Orange1: ¿Cuál es tu color favorito? Mi color favorito es el naranja.
+		Orange2: Mmmm *ñam* naranja *ñam* Oh hola {PlayerRace}.
+		Orange3: No tengo un hijo favorito, pero si lo tuviera, sería esta naranja.
+		Orange4: Anoche soñé que estaba en una piscina de bolas llena de naranjas.
+		Orange5: Si quieres hacerme feliz, solo dame una naranja perfectamente madura.
+		Orange6: ¡Sé todo sobre las naranjas, así que se podría decir que soy un experto en cítricos!
+		Orange7: No he hecho más que teletransportar naranjas durante 3 días.
+	}
+
+	NearPainting: {
+		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Mmm, ahora mismo me apetece mucho una pizza."
+		HangingSkeleton: "{NearPaintingHangingSkeleton}¿Quién es ese en la pared? ¿Está ahí sin más?"
+		GuidePicasso: "{NearPaintingGuidePicasso}¿Es ese un cuadro de {NameGuide}? Jejeje, se ve tan estúpido."
+		Sunflowers: "{NearPaintingSunflowers}Es un cuadro bonito. Me gustan los girasoles."
+		TheCursedMan: "{NearPaintingTheCursedMan}{PlayerRace}, ¿Quién es el hombre de ese cuadro? ¿Es Papá Noel?"
+		Waldo: "{NearPaintingWaldo}¡{PlayerRace}! ¡Encontré a Waldo! ¡Está justo aquí!"
+		WallSkeleton: "{NearPaintingWallSkeleton}¿Quién es ese en la pared? ¿Está ahí sin más?"
+		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}{PlayerRace}, ¿Por qué ese tigre me mira así?"
+	}
+
+	Valentine: {
+		Valentine1: "{Valentine}¿Qué opinas, {PlayerRace}? ¿Me veo linda con esta horquilla de San Valentín?"
+		Valentine2: "{Valentine}Un ramo de flores está bien, pero si quieres ganarte mi corazón, ¡tienes que traerme un libro!"
+	}
+
 	# Easter is not implemented yet
-	// Easter2: "{Easter}I am going to pick up a brush and paint my oranges like how you would paint your easter eggs!"
-	Oktoberfest1: "{Oktoberfest}¡Es esa época del año para mucha cerveza! ¡Salud!"
-	Oktoberfest2: "{Oktoberfest}Humanaaa, ¿es por la cerveza o siempre has sido tan guapa?"
-	Oktoberfest3: "{Oktoberfest}Mmmm. Esta cerveza está buenísima."
-	Oktoberfest4: "{Oktoberfest}Estoy bien. Solo dame otra cerveza."
-	Halloween1: "{Halloween}Esfera cítrica de jugo y semilla, concédeme calor en la hora de la necesidad."
-	Halloween2: "{Halloween}Wuuuuh! Soy Bu-ro!"
-	Halloween3: "{Halloween}¡BU! Jeje, te asusté, ¿verdad?"
-	Halloween4: "{Halloween}¡Grrr! Soy el malvado Mago Lobo. ¡Te convertiré en una jugosa naranja y te tragaré entero!"
-	Halloween5: "{Halloween}¡Voy a asustar a todos y a robarles sus caramelos!"
-	Xmas1: "{Xmas}¡Ho ho ho! ¡Hola {PlayerRace}!"
-	Xmas2: "{Xmas}¿Qué debería pedirle a Papá Noel? ¿Más libros o más naranjas?"
-	Xmas3: "{Xmas}Navidad, Navidad, hoy es Navidad!"
-	Xmas4: "{Xmas}¿Te gustaría ayudarme a decorar mi naranjo con adornos navideños?"
-	Xmas5: "{Xmas}Oche de paz, noche de amor"
-	// Fiesta1: "{Siesta1}Hola, you seem to have caught me... mid suavemente."
+	Easter: {
+		// Easter1: "{Easter}What is easter about {PlayerRace}? What? It is about looking for eggs? How egg-citing!"
+		// Easter2: "{Easter}I am going to pick up a brush and paint my oranges like how you would paint your easter eggs!"
+	}
+
+	Oktoberfest: {
+		Oktoberfest1: "{Oktoberfest}¡Es esa época del año para mucha cerveza! ¡Salud!"
+		Oktoberfest2: "{Oktoberfest}Humanaaa, ¿es por la cerveza o siempre has sido tan guapa?"
+		Oktoberfest3: "{Oktoberfest}Mmmm. Esta cerveza está buenísima."
+		Oktoberfest4: "{Oktoberfest}Estoy bien. Solo dame otra cerveza."
+	}
+
+	Halloween: {
+		Halloween1: "{Halloween}Esfera cítrica de jugo y semilla, concédeme calor en la hora de la necesidad."
+		Halloween2: "{Halloween}Wuuuuh! Soy Bu-ro!"
+		Halloween3: "{Halloween}¡BU! Jeje, te asusté, ¿verdad?"
+		Halloween4: "{Halloween}¡Grrr! Soy el malvado Mago Lobo. ¡Te convertiré en una jugosa naranja y te tragaré entero!"
+		Halloween5: "{Halloween}¡Voy a asustar a todos y a robarles sus caramelos!"
+	}
+
+	Xmas: {
+		Xmas1: "{Xmas}¡Ho ho ho! ¡Hola {PlayerRace}!"
+		Xmas2: "{Xmas}¿Qué debería pedirle a Papá Noel? ¿Más libros o más naranjas?"
+		Xmas3: "{Xmas}Navidad, Navidad, hoy es Navidad!"
+		Xmas4: "{Xmas}¿Te gustaría ayudarme a decorar mi naranjo con adornos navideños?"
+		Xmas5: "{Xmas}Oche de paz, noche de amor"
+	}
 
 	BloodMoon: {
 		BloodMoon1: Aléjate de mí, {PlayerRace}. Hoy no me siento yo mismo.
@@ -137,42 +175,6 @@ Puro: {
 		Party12: ¿Bailamos juntos, {PlayerRace}? Porque me siento como un animal fiestero!
 	}
 
-	NearPainting: {
-		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}Mmm, ahora mismo me apetece mucho una pizza."
-		HangingSkeleton: "{NearPaintingHangingSkeleton}¿Quién es ese en la pared? ¿Está ahí sin más?"
-		GuidePicasso: "{NearPaintingGuidePicasso}¿Es ese un cuadro de {NameGuide}? Jejeje, se ve tan estúpido."
-		Sunflowers: "{NearPaintingSunflowers}Es un cuadro bonito. Me gustan los girasoles."
-		TheCursedMan: "{NearPaintingTheCursedMan}{PlayerRace}, ¿Quién es el hombre de ese cuadro? ¿Es Papá Noel?"
-		Waldo: "{NearPaintingWaldo}¡{PlayerRace}! ¡Encontré a Waldo! ¡Está justo aquí!"
-		WallSkeleton: "{NearPaintingWallSkeleton}¿Quién es ese en la pared? ¿Está ahí sin más?"
-		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}{PlayerRace}, ¿Por qué ese tigre me mira así?"
-	}
-
-	PuroCompanionMod: {
-		PlayerHasPuro: "{PuroCompanionModPlayerHasPuro}No sabía que tenía un hermano gemelo."
-		PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}Hola {PlayerRace}, hola Loona. Ambos son geniales."
-	}
-
-	ModLoonaNPC: {
-		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}{PlayerRace}, ¿Qué hace Loona en ese cuadro?"
-		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}No sabía que Loona tenía una hermana gemela."
-	}
-
-	ModTerraGuardian: {
-		PlayerHasTerraGuardian: "{PlayerHasTerraGuardian}{PlayerRace}, ¿puedo yo también convertirme en un Guardián de la Tierra? ¡Quiero ir de aventuras contigo!"
-		Alex: Le lancé un palo a {TerraGuardianAlexName}, pero él regresó con un tronco de árbol.
-		// Alexander: TODO
-		Blue: El Rey Lobo parece tan diminuto en comparación con {TerraGuardianBlueName}. Quizás deberíamos llamarla la Reina Loba.
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
-		Rococo: "{TerraGuardianRococoName} quería jugar, pero se cayó y me aplastó. Por suerte, mi cuerpo blando puede volver a tomar su forma."
-		Scaleforth: Tenía frío y le pedí a {TerraGuardianScaleforthName} que me calentara con su aliento de fuego. Por poco prende fuego a mi casa.
-	}
-
-	// TDateMod.Normal1: "{TDateMod}Human, could you explain to me what 'dating' is?"
-
 	QuestBook: {
 		NoBook1: No traes un libro contigo, pero me alegra que estés aquí.
 		NoBook2: ¿Perdiste el libro? No llevas ninguno contigo.
@@ -184,50 +186,70 @@ Puro: {
 }
 
 DrK: {
-	NPCAngler: "{NameAngler} siempre está afuera pescando, y yo siempre estoy adentro del laboratorio buscando resultados."
-	NPCNurse: Es bueno tener a {NameNurse} por aquí, porque me estaba quedando sin jeringas.
-	NPCZoologist: Me pregunto qué le habrá pasado a {NameZoologist}. ¿Solo se transformó parcialmente?
-	NPCAncientsAwakenedAnubis: "{PuroPresent}Puede que {NameAncientsAwakenedAnubis} sea el dios de los muertos, pero su cuerpo grande y musculoso, sin duda, hace que Puro se sienta vivo."
-	Normal1: Justo a tiempo. Necesitaba un voluntario para mi próximo experimento.
-	Normal2: Hola, sujeto de prueba. ¿Podrías sujetar esto por mí? Me resulta bastante difícil hacerlo yo solo ahora que tengo patas grandes y peludas.
-	Normal3: Ya sabes, todos esos monstruos habrían permanecido contenidos si esos estúpidos alborotadores no hubieran irrumpido en el laboratorio.
-	Normal4: Ahora que ya no tengo que trabajar en una cura para el virus, ¡puedo concentrarme en crear la bestia de látex más adorable!
-	Normal5: "{PuroPresent}Ese látex negro es... único. Nunca había visto a uno de su especie tan cariñoso con los humanos."
-	Normal6: ¿Creías que el Cola Blanca era malo? Espera a ver de qué monstruo formó parte.
-	Normal7: ¡Tranquilos! Si este experimento explota, solo la mitad del edificio desaparecerá.
-	Normal8: Puede que te hayas vuelto más fuerte, pero los monstruos de látex también. Así que, al final... nada ha cambiado.
-	Normal9: ¿Quieres saber algo interesante? ¿Sabías que no tengo sprites laterales en mi juego original?
-	Normal10: Me alegra ver que no eres el único ser humano que sobrevivió al virus de la palidez.
-	Normal11: Con tantas criaturas de látex diferentes, se nos hizo difícil ponerles nombre a todas. Por eso, se nos ocurrieron nombres muy científicos como 'Perro Calamar' para una fusión entre calamar y perro, o 'Gatomorado' para un gato morado que ronronea.
-	Normal12: ¿Sabías que los laboratorios fueron alquilados en el pasado por una empresa de robótica? Ellos desarrollaron esos prácticos robots barredores.
-	Normal13: Puede que haya contribuido a la creación de muchos de esos monstruos, pero tengo poco control sobre ellos. Probablemente porque no tengo un doctorado en comportamiento animal.
-	Crimson1: "{Crimson}¡Genial! He salvado al mundo de un virus mortal y ahora está siendo destruido por el Carmesí."
-	Crimson2: "{Crimson}Una enorme bestia roja merodea por el Carmesí. Si valoras tu vida, mantente alejado de ella."
-	Corruption1: "{Corruption}¡Genial! He salvado al mundo de un virus mortal y ahora la corrupción lo está destruyendo."
-	Corruption2: "{Corruption}¿Has visto a ese gato morado grande cerca de la Corrupción? Créeme, si no lo has visto, deberías dejar de verlo así."
-	BothWorldEvils1: "{BothWorldEvils1}¡Genial! He salvado al mundo de un virus mortal y ahora está siendo destruido por la corrupción y el Carmesí."
-	Thunder1: "{Thunder}¡El tiempo es perfecto para una científica loca como yo!"
-	Thunder2: "{Thunder}Qué apropiado, justo ahora un rayo cayó sobre el edificio de Ciencias del Trueno."
-	Windy1: "{Windy}¿Quién dejó la ventana abierta? ¡Ahora todas mis notas están esparcidas por el suelo!"
-	PlayerHasGoldenShower: "{PlayerHasGoldenShower}Por favor, no abras tu libro 'Ducha Dorada' por aquí."
-	// PlayerHasFartGun: "{PlayerHasFartGun}Dear god, is that Doctor N's fart gun? Don't you dare use that thing around me."
-	PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}{PuroPresent}¿Por qué llevas un vestido de novia? ¿Te vas a casar con tu amigo lobo de gelatina negra?"
-	PlayerHasPurrpurr: "{PlayerHasPurrpurr} ¿Qué? ¿Te hiciste amigo de ese gato gigante? Bueno, tengo que admitir que es impresionante."
-	Valentine1: "{Valentine}El amor es como la química. Tiene resultados inesperados y las cosas pueden ponerse muy caliente."
-	Valentine2: "{Valentine}¿Qué? No me digas que querías invitarme a salir por San Valentín. Tengo cosas más importantes que hacer."
-	Oktoberfest1: "{Oktoberfest}Hoy voy a tomar... *hipo* ...excelentes decisiones."
-	Oktoberfest2: "{Oktoberfest}¡Vamos, sujeto de prueba! ¡Hagamos un poco de ciencia borrachos!"
-	Oktoberfest3: "{Oktoberfest}Solo la dosis hace el veneno, así que puedo tomarme otra cerveza."
-	Oktoberfest4: "{Oktoberfest}En el peor de los casos, tendré que repetir todo el experimento."
-	# Spooky Scary Skeletons
-	Halloween1: "{Halloween}¡Científicos espeluznantes te perseguirán en tus sueños!"
-	Halloween2: "{Halloween}Soy el monstruo que está debajo de tu cama. Mis dientes son afilados y mis ojos brillan rojos."
-	Halloween3: "{Halloween}Si inhalas los vapores de este vaso de precipitados, tendrás un aspecto más espantoso que con cualquier disfraz de Halloween."
-	Halloween4: "{Halloween}Para ser un médico exitoso como yo, necesitas tener... ¡CEREBROS!"
-	Xmas1: "{Xmas}¿Una lista de deseos para Papá Noel? No, no creo en él. Creo en la ciencia."
-	Xmas2: "{Xmas}¿Qué te parece este cóctel químico? ¿No es precioso? Tiene incluso más colores que un árbol de Navidad."
-	Xmas3: "{Xmas}Feliz navidad."
-	Xmas4: "{Xmas}Si tuviera una zanahoria por nariz, me confundirían con un muñeco de nieve."
+	Normal: {
+		Normal1: Justo a tiempo. Necesitaba un voluntario para mi próximo experimento.
+		Normal2: Hola, sujeto de prueba. ¿Podrías sujetar esto por mí? Me resulta bastante difícil hacerlo yo solo ahora que tengo patas grandes y peludas.
+		Normal3: Ya sabes, todos esos monstruos habrían permanecido contenidos si esos estúpidos alborotadores no hubieran irrumpido en el laboratorio.
+		Normal4: Ahora que ya no tengo que trabajar en una cura para el virus, ¡puedo concentrarme en crear la bestia de látex más adorable!
+		Normal5: "{PuroPresent}Ese látex negro es... único. Nunca había visto a uno de su especie tan cariñoso con los humanos."
+		Normal6: ¿Creías que el Cola Blanca era malo? Espera a ver de qué monstruo formó parte.
+		Normal7: ¡Tranquilos! Si este experimento explota, solo la mitad del edificio desaparecerá.
+		Normal8: Puede que te hayas vuelto más fuerte, pero los monstruos de látex también. Así que, al final... nada ha cambiado.
+		Normal9: ¿Quieres saber algo interesante? ¿Sabías que no tengo sprites laterales en mi juego original?
+		Normal10: Me alegra ver que no eres el único ser humano que sobrevivió al virus de la palidez.
+		Normal11: Con tantas criaturas de látex diferentes, se nos hizo difícil ponerles nombre a todas. Por eso, se nos ocurrieron nombres muy científicos como 'Perro Calamar' para una fusión entre calamar y perro, o 'Gatomorado' para un gato morado que ronronea.
+		Normal12: ¿Sabías que los laboratorios fueron alquilados en el pasado por una empresa de robótica? Ellos desarrollaron esos prácticos robots barredores.
+		Normal13: Puede que haya contribuido a la creación de muchos de esos monstruos, pero tengo poco control sobre ellos. Probablemente porque no tengo un doctorado en comportamiento animal.
+		Crimson1: "{Crimson}¡Genial! He salvado al mundo de un virus mortal y ahora está siendo destruido por el Carmesí."
+		Crimson2: "{Crimson}Una enorme bestia roja merodea por el Carmesí. Si valoras tu vida, mantente alejado de ella."
+		Corruption1: "{Corruption}¡Genial! He salvado al mundo de un virus mortal y ahora la corrupción lo está destruyendo."
+		Corruption2: "{Corruption}¿Has visto a ese gato morado grande cerca de la Corrupción? Créeme, si no lo has visto, deberías dejar de verlo así."
+		BothWorldEvils1: "{BothWorldEvils1}¡Genial! He salvado al mundo de un virus mortal y ahora está siendo destruido por la corrupción y el Carmesí."
+		PlayerHasGoldenShower: "{PlayerHasGoldenShower}Por favor, no abras tu libro 'Ducha Dorada' por aquí."
+		// PlayerHasFartGun: "{PlayerHasFartGun}Dear god, is that Doctor N's fart gun? Don't you dare use that thing around me."
+		PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}{PuroPresent}¿Por qué llevas un vestido de novia? ¿Te vas a casar con tu amigo lobo de gelatina negra?"
+		PlayerHasPurrpurr: "{PlayerHasPurrpurr} ¿Qué? ¿Te hiciste amigo de ese gato gigante? Bueno, tengo que admitir que es impresionante."
+	}
+
+	NPCs: {
+		NPCAngler: "{NameAngler} siempre está afuera pescando, y yo siempre estoy adentro del laboratorio buscando resultados."
+		NPCNurse: Es bueno tener a {NameNurse} por aquí, porque me estaba quedando sin jeringas.
+		NPCZoologist: Me pregunto qué le habrá pasado a {NameZoologist}. ¿Solo se transformó parcialmente?
+		NPCAncientsAwakenedAnubis: "{PuroPresent}Puede que {NameAncientsAwakenedAnubis} sea el dios de los muertos, pero su cuerpo grande y musculoso, sin duda, hace que Puro se sienta vivo."
+	}
+
+	Weather: {
+		Thunder1: "{Thunder}¡El tiempo es perfecto para una científica loca como yo!"
+		Thunder2: "{Thunder}Qué apropiado, justo ahora un rayo cayó sobre el edificio de Ciencias del Trueno."
+		Windy1: "{Windy}¿Quién dejó la ventana abierta? ¡Ahora todas mis notas están esparcidas por el suelo!"
+	}
+
+	Valentine: {
+		Valentine1: "{Valentine}El amor es como la química. Tiene resultados inesperados y las cosas pueden ponerse muy caliente."
+		Valentine2: "{Valentine}¿Qué? No me digas que querías invitarme a salir por San Valentín. Tengo cosas más importantes que hacer."
+	}
+
+	Oktoberfest: {
+		Oktoberfest1: "{Oktoberfest}Hoy voy a tomar... *hipo* ...excelentes decisiones."
+		Oktoberfest2: "{Oktoberfest}¡Vamos, sujeto de prueba! ¡Hagamos un poco de ciencia borrachos!"
+		Oktoberfest3: "{Oktoberfest}Solo la dosis hace el veneno, así que puedo tomarme otra cerveza."
+		Oktoberfest4: "{Oktoberfest}En el peor de los casos, tendré que repetir todo el experimento."
+	}
+
+	Halloween: {
+		# Spooky Scary Skeletons
+		Halloween1: "{Halloween}¡Científicos espeluznantes te perseguirán en tus sueños!"
+		Halloween2: "{Halloween}Soy el monstruo que está debajo de tu cama. Mis dientes son afilados y mis ojos brillan rojos."
+		Halloween3: "{Halloween}Si inhalas los vapores de este vaso de precipitados, tendrás un aspecto más espantoso que con cualquier disfraz de Halloween."
+		Halloween4: "{Halloween}Para ser un médico exitoso como yo, necesitas tener... ¡CEREBROS!"
+	}
+
+	Xmas: {
+		Xmas1: "{Xmas}¿Una lista de deseos para Papá Noel? No, no creo en él. Creo en la ciencia."
+		Xmas2: "{Xmas}¿Qué te parece este cóctel químico? ¿No es precioso? Tiene incluso más colores que un árbol de Navidad."
+		Xmas3: "{Xmas}Feliz navidad."
+		Xmas4: "{Xmas}Si tuviera una zanahoria por nariz, me confundirían con un muñeco de nieve."
+	}
 
 	BloodMoon: {
 		BloodMoon1: ¡Ven aquí, sujeto de prueba! ¡Tengo que hacerte algunas pruebas!
@@ -274,56 +296,17 @@ DrK: {
 		WallSkeleton: "{NearPaintingWallSkeleton}¿Ese tipo en la pared? Sí, fue uno de mis sujetos de prueba anteriores."
 		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}¿Por qué diablos tienes un cuadro de un tigre de aspecto seductor en la pared?"
 	}
-
-	// TDateMod.Normal1: "{TDateMod}If you want to go on a date with me, I will warm you up like one of my beakers."
-
-	ModRedemption: {
-		Lab1: "{ModRedemption}Si crees que los laboratorios de Thunder Science son lugares peligrosos, espera a descubrir las instalaciones de investigación subterráneas de TeoChrome."
-		Lab2: "{ModRedemption}¿Dices que todos en TeoChrome han sido infectados por el virus xenomite y se han convertido en zombis? Eso suena incluso peor que lo que nos pasó en Thunder Science, porque, al menos, las criaturas viscosas son adorables."
-	}
-
-	PuroCompanionMod: {
-		DrKPresent: "{PuroCompanionDrKPresent}No sabía que tenía un hermano gemelo."
-		// PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
-	}
-
-	ModLoonaNPC: {
-		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}Veo que has colgado un cuadro muy interesante de Loona. ¿Es eso lo que quieres que ella te haga?"
-		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}¿Dos Loonas? ¿Así que buscabas el doble de diversión?"
-	}
-
-	ModTerraGuardian: {
-		// PlayerHasTerraGuardian: TODO
-		PlayerPartyBigFurries: "{PlayerPartyBigFurries}Te gustan mucho los furries gigantes, ¿eh?"
-		PlayerPartyBigFurryMen: "{PlayerPartyBigFurryMen}Te gustan mucho los furries macho gigantes, ¿eh?"
-		PlayerPartyBigFurryWomen: "{PlayerPartyBigFurryWomen}Te gustan mucho los furries hembra gigantes, ¿eh?"
-		PlayerPartySmallFurries: "{PlayerPartySmallFurries}Te gustan mucho los furries, ¿eh?"
-		PlayerPartySmallFurryMen: "{PlayerPartySmallFurryMen}Te gustan mucho los furries macho, ¿eh?"
-		PlayerPartySmallFurryWomen: "{PlayerPartySmallFurryWomen}Te gustan mucho los furries hembra, ¿eh?"
-		// PlayerPartyAllShrunkenFurries: "{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
-		# Macro
-		MacroFurryManPresent: "{MacroFurryManPresent}Deberías tener cuidado cerca de {MacroTerraGuardianName} para que no te pise."
-		MacroFurryWomanPresent: "{MacroFurryWomanPresent}Deberías tener cuidado cerca de {MacroTerraGuardianName} para que no te pise."
-		# Guardians
-		Alex: ¡Mantén a ese chucho, {TerraGuardianAlexName}, lejos de aquí! ¡La última vez me llevó horas quitar, a base de fregar, las huellas de sus patas embarradas de la habitación!
-		// Alexander: TODO
-		Blue: "{TerraGuardianBlueName} me preguntó si podría preparar una loción para su pelaje. O sea, podría hacerlo, pero necesitaría muchos más ingredientes para alguien de un tamaño tan grande."
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
-		Rococo: Espero de verdad que {TerraGuardianRococoName} no se ponga a rodar por ahí como los otros mapaches. Los daños serían enormes si chocara contra algo.
-		Scaleforth: Me alegra que {TerraGuardianScaleforthName} se haya mudado aquí. Es un ayudante muy servicial e incluso puede calentar mis vasos de precipitados.
-	}
 }
 
 Prototype: {
-	Emotion1: Beep :)
-	Emotion2: ... :o
-	Emotion3: Boop :3
-	Emotion4: Vrrrp :D
-	Emotion5: Bzzz :p
-	Emotion6: Whrrr >:D
+	Normal: {
+		Normal1: Beep :)
+		Normal2: "{EmotionShocked}... :o"
+		Normal3: Boop :3
+		Normal4: Vrrrp :D
+		Normal5: Bzzz :p
+		Normal6: "{EmotionNaughty}Whrrr >:D"
+	}
 
 	Injured: {
 		Injured1: Drrrr :S
@@ -347,11 +330,6 @@ Prototype: {
 		Waldo: "{NearPaintingWaldo}Waldo... encontrado :D"
 		WallSkeleton: "{NearPaintingWallSkeleton}Esqueleto espeluznante :o"
 		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}Tigre azul :3"
-	}
-
-	ModLoonaNPC: {
-		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}Gran Loona :3"
-		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}Dos Loonas :3"
 	}
 }
 

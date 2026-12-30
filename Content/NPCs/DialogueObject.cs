@@ -17,7 +17,75 @@ namespace ChangedSpecialMod.Content.NPCs
         {
             basePath = "Mods.ChangedSpecialMod.NPCs.Dialogue";
             CharacterName = characterName;
-            Dialogue = dialogue ?? new List<DialogueElement>();
+
+            if (dialogue == null)
+                Dialogue = new List<DialogueElement>();
+            else
+            {
+                var filteredList = new List<DialogueElement>();
+                foreach (var element in dialogue)
+                {
+                    var diaPath = $"{basePath}.{CharacterName}.{element.Dialogue}";
+                    if (!string.IsNullOrWhiteSpace(element.FullPath))
+                        diaPath = element.FullPath;
+
+                    if (Language.Exists(diaPath))
+                        filteredList.Add(element);
+                }
+                Dialogue = filteredList;
+            }
+
+            //Dialogue = dialogue ?? new List<DialogueElement>();
+            ChangedUtils.Shuffle(Dialogue);
+        }
+
+        public DialogueObject(string npcName, string eventName)
+        {
+            var elems = ChangedUtils.GetNPCChats(npcName, eventName);
+            var filteredList = new List<DialogueElement>();
+
+            foreach (var elem in elems)
+            {
+                var diaPath = elem.Key;
+                var diaElem = new DialogueElement("nothing", "Talk", diaPath);
+                filteredList.Add(diaElem);
+            }
+
+            Dialogue = filteredList;
+            ChangedUtils.Shuffle(Dialogue);
+        }
+
+        public void Append(string npcName, string eventName)
+        {
+            var elems = ChangedUtils.GetNPCChats(npcName, eventName);
+            var filteredList = new List<DialogueElement>();
+
+            foreach (var elem in elems)
+            {
+                var diaPath = elem.Key;
+                var diaElem = new DialogueElement("nothing", "Talk", diaPath);
+                filteredList.Add(diaElem);
+            }
+
+            Dialogue.AddRange(filteredList);
+            ChangedUtils.Shuffle(Dialogue);
+        }
+
+        public void AppendFromExternalMods(string npcName, string eventName = null)
+        {
+            var elems = ChangedUtils.GetNPCChatsFromExternalMods(npcName, eventName);
+            if (elems == null)
+                return;
+            var filteredList = new List<DialogueElement>();
+
+            foreach (var elem in elems)
+            {
+                var diaPath = elem.Key;
+                var diaElem = new DialogueElement("nothing", "Talk", diaPath);
+                filteredList.Add(diaElem);
+            }
+
+            Dialogue.AddRange(filteredList);
             ChangedUtils.Shuffle(Dialogue);
         }
 
@@ -32,7 +100,10 @@ namespace ChangedSpecialMod.Content.NPCs
             for (var i = 0; i < length; i++)
             {
                 var strKey = Dialogue.First();
-                var str = Language.GetTextValue($"{basePath}.{CharacterName}.{strKey.Dialogue}");
+                var diaPath = $"{basePath}.{CharacterName}.{strKey.Dialogue}";
+                if (!string.IsNullOrWhiteSpace(strKey.FullPath))
+                    diaPath = strKey.FullPath;
+                var str = Language.GetTextValue(diaPath);
 
                 Dialogue.RemoveAt(0);
                 Dialogue.Add(strKey);
@@ -62,5 +133,4 @@ namespace ChangedSpecialMod.Content.NPCs
             return (null, null);
         }
     }
-
 }

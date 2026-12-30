@@ -1,97 +1,135 @@
 # This is very hacky, we add conditions as parameters and fill them with nothing. If not all parameters are filled then it won't be chosen
 Puro: {
-	# NPCs
-	NPCAngler: "{NameAngler} такой безрассудный.. Вчера, во время рыбалки, его чуть не утащила в воду собака-кальмар."
-	// NPCArmsDealer: TODO
-	// NPCClothier: TODO
-	// NPCCyborg: TODO
-	// NPCDemolitionist: TODO
-	NPCDryad: Интересно, умеет ли {NameDryad} выращивать апельсиновое дерево?
-	// NPCDyeTrader: TODO
-	// NPCGoblinTinkerer: TODO
-	// NPCGolfer: TODO
-	NPCGuide: Как вы думаете, сможет ли {NameGuide} подсказать, что еще можно приготовить из апельсинов, помимо напитков и блюд?
-	// NPCMechanic: TODO
-	NPCMerchant: Если бы {NameMerchant} продавал апельсиновый сок, он был бы богат!
-	NPCNurse: "{NameNurse} сказала, что для здоровья полезно съедать два фрукта в день. А я ей ответила, что съедаю десять апельсинов в день!"
-	// NPCOldMan: TODO
-	NPCPainter: Стоит ли попросить {NamePainter} покрасить мою комнату в оранжевый цвет? Или попросить его поклеить обои с изображением апельсинов?
-	// NPCPartyGirl: TODO
-	NPCPirate: Почему {NamePirate} постоянно называет меня Чёрной Бородой? У меня ведь даже бороды нет.
-	// NPCPrincess: TODO
-	// NPCSantaClaus: TODO
-	// NPCSkeletonMerchant: TODO
-	// NPCSteampunker: TODO
-	// NPCStylist: TODO
-	NPCTavernKeep: Я сказал {NameTavernKeep}, что ему следует расширить меню апельсиновыми напитками и блюдами! Только представьте, сколько восхитительных возможностей откроется: цитрусовый салат, апельсиновый кекс, апельсиновый сок, а еще мимоза! Мммм, мимоза...
-	NPCTaxCollector: "{PlayerRace}, что такое «налоги»? {NameTaxCollector} был очень ворчлив и сказал, что я должен их заплатить."
-	// NPCTravellingMerchant: TODO
-	// NPCTruffle: TODO
-	// NPCWitchDoctor: TODO
-	NPCWizard: Не понимаю, почему {NameWizard} не разрешает мне читать его книги. Вряд ли я могу их испортить своими мягкими лапками.
-	NPCZoologist: "{NameZoologist} такая милая со своими большими ушками и пушистым хвостиком. Но не такая милая, как ты, хе-хе..."
-	NPCAncientsAwakenedAnubis: "{NameAncientsAwakenedAnubis} такой большой и сильный! Я хочу стать таким, как он!"
-	NPCCoraliteCrystalRobot: "{CoraliteCrystalRobotPresent}{NameCoraliteCrystalRobot} рассказал мне всякое про 'магию', но меня интересовало только одно: можно ли из нее делать апельсины."
-	NPCThoriumCobbler: "{ThoriumCobblerPresent}{NameThoriumCobbler} очень много обуви, но вся она мне мала."
-	NPCStarsModPackFarmer: Благодаря {NameStarsModPackFarmer} я теперь могу выращивать ещё больше апельсинов!
-	Book1: Я оцениваю книги так же, как и апельсины. По тому, насколько они доставляют удовольствие до последней страницы или последнего ломтика.
-	Book2: Привет, {PlayerRace}! Ты видел мою книгу?
-	Book3: Поможешь мне построить самую большую книжную башню?
-	Book4: "{PlayerRace}! Посмотрите на эту потрясающую книгу, которую я только что нашел!"
-	Book5: Однажды я напишу книгу об удивительных приключениях {NamePlayer}!
-	Book6: Вчера я нашла кулинарную книгу с таким количеством аппетитных рецептов. Не хочешь ли что-нибудь испечь вместе, {PlayerRace}?
-	Book7: Я — липкий глабгалаб, и я люблю книги.
-	Orange1: Какой твой любимый цвет? Мой любимый цвет — оранжевый.
-	Orange2: Ммм *ням* апельсин *ням* О, привет, {PlayerRace}.
-	Orange3: У меня нет любимого ребёнка, но если бы он был, то это был бы этот оранжевый.
-	Orange4: Прошлой ночью мне приснилось, что я нахожусь в бассейне с шариками, наполненном апельсинами.
-	Orange5: Если хочешь меня осчастливить, просто подари мне идеально спелый апельсин.
-	Orange6: Я знаю об апельсинах всё, так что можно сказать, я настоящий знаток цитрусовых!
-	Orange7: Я три дня только и делал, что телепортировал апельсины.
-	# TF2
-	Crimson1: "{Crimson}А вы знали, что в Багрянец растут кроваво-красные апельсины? Не могли бы вы достать мне один?"
-	Crimson2: "{Crimson}Будьте осторожны возле лаборатории в Багрянец. Я видел там огромного, здоровенного тигра."
-	Corruption1: "{Corruption}Будьте осторожны возле лаборатории в Порча. Я видел там огромную фиолетовую кошку."
-	Changed1: Вы видели мои рисунки в лаборатории? Хотите, чтобы я нарисовал вас?
-	Changed2: "{DownedBehemoth}Я хочу стать таким же огромным, как Бегемот, чтобы держать тебя в лапах, как куклу, и оберегать тебя."
-	Normal1: Мне не нужна защита, потому что у меня большие когти, лапы и огромная пасть!
-	Normal2: Привет! Как дела сегодня, {PlayerRace}?
-	TransfurCub: "{TransfurCub}Привет, маленький щенок. Ты такой маленький и милый! Можно я тебя подержу?"
-	Rain1: "{Rain}Если вам холодно после дождя и вы хотите согреться, можете зарыться в мой пушистый мех!"
-	Rain2: "{Rain}Я встряхнула шерсть, чтобы высохнуть, и теперь я стала ещё пушистее!"
-	Thunder1: "{Thunder}Я не боюсь молнии. Всё моё тело сделано из резины, так что даже если меня ею ударит, со мной всё будет в порядке!"
-	Thunder2: "{Thunder}При всех этих ярких вспышках мне едва ли нужна лампа, чтобы читать книги."
-	Windy1: "{Windy}Хочешь запустить со мной воздушного змея, {PlayerRace}?"
-	Windy2: "{Windy}Сегодня такой сильный ветер, что моя шерсть вся растрепалась."
-	Windy3: "{Windy}Как бы мне хотелось иметь крылья, чтобы летать и брать тебя с собой повсюду."
-	PlayerHasOrange: "{PlayerHasOrange}*шмыг* {PlayerRace}, ты несёшь сочные апельсины? Можно мне один, пожалуйста?"
-	PlayerHasBook: "{PlayerHasBook}Это у тебя там книга, {PlayerRace}? Хочешь почитать её вместе?"
-	PlayerHasBookOfSkulls: "{PlayerHasBookOfSkulls}Что это? «Книга черепов»? Хех, обложка немного похожа на мою маску."
-	PlayerHasWaterBolt: "{PlayerHasWaterBolt}Что у тебя там? Волшебная книга, которая разбрызгивает воду? Надеюсь, она этого не сделает, если я попытаюсь её прочитать."
-	PlayerHasGoldenShower: "{PlayerHasGoldenShower}О, ты принесла мне ещё одну книгу? А почему она называется «Золотой душ»?"
-	PlayerIsWearingBalloon: "{PlayerIsWearingBalloon}Ого, блестящий воздушный шарик! Можно я его подержу?"
-	PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}Какое у тебя красивое платье, {PlayerRace}! Ты в нём очень мило выглядишь, хе-хе."
-	PlayerHasPurrpurr: "{PlayerHasPurrpurr}Ого, {PlayerRace}, кто эта кошка? Она огромная!"
-	Valentine1: "{Valentine}Что ты думаешь, {PlayerRace}? Подойдет ли мне эта заколка для волос ко Дню святого Валентина?"
-	Valentine2: "{Valentine}Букет — это хорошо, но если ты хочешь завоевать моё сердце, то должен принести мне буклет!"
-	// Easter1: "{Easter}What is easter about {PlayerRace}? What? It is about looking for eggs? How egg-citing!"
+	Normal: {
+		Crimson1: "{Crimson}А вы знали, что в Багрянец растут кроваво-красные апельсины? Не могли бы вы достать мне один?"
+		Crimson2: "{Crimson}Будьте осторожны возле лаборатории в Багрянец. Я видел там огромного, здоровенного тигра."
+		Corruption1: "{Corruption}Будьте осторожны возле лаборатории в Порча. Я видел там огромную фиолетовую кошку."
+		Changed1: Вы видели мои рисунки в лаборатории? Хотите, чтобы я нарисовал вас?
+		Changed2: "{DownedBehemoth}Я хочу стать таким же огромным, как Бегемот, чтобы держать тебя в лапах, как куклу, и оберегать тебя."
+		Normal1: Мне не нужна защита, потому что у меня большие когти, лапы и огромная пасть!
+		Normal2: Привет! Как дела сегодня, {PlayerRace}?
+		TransfurCub: "{TransfurCub}Привет, маленький щенок. Ты такой маленький и милый! Можно я тебя подержу?"
+		PlayerHasOrange: "{PlayerHasOrange}*шмыг* {PlayerRace}, ты несёшь сочные апельсины? Можно мне один, пожалуйста?"
+		PlayerHasBook: "{PlayerHasBook}Это у тебя там книга, {PlayerRace}? Хочешь почитать её вместе?"
+		PlayerHasBookOfSkulls: "{PlayerHasBookOfSkulls}Что это? «Книга черепов»? Хех, обложка немного похожа на мою маску."
+		PlayerHasWaterBolt: "{PlayerHasWaterBolt}Что у тебя там? Волшебная книга, которая разбрызгивает воду? Надеюсь, она этого не сделает, если я попытаюсь её прочитать."
+		PlayerHasGoldenShower: "{PlayerHasGoldenShower}О, ты принесла мне ещё одну книгу? А почему она называется «Золотой душ»?"
+		PlayerIsWearingBalloon: "{PlayerIsWearingBalloon}Ого, блестящий воздушный шарик! Можно я его подержу?"
+		PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}Какое у тебя красивое платье, {PlayerRace}! Ты в нём очень мило выглядишь, хе-хе."
+		PlayerHasPurrpurr: "{PlayerHasPurrpurr}Ого, {PlayerRace}, кто эта кошка? Она огромная!"
+		// Fiesta1: "{Siesta1}Hola, you seem to have caught me... mid suavemente."
+	}
+
+	NPCs: {
+		NPCAngler: "{NameAngler} такой безрассудный.. Вчера, во время рыбалки, его чуть не утащила в воду собака-кальмар."
+		// NPCArmsDealer: TODO
+		// NPCClothier: TODO
+		// NPCCyborg: TODO
+		// NPCDemolitionist: TODO
+		NPCDryad: Интересно, умеет ли {NameDryad} выращивать апельсиновое дерево?
+		// NPCDyeTrader: TODO
+		// NPCGoblinTinkerer: TODO
+		// NPCGolfer: TODO
+		NPCGuide: Как вы думаете, сможет ли {NameGuide} подсказать, что еще можно приготовить из апельсинов, помимо напитков и блюд?
+		// NPCMechanic: TODO
+		NPCMerchant: Если бы {NameMerchant} продавал апельсиновый сок, он был бы богат!
+		NPCNurse: "{NameNurse} сказала, что для здоровья полезно съедать два фрукта в день. А я ей ответила, что съедаю десять апельсинов в день!"
+		// NPCOldMan: TODO
+		NPCPainter: Стоит ли попросить {NamePainter} покрасить мою комнату в оранжевый цвет? Или попросить его поклеить обои с изображением апельсинов?
+		// NPCPartyGirl: TODO
+		NPCPirate: Почему {NamePirate} постоянно называет меня Чёрной Бородой? У меня ведь даже бороды нет.
+		// NPCPrincess: TODO
+		// NPCSantaClaus: TODO
+		// NPCSkeletonMerchant: TODO
+		// NPCSteampunker: TODO
+		// NPCStylist: TODO
+		NPCTavernKeep: Я сказал {NameTavernKeep}, что ему следует расширить меню апельсиновыми напитками и блюдами! Только представьте, сколько восхитительных возможностей откроется: цитрусовый салат, апельсиновый кекс, апельсиновый сок, а еще мимоза! Мммм, мимоза...
+		NPCTaxCollector: "{PlayerRace}, что такое «налоги»? {NameTaxCollector} был очень ворчлив и сказал, что я должен их заплатить."
+		// NPCTravellingMerchant: TODO
+		// NPCTruffle: TODO
+		// NPCWitchDoctor: TODO
+		NPCWizard: Не понимаю, почему {NameWizard} не разрешает мне читать его книги. Вряд ли я могу их испортить своими мягкими лапками.
+		NPCZoologist: "{NameZoologist} такая милая со своими большими ушками и пушистым хвостиком. Но не такая милая, как ты, хе-хе..."
+		NPCAncientsAwakenedAnubis: "{NameAncientsAwakenedAnubis} такой большой и сильный! Я хочу стать таким, как он!"
+		NPCCoraliteCrystalRobot: "{CoraliteCrystalRobotPresent}{NameCoraliteCrystalRobot} рассказал мне всякое про 'магию', но меня интересовало только одно: можно ли из нее делать апельсины."
+		NPCThoriumCobbler: "{ThoriumCobblerPresent}{NameThoriumCobbler} очень много обуви, но вся она мне мала."
+		NPCStarsModPackFarmer: Благодаря {NameStarsModPackFarmer} я теперь могу выращивать ещё больше апельсинов!
+	}
+
+	Weather: {
+		Rain1: "{Rain}Если вам холодно после дождя и вы хотите согреться, можете зарыться в мой пушистый мех!"
+		Rain2: "{Rain}Я встряхнула шерсть, чтобы высохнуть, и теперь я стала ещё пушистее!"
+		Thunder1: "{Thunder}Я не боюсь молнии. Всё моё тело сделано из резины, так что даже если меня ею ударит, со мной всё будет в порядке!"
+		Thunder2: "{Thunder}При всех этих ярких вспышках мне едва ли нужна лампа, чтобы читать книги."
+		Windy1: "{Windy}Хочешь запустить со мной воздушного змея, {PlayerRace}?"
+		Windy2: "{Windy}Сегодня такой сильный ветер, что моя шерсть вся растрепалась."
+		Windy3: "{Windy}Как бы мне хотелось иметь крылья, чтобы летать и брать тебя с собой повсюду."
+	}
+
+	Books: {
+		Book1: Я оцениваю книги так же, как и апельсины. По тому, насколько они доставляют удовольствие до последней страницы или последнего ломтика.
+		Book2: Привет, {PlayerRace}! Ты видел мою книгу?
+		Book3: Поможешь мне построить самую большую книжную башню?
+		Book4: "{PlayerRace}! Посмотрите на эту потрясающую книгу, которую я только что нашел!"
+		Book5: Однажды я напишу книгу об удивительных приключениях {NamePlayer}!
+		Book6: Вчера я нашла кулинарную книгу с таким количеством аппетитных рецептов. Не хочешь ли что-нибудь испечь вместе, {PlayerRace}?
+		Book7: Я — липкий глабгалаб, и я люблю книги.
+	}
+
+	Oranges: {
+		Orange1: Какой твой любимый цвет? Мой любимый цвет — оранжевый.
+		Orange2: Ммм *ням* апельсин *ням* О, привет, {PlayerRace}.
+		Orange3: У меня нет любимого ребёнка, но если бы он был, то это был бы этот оранжевый.
+		Orange4: Прошлой ночью мне приснилось, что я нахожусь в бассейне с шариками, наполненном апельсинами.
+		Orange5: Если хочешь меня осчастливить, просто подари мне идеально спелый апельсин.
+		Orange6: Я знаю об апельсинах всё, так что можно сказать, я настоящий знаток цитрусовых!
+		Orange7: Я три дня только и делал, что телепортировал апельсины.
+	}
+
+	NearPainting: {
+		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}М-м, как же сейчас хочется пиццу."
+		HangingSkeleton: "{NearPaintingHangingSkeleton}Кто это там на стене? Он просто висит?"
+		GuidePicasso: "{NearPaintingGuidePicasso}Это что, картина с {NameGuide}? Хе-хе-хе, он выглядит таким глупым."
+		Sunflowers: "{NearPaintingSunflowers}Хорошая картина. Мне нравятся подсолнухи."
+		TheCursedMan: "{NearPaintingTheCursedMan}{PlayerRace}, кто этот человек на картине? Это Санта-Клаус?"
+		Waldo: "{NearPaintingWaldo}{PlayerRace}! Я нашёл Уолдо! Он прямо здесь!"
+		WallSkeleton: "{NearPaintingWallSkeleton}Кто это там на стене? Он просто висит?"
+		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}{PlayerRace}, почему это тигр так на меня смотрит?"
+	}
+
+	Valentine: {
+		Valentine1: "{Valentine}Что ты думаешь, {PlayerRace}? Подойдет ли мне эта заколка для волос ко Дню святого Валентина?"
+		Valentine2: "{Valentine}Букет — это хорошо, но если ты хочешь завоевать моё сердце, то должен принести мне буклет!"
+	}
+
 	# Easter is not implemented yet
-	// Easter2: "{Easter}I am going to pick up a brush and paint my oranges like how you would paint your easter eggs!"
-	Oktoberfest1: "{Oktoberfest}Настало то самое время года, когда можно выпить много пива! Ура!"
-	Oktoberfest2: "{Oktoberfest}{PlayerRace}... Это из-за пива или ты всегда была такой красивой?"
-	Oktoberfest3: "{Oktoberfest}Ммм. Это пиво — просто объедение."
-	Oktoberfest4: "{Oktoberfest}Со мной всё в порядке. Дайте мне ещё одну кружку пива."
-	Halloween1: "{Halloween}Цитрусовый шар с соком и семенами, даруй мне тепло в час нужды. Кислое убегает, а сладкое остается, цитрусовые защищают от всякого зла!"
-	Halloween2: "{Halloween}Уууу! Я Бу-ро!"
-	Halloween3: "{Halloween}БУ! Хе-хе, я тебя напугал, да?"
-	Halloween4: "{Halloween}Гррр! Я — злой волшебник-волшебник Волк. И я превращу тебя в сочный апельсин и проглочу целиком!"
-	Halloween5: "{Halloween}Я всех напугаю и заберу у них конфеты!"
-	Xmas1: "{Xmas}Хо-хо-хо! Привет, {PlayerRace}!"
-	Xmas2: "{Xmas}Что мне попросить у Санты? Больше книг или больше апельсинов?"
-	Xmas3: "{Xmas}С Рождеством!"
-	Xmas4: "{Xmas}Не хотите ли помочь мне украсить мою апельсиновую елку рождественскими игрушками?"
-	Xmas5: "{Xmas}На улице идёт снег, и мне очень хочется апельсинов."
-	// Fiesta1: "{Siesta1}Hola, you seem to have caught me... mid suavemente."
+	Easter: {
+		// Easter1: "{Easter}What is easter about {PlayerRace}? What? It is about looking for eggs? How egg-citing!"
+		// Easter2: "{Easter}I am going to pick up a brush and paint my oranges like how you would paint your easter eggs!"
+	}
+
+	Oktoberfest: {
+		Oktoberfest1: "{Oktoberfest}Настало то самое время года, когда можно выпить много пива! Ура!"
+		Oktoberfest2: "{Oktoberfest}{PlayerRace}... Это из-за пива или ты всегда была такой красивой?"
+		Oktoberfest3: "{Oktoberfest}Ммм. Это пиво — просто объедение."
+		Oktoberfest4: "{Oktoberfest}Со мной всё в порядке. Дайте мне ещё одну кружку пива."
+	}
+
+	Halloween: {
+		Halloween1: "{Halloween}Цитрусовый шар с соком и семенами, даруй мне тепло в час нужды. Кислое убегает, а сладкое остается, цитрусовые защищают от всякого зла!"
+		Halloween2: "{Halloween}Уууу! Я Бу-ро!"
+		Halloween3: "{Halloween}БУ! Хе-хе, я тебя напугал, да?"
+		Halloween4: "{Halloween}Гррр! Я — злой волшебник-волшебник Волк. И я превращу тебя в сочный апельсин и проглочу целиком!"
+		Halloween5: "{Halloween}Я всех напугаю и заберу у них конфеты!"
+	}
+
+	Xmas: {
+		Xmas1: "{Xmas}Хо-хо-хо! Привет, {PlayerRace}!"
+		Xmas2: "{Xmas}Что мне попросить у Санты? Больше книг или больше апельсинов?"
+		Xmas3: "{Xmas}С Рождеством!"
+		Xmas4: "{Xmas}Не хотите ли помочь мне украсить мою апельсиновую елку рождественскими игрушками?"
+		Xmas5: "{Xmas}На улице идёт снег, и мне очень хочется апельсинов."
+	}
 
 	BloodMoon: {
 		BloodMoon1: Держись от меня подальше, {PlayerRace}. Сегодня я плохо себя чувствую.
@@ -137,42 +175,6 @@ Puro: {
 		Party12: Потанцуем вместе, {PlayerRace}? Потому что я чувствую себя настоящим тусовщиком!
 	}
 
-	NearPainting: {
-		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}М-м, как же сейчас хочется пиццу."
-		HangingSkeleton: "{NearPaintingHangingSkeleton}Кто это там на стене? Он просто висит?"
-		GuidePicasso: "{NearPaintingGuidePicasso}Это что, картина с {NameGuide}? Хе-хе-хе, он выглядит таким глупым."
-		Sunflowers: "{NearPaintingSunflowers}Хорошая картина. Мне нравятся подсолнухи."
-		TheCursedMan: "{NearPaintingTheCursedMan}{PlayerRace}, кто этот человек на картине? Это Санта-Клаус?"
-		Waldo: "{NearPaintingWaldo}{PlayerRace}! Я нашёл Уолдо! Он прямо здесь!"
-		WallSkeleton: "{NearPaintingWallSkeleton}Кто это там на стене? Он просто висит?"
-		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}{PlayerRace}, почему это тигр так на меня смотрит?"
-	}
-
-	PuroCompanionMod: {
-		PlayerHasPuro: "{PuroCompanionModPlayerHasPuro}Я не знал, что у меня есть брат-близнец."
-		PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}Привет {PlayerRace}, привет Луна. Вы оба замечательные."
-	}
-
-	ModLoonaNPC: {
-		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}{PlayerRace}, что Луна делает на этой картине?"
-		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}Я не знал, что у Луны есть сестра-близнец."
-	}
-
-	ModTerraGuardian: {
-		PlayerHasTerraGuardian: "{PlayerHasTerraGuardian}{PlayerRace}, а я тоже могу стать Терра-хранителем? Хочу отправиться с тобой в приключение!"
-		Alex: Я бросил {TerraGuardianAlexName} палку, а он вернулся с целым стволом дерева.
-		// Alexander: TODO
-		Blue: Волчий король выглядит таким крошечным по сравнению с {TerraGuardianBlueName}. Может, стоит называть её Волчьей королевой?
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
-		Rococo: "{TerraGuardianRococoName} хотел поиграть, но упал и сплющил меня. К счастью, моё податливое тело может просто принять прежнюю форму."
-		Scaleforth: Я замёрз и попросил {TerraGuardianScaleforthName} согреть меня своим огненным дыханием. Он чуть было не поджёг мой дом.
-	}
-
-	// TDateMod.Normal1: "{TDateMod}Human, could you explain to me what 'dating' is?"
-
 	QuestBook: {
 		NoBook1: У тебя с собой нет книги, но я рад, что ты здесь.
 		NoBook2: Ты потерял книгу? У тебя её с собой нет.
@@ -184,50 +186,70 @@ Puro: {
 }
 
 DrK: {
-	NPCAngler: "{NameAngler} постоянно на улице ловит рыбу, а я постоянно в лаборатории жду результатов."
-	NPCNurse: Хорошо, что {NameNurse} здесь, потому что у меня заканчивались шприцы.
-	NPCZoologist: Интересно, что случилось с {NameZoologist}? Она преобразилась лишь частично?
-	NPCAncientsAwakenedAnubis: "{PuroPresent}{NameAncientsAwakenedAnubis}, быть может, и бог мёртвых, но от его крупного, мускулистого тела Пуро чувствует себя по-настоящему живым."
-	Normal1: Как раз вовремя. Мне как раз нужен был доброволец для следующего эксперимента.
-	Normal2: Здравствуйте, испытуемый. Не могли бы вы подержать это для меня? Сейчас мне довольно сложно сделать это самой, так как у меня большие пушистые лапы.
-	Normal3: Знаете, всех этих слизистых монстров всё равно бы удалось удержать под контролем, если бы эти тупые бунтовщики не ворвались в лабораторию.
-	Normal4: Теперь, когда мне больше не нужно работать над лекарством от вируса, я могу сосредоточиться на создании самого милого слизистого чудовища!
-	Normal5: "{PuroPresent}Эта чёрная слизь... уникальна. Я никогда не видел, чтобы кто-то из его вида так любил людей."
-	Normal6: Думали, Белый хвост был плохим? Подождите, пока не увидите, частью какого монстра он когда-то был.
-	Normal7: Успокойтесь! Если этот эксперимент провалится, снесёт только половину здания.
-	Normal8: Вы, возможно, стали сильнее, но и слизистые твари тоже. Так что в итоге... ничего не изменилось.
-	Normal9: Хотите узнать кое-что интересное? А вы знали, что в моей оригинальной игре нет спрайтов, где я смотрю в стороны?
-	Normal10: Приятно видеть, что вы не единственный человек, переживший «бледный вирус».
-	Normal11: Из-за огромного разнообразия слизистых существ стало сложно дать им всем названия. Поэтому мы придумали очень научные названия, такие как «Собака-кальмар» гибрид кальмара и собаки, или «фиолетомурлыка» фиолетовый мурлыкающий кот.
-	Normal12: А вы знали, что раньше эти лаборатории арендовала компания, занимающаяся робототехникой? Именно они разработали эти удобные роботы-подметальщики.
-	Normal13: Возможно, я и внес свой вклад в создание многих из этих слизистых монстров, но я мало что могу над ними контролировать. Вероятно, потому что у меня нет докторской степени по поведению животных.
-	Crimson1: "{Crimson}Отлично, я спас мир от смертельного вируса, а теперь его уничтожает Багрянец."
-	Crimson2: "{Crimson}В Багрянец бродит огромное красное чудовище. Если вы дорожите своей жизнью, держитесь от него подальше."
-	Corruption1: "{Corruption}Отлично, я спас мир от смертельного вируса, а теперь его уничтожает Порча."
-	Corruption2: "{Corruption}Вы видели того большого фиолетового кота возле Порча? Поверьте, если нет, то вам следует оставить его в покое."
-	BothWorldEvils1: "{BothWorldEvils1}Отлично, я спас мир от смертельного вируса, а теперь его уничтожает Порча и Багрянец."
-	Thunder1: "{Thunder}Погода идеально подходит для такого сумасшедшего учёного, как я!"
-	Thunder2: "{Thunder}Каковы шансы? Молния только что ударила в здание «Гром Наука»."
-	Windy1: "{Windy}Кто оставил окно открытым? Теперь все мои записи разбросаны по полу!"
-	PlayerHasGoldenShower: "{PlayerHasGoldenShower}Пожалуйста, не открывайте здесь свою книгу 'Золотой душ'."
-	// PlayerHasFartGun: "{PlayerHasFartGun}Dear god, is that Doctor N's fart gun? Don't you dare use that thing around me."
-	PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}{PuroPresent}Почему ты в свадебном платье? Ты собираешься выйти замуж за своего приятеля, черного желейного волка?"
-	PlayerHasPurrpurr: "{PlayerHasPurrpurr} Что? Ты подружился с этим гигантским котом? Ладно, должен признать, это впечатляет."
-	Valentine1: "{Valentine}Любовь похожа на химию. Она приводит к неожиданным результатам, и чувства могут стать очень теплыми."
-	Valentine2: "{Valentine}Что? Только не говори, что ты хотел пригласить меня на свидание в День святого Валентина. У меня есть дела поважнее."
-	Oktoberfest1: "{Oktoberfest}Я собираюсь... *ик* ...принять сегодня отличные решения."
-	Oktoberfest2: "{Oktoberfest}Давай, испытуемый. Устроим немного пьяной науки!"
-	Oktoberfest3: "{Oktoberfest}Яд определяется только дозой, так что я могу выпить ещё пива!"
-	Oktoberfest4: "{Oktoberfest}В худшем случае мне придётся повторить этот эксперимент заново."
-	# Spooky Scary Skeletons
-	Halloween1: "{Halloween}Жуткие и страшные ученые будут преследовать вас во снах!"
-	Halloween2: "{Halloween}Я — чудовище под твоей кроватью. Мои зубы острые, а глаза светятся красным."
-	Halloween3: "{Halloween}Если вдохнуть пары из этой колбы, вы будете выглядеть страшнее, чем в любом костюме на Хэллоуин."
-	Halloween4: "{Halloween}Чтобы стать успешным врачом, как я, нужно обладать... мозги! мозги!"
-	Xmas1: "{Xmas}Список желаний для Санты? Нет, я в него не верю. Я верю в науку."
-	Xmas2: "{Xmas}Что вы думаете об этой химической смеси? Разве она не прекрасна? Ее цвета даже ярче, чем у рождественской елки!"
-	Xmas3: "{Xmas}С Рождеством!"
-	Xmas4: "{Xmas}Если бы у меня вместо носа была морковка, меня бы приняли за снеговика."
+	Normal: {
+		Normal1: Как раз вовремя. Мне как раз нужен был доброволец для следующего эксперимента.
+		Normal2: Здравствуйте, испытуемый. Не могли бы вы подержать это для меня? Сейчас мне довольно сложно сделать это самой, так как у меня большие пушистые лапы.
+		Normal3: Знаете, всех этих слизистых монстров всё равно бы удалось удержать под контролем, если бы эти тупые бунтовщики не ворвались в лабораторию.
+		Normal4: Теперь, когда мне больше не нужно работать над лекарством от вируса, я могу сосредоточиться на создании самого милого слизистого чудовища!
+		Normal5: "{PuroPresent}Эта чёрная слизь... уникальна. Я никогда не видел, чтобы кто-то из его вида так любил людей."
+		Normal6: Думали, Белый хвост был плохим? Подождите, пока не увидите, частью какого монстра он когда-то был.
+		Normal7: Успокойтесь! Если этот эксперимент провалится, снесёт только половину здания.
+		Normal8: Вы, возможно, стали сильнее, но и слизистые твари тоже. Так что в итоге... ничего не изменилось.
+		Normal9: Хотите узнать кое-что интересное? А вы знали, что в моей оригинальной игре нет спрайтов, где я смотрю в стороны?
+		Normal10: Приятно видеть, что вы не единственный человек, переживший «бледный вирус».
+		Normal11: Из-за огромного разнообразия слизистых существ стало сложно дать им всем названия. Поэтому мы придумали очень научные названия, такие как «Собака-кальмар» гибрид кальмара и собаки, или «фиолетомурлыка» фиолетовый мурлыкающий кот.
+		Normal12: А вы знали, что раньше эти лаборатории арендовала компания, занимающаяся робототехникой? Именно они разработали эти удобные роботы-подметальщики.
+		Normal13: Возможно, я и внес свой вклад в создание многих из этих слизистых монстров, но я мало что могу над ними контролировать. Вероятно, потому что у меня нет докторской степени по поведению животных.
+		Crimson1: "{Crimson}Отлично, я спас мир от смертельного вируса, а теперь его уничтожает Багрянец."
+		Crimson2: "{Crimson}В Багрянец бродит огромное красное чудовище. Если вы дорожите своей жизнью, держитесь от него подальше."
+		Corruption1: "{Corruption}Отлично, я спас мир от смертельного вируса, а теперь его уничтожает Порча."
+		Corruption2: "{Corruption}Вы видели того большого фиолетового кота возле Порча? Поверьте, если нет, то вам следует оставить его в покое."
+		BothWorldEvils1: "{BothWorldEvils1}Отлично, я спас мир от смертельного вируса, а теперь его уничтожает Порча и Багрянец."
+		PlayerHasGoldenShower: "{PlayerHasGoldenShower}Пожалуйста, не открывайте здесь свою книгу 'Золотой душ'."
+		// PlayerHasFartGun: "{PlayerHasFartGun}Dear god, is that Doctor N's fart gun? Don't you dare use that thing around me."
+		PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}{PuroPresent}Почему ты в свадебном платье? Ты собираешься выйти замуж за своего приятеля, черного желейного волка?"
+		PlayerHasPurrpurr: "{PlayerHasPurrpurr} Что? Ты подружился с этим гигантским котом? Ладно, должен признать, это впечатляет."
+	}
+
+	NPCs: {
+		NPCAngler: "{NameAngler} постоянно на улице ловит рыбу, а я постоянно в лаборатории жду результатов."
+		NPCNurse: Хорошо, что {NameNurse} здесь, потому что у меня заканчивались шприцы.
+		NPCZoologist: Интересно, что случилось с {NameZoologist}? Она преобразилась лишь частично?
+		NPCAncientsAwakenedAnubis: "{PuroPresent}{NameAncientsAwakenedAnubis}, быть может, и бог мёртвых, но от его крупного, мускулистого тела Пуро чувствует себя по-настоящему живым."
+	}
+
+	Weather: {
+		Thunder1: "{Thunder}Погода идеально подходит для такого сумасшедшего учёного, как я!"
+		Thunder2: "{Thunder}Каковы шансы? Молния только что ударила в здание «Гром Наука»."
+		Windy1: "{Windy}Кто оставил окно открытым? Теперь все мои записи разбросаны по полу!"
+	}
+
+	Valentine: {
+		Valentine1: "{Valentine}Любовь похожа на химию. Она приводит к неожиданным результатам, и чувства могут стать очень теплыми."
+		Valentine2: "{Valentine}Что? Только не говори, что ты хотел пригласить меня на свидание в День святого Валентина. У меня есть дела поважнее."
+	}
+
+	Oktoberfest: {
+		Oktoberfest1: "{Oktoberfest}Я собираюсь... *ик* ...принять сегодня отличные решения."
+		Oktoberfest2: "{Oktoberfest}Давай, испытуемый. Устроим немного пьяной науки!"
+		Oktoberfest3: "{Oktoberfest}Яд определяется только дозой, так что я могу выпить ещё пива!"
+		Oktoberfest4: "{Oktoberfest}В худшем случае мне придётся повторить этот эксперимент заново."
+	}
+
+	Halloween: {
+		# Spooky Scary Skeletons
+		Halloween1: "{Halloween}Жуткие и страшные ученые будут преследовать вас во снах!"
+		Halloween2: "{Halloween}Я — чудовище под твоей кроватью. Мои зубы острые, а глаза светятся красным."
+		Halloween3: "{Halloween}Если вдохнуть пары из этой колбы, вы будете выглядеть страшнее, чем в любом костюме на Хэллоуин."
+		Halloween4: "{Halloween}Чтобы стать успешным врачом, как я, нужно обладать... мозги! мозги!"
+	}
+
+	Xmas: {
+		Xmas1: "{Xmas}Список желаний для Санты? Нет, я в него не верю. Я верю в науку."
+		Xmas2: "{Xmas}Что вы думаете об этой химической смеси? Разве она не прекрасна? Ее цвета даже ярче, чем у рождественской елки!"
+		Xmas3: "{Xmas}С Рождеством!"
+		Xmas4: "{Xmas}Если бы у меня вместо носа была морковка, меня бы приняли за снеговика."
+	}
 
 	BloodMoon: {
 		BloodMoon1: Иди сюда, подопытный! Мне нужно провести над тобой несколько тестов!
@@ -274,56 +296,17 @@ DrK: {
 		WallSkeleton: "{NearPaintingWallSkeleton}Тот парень на стене? Да, он был одним из моих предыдущих подопытных."
 		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}С какой стати у тебя на стене висит картина с изображением соблазнительно выглядящего тигра?"
 	}
-
-	// TDateMod.Normal1: "{TDateMod}If you want to go on a date with me, I will warm you up like one of my beakers."
-
-	ModRedemption: {
-		Lab1: "{ModRedemption}Если вы считаете лаборатории «Thunder Science» опасными местами, то подождите — вот увидите подземный исследовательский комплекс «TeoChrome»."
-		Lab2: "{ModRedemption}Хочешь сказать, что все в «TeoChrome» заразились вирусом «ксеномит» и превратились в зомби? Это звучит даже хуже того, что случилось с нами в «Thunder Science» — ведь те слизнеподобные твари хотя бы милые."
-	}
-
-	PuroCompanionMod: {
-		DrKPresent: "{PuroCompanionDrKPresent}Я не знал, что у меня есть брат-близнец."
-		// PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
-	}
-
-	ModLoonaNPC: {
-		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}Вижу, ты повесил очень интересную картину с Луной. Это то, что ты хочешь, чтобы она с тобой сделала?"
-		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}Две Луны? Значит, ты искал двойную порцию веселья?"
-	}
-
-	ModTerraGuardian: {
-		// PlayerHasTerraGuardian: TODO
-		PlayerPartyBigFurries: "{PlayerPartyBigFurries}Тебе правда нравятся гигантские Фурры, да?"
-		PlayerPartyBigFurryMen: "{PlayerPartyBigFurryMen}Тебе правда нравятся гигантские Фурры-самцы, да?"
-		PlayerPartyBigFurryWomen: "{PlayerPartyBigFurryWomen}Тебе правда нравятся гигантские Фурры-самки, да?"
-		PlayerPartySmallFurries: "{PlayerPartySmallFurries}Тебе правда нравятся Фурры, да?"
-		PlayerPartySmallFurryMen: "{PlayerPartySmallFurryMen}Тебе правда нравятся Фурры-самцы, да?"
-		PlayerPartySmallFurryWomen: "{PlayerPartySmallFurryWomen}Тебе правда нравятся Фурры-самки, да?"
-		// PlayerPartyAllShrunkenFurries: "{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
-		# Macro
-		MacroFurryManPresent: "{MacroFurryManPresent}Тебе стоит быть осторожнее рядом с {MacroTerraGuardianName}, чтобы он на тебя не наступил."
-		MacroFurryWomanPresent: "{MacroFurryWomanPresent}Тебе стоит быть осторожнее рядом с {MacroTerraGuardianName}, чтобы она на тебя не наступила."
-		# Guardians
-		Alex: Держите этого пса {TerraGuardianAlexName} подальше отсюда! В прошлый раз мне пришлось потратить целые часы, чтобы оттереть из комнаты следы его грязных лап!
-		// Alexander: TODO
-		Blue: "{TerraGuardianBlueName} спросила, не могла бы я приготовить лосьон для её шерсти. В принципе, могла бы, но для такого крупного существа потребовалось бы гораздо больше ингредиентов."
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
-		Rococo: Очень надеюсь, что {TerraGuardianRococoName} не будет кататься туда-сюда, как другие еноты. Если он во что-нибудь врежется, ущерб будет колоссальным.
-		Scaleforth: Я рад, что {TerraGuardianScaleforthName} переехал сюда. Он очень полезный помощник — может даже подогреть мои химические стаканы.
-	}
 }
 
 Prototype: {
-	Emotion1: Бип :)
-	Emotion2: ... :o
-	Emotion3: Буп :3
-	Emotion4: Вжжж :D
-	Emotion5: Бззз :p
-	Emotion6: Жжжж >:D
+	Normal: {
+		Normal1: Бип :)
+		Normal2: "{EmotionShocked}... :o"
+		Normal3: Буп :3
+		Normal4: Вжжж :D
+		Normal5: Бззз :p
+		Normal6: "{EmotionNaughty}Жжжж >:D"
+	}
 
 	Injured: {
 		Injured1: Дрррр :S
@@ -347,11 +330,6 @@ Prototype: {
 		Waldo: "{NearPaintingWaldo}Уолли... найден :D"
 		WallSkeleton: "{NearPaintingWallSkeleton}Жуткий скелет :o"
 		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}Синий тигр :3"
-	}
-
-	ModLoonaNPC: {
-		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}Большой Луна :3"
-		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}Два Луна :3"
 	}
 }
 

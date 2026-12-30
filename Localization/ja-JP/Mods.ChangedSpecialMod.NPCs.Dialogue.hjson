@@ -1,97 +1,135 @@
 # This is very hacky, we add conditions as parameters and fill them with nothing. If not all parameters are filled then it won't be chosen
 Puro: {
-	# NPCs
-	NPCAngler: "{NameAngler}は本当に無鉄砲だ。昨日も釣りをしていた際、イカ犬に水の中へ引きずり込まれそうになったんだ。"
-	// NPCArmsDealer: TODO
-	// NPCClothier: TODO
-	// NPCCyborg: TODO
-	// NPCDemolitionist: TODO
-	NPCDryad: "{NameDryad}はオレンジの木の育て方を知っているのだろうか。"
-	// NPCDyeTrader: TODO
-	// NPCGoblinTinkerer: TODO
-	// NPCGolfer: TODO
-	NPCGuide: "{NameGuide}なら、オレンジを使って、飲み物や料理以外に何が作れるか教えてくれると思いますか？"
-	// NPCMechanic: TODO
-	NPCMerchant: "{NameMerchant}がオレンジジュースを売ってさえいれば、彼は大金持ちになれるだろうに！"
-	NPCNurse: "{NameNurse}は、1日に果物を2つ食べるのが健康に良いと言っていた。私は彼女に、自分は1日にオレンジを10個も食べていると伝えた！"
-	// NPCOldMan: TODO
-	NPCPainter: "{NamePainter}に頼んで、部屋をオレンジ色に塗ってもらおうかな？それとも、オレンジの柄の壁紙を貼ってもらおうかな？"
-	// NPCPartyGirl: TODO
-	NPCPirate: "{NamePirate}はどうしてしきりに私のことを「黒ひげ」と呼ぶんだろう？私にはひげなんてないのに。"
-	// NPCPrincess: TODO
-	// NPCSantaClaus: TODO
-	// NPCSkeletonMerchant: TODO
-	// NPCSteampunker: TODO
-	// NPCStylist: TODO
-	NPCTavernKeep: "{NameTavernKeep}に、オレンジを使ったドリンクや料理でメニューを広げてみたらどう？と提案したの！シトラスサラダやオレンジのパウンドケーキ、オレンジジュース……それにミモザだってあるし！あぁ、ミモザ……たまらないわね。"
-	NPCTaxCollector: "{PlayerRace}、「税金」って何？{NameTaxCollector}がすごく不機嫌そうに、それを払うべきだと言ってきたんだ。"
-	// NPCTravellingMerchant: TODO
-	// NPCTruffle: TODO
-	// NPCWitchDoctor: TODO
-	NPCWizard: なぜ{NameWizard}は、私に彼が持っている本を読ませてくれないんだろう。私のやわらかい肉球で本を傷つけたりなんて、しないはずなのに。
-	NPCZoologist: "{NameZoologist}は大きな耳とフワフワの尻尾があって、すごく可愛いね。でも、君ほど可愛くはないかな……へへへ。"
-	NPCAncientsAwakenedAnubis: "{NameAncientsAwakenedAnubis} はすごく大きくて強い！僕も彼みたいになりたいな！"
-	NPCCoraliteCrystalRobot: "{NameCoraliteCrystalRobot}は「マジック」についてあれこれ教えてくれたけれど、私が知りたかったのは、それを使ってオレンジを作り出せるかどうかということだけだった。"
-	NPCThoriumCobbler: "{NameThoriumCobbler}は靴をたくさん持っているけれど、どれも僕の足には小さすぎるんだ。"
-	NPCStarsModPackFarmer: "{NameStarsModPackFarmer}のおかげで、オレンジをさらにたくさん育てられるようになったよ！"
-	Book1: 私は本を​​、オレンジを評価するのと同じ基準で判断する。最後のページまで、あるいは最後の一片まで、どれだけ満足させてくれるか、という基準で。
-	Book2: やあ、{PlayerRace}！僕の本、見なかった？
-	Book3: 一番大きな本のタワーを作るのを手伝ってくれる？
-	Book4: "{PlayerRace}！見てよ、今すごくいい本を見つけたんだ！"
-	Book5: いつか、{NamePlayer}の驚くべき冒険についての本を書くつもりだ。
-	Book6: 昨日、とても美味しそうなレシピがたくさん載っている料理本を見つけたんだ。ねえ{PlayerRace}、一緒に何か焼いてみない？
-	Book7: 私はネバネバのグラブガララブ。本が大好きだよ。
-	Orange1: 好きな色は何ですか？私はオレンジ色が好きです。
-	Orange2: ん〜……（もぐもぐ）……オレンジ……（もぐもぐ）……おや、やあ、人間さん。
-	Orange3: 特に「一番のお気に入り」の子供がいるわけではないけれど、もしいるとしたら、このオレンジがそうだろう。
-	Orange4: 昨夜、オレンジでいっぱいのボールプールの中にいる夢を見た。
-	Orange5: 私を喜ばせたいのなら、完璧に熟したオレンジを渡してくれればいい。
-	Orange6: 私はオレンジについて何でも知っています。つまり、柑橘類の専門家と言えるでしょう！
-	Orange7: この3日間、オレンジをテレポートさせることしかしていない。
-	# TF2
-	Crimson1: "{Crimson}クリムゾンにある木の中には、ブラッドオレンジを実らせるものがあるって知ってた？一つ手に入れてきてくれないかな？"
-	Crimson2: "{Crimson}クリムゾン付近の研究所の周辺には気をつけてくれ。そこで、巨大で屈強なトラを見かけたんだ。"
-	Corruption1: "{Corruption}「汚染」の近くにある研究所の周辺には気をつけて。そこで、巨大な紫色の猫を見かけたんだ。"
-	Changed1: 研究室にある私の絵は見てくれましたか？あなたを描いてみましょうか？
-	Changed2: "{DownedBehemoth}ベヒモスと同じくらい大きくなりたいんだ。そうすれば、君を人形みたいに前足で抱えて、ずっと守ってあげられるから。"
-	Normal1: 自分を守るための装備なんていらない。俺には大きな爪と肉球、それに大きな口があるからな！
-	Normal2: こんにちは！私のお気に入りの{PlayerRace}さん、今日はどんな感じ？
-	TransfurCub: "{TransfurCub}こんにちは、子犬ちゃん。とっても小さくて可愛いね！抱っこしてもいいかな？"
-	Rain1: "{Rain}雨で体が冷えて温まりたいなら、私のふわふわの毛にうずもれてみて！"
-	Rain2: "{Rain}体を振って毛を乾かしたら、いつもよりさらにモフモフになっちゃった！"
-	Thunder1: "{Thunder}私は雷を怖がらない。体全体がゴムでできているから、たとえ雷に打たれたとしても、全く平気だよ！"
-	Thunder2: "{Thunder}あれほど明るい閃光が次々と走るおかげで、本を読むのにランプはほとんど必要ない。"
-	Windy1: "{Windy}{PlayerRace}、私と一緒に凧揚げをしないか？"
-	Windy2: "{Windy}今日は風がすごく強くて、毛並みがめちゃくちゃになっちゃった。"
-	Windy3: "{Windy}翼があったらいいのに。そうすれば空を飛んで、あなたをどこへでも連れて行ってあげられるのに。"
-	PlayerHasOrange: "{PlayerHasOrange}（クンクン）ねえ{PlayerRace}さん、ジューシーなオレンジを持ってるの？一つもらってもいい？"
-	PlayerHasBook: "{PlayerHasBook}{PlayerRace}、そこに持っているのは本か？一緒に読んでみないか？"
-	PlayerHasBookOfSkulls: "{PlayerHasBookOfSkulls}なんだあれは？『骸骨の書』……？へえ、表紙が俺の仮面に少し似てるな。"
-	PlayerHasWaterBolt: "{PlayerHasWaterBolt}それ、何？水を噴き出す魔法の本？私が読もうとしたときに、そんなことにならないといいんだけど。"
-	PlayerHasGoldenShower: "{PlayerHasGoldenShower}おっ、また本を持ってきてくれたの？……あれ、なんで『ゴールデン・シャワー』なんてタイトルなの？"
-	PlayerIsWearingBalloon: "{PlayerIsWearingBalloon}わあ、キラキラした風船だ！持たせてもらってもいい？"
-	PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}ずいぶん豪華な服だね、{PlayerRace}さん。なんだか可愛らしく見えるよ、へへへ。"
-	PlayerHasPurrpurr: "{PlayerHasPurrpurr}うわっ、{PlayerRace}！あの猫は誰？すごく大きいね！"
-	Valentine1: "{Valentine}どう思う、{PlayerRace}？このバレンタインのヘアピン、私に似合ってて可愛いかな？"
-	Valentine2: "{Valentine}花束もいいけれど、私の心を射止めたいのなら、小冊子を持ってきてちょうだい！"
-	Easter1: "{Easter}What is easter about {PlayerRace}? What? It is about looking for eggs? How egg-citing!"
+	Normal: {
+		Crimson1: "{Crimson}クリムゾンにある木の中には、ブラッドオレンジを実らせるものがあるって知ってた？一つ手に入れてきてくれないかな？"
+		Crimson2: "{Crimson}クリムゾン付近の研究所の周辺には気をつけてくれ。そこで、巨大で屈強なトラを見かけたんだ。"
+		Corruption1: "{Corruption}「汚染」の近くにある研究所の周辺には気をつけて。そこで、巨大な紫色の猫を見かけたんだ。"
+		Changed1: 研究室にある私の絵は見てくれましたか？あなたを描いてみましょうか？
+		Changed2: "{DownedBehemoth}ベヒモスと同じくらい大きくなりたいんだ。そうすれば、君を人形みたいに前足で抱えて、ずっと守ってあげられるから。"
+		Normal1: 自分を守るための装備なんていらない。俺には大きな爪と肉球、それに大きな口があるからな！
+		Normal2: こんにちは！私のお気に入りの{PlayerRace}さん、今日はどんな感じ？
+		TransfurCub: "{TransfurCub}こんにちは、子犬ちゃん。とっても小さくて可愛いね！抱っこしてもいいかな？"
+		PlayerHasOrange: "{PlayerHasOrange}（クンクン）ねえ{PlayerRace}さん、ジューシーなオレンジを持ってるの？一つもらってもいい？"
+		PlayerHasBook: "{PlayerHasBook}{PlayerRace}、そこに持っているのは本か？一緒に読んでみないか？"
+		PlayerHasBookOfSkulls: "{PlayerHasBookOfSkulls}なんだあれは？『骸骨の書』……？へえ、表紙が俺の仮面に少し似てるな。"
+		PlayerHasWaterBolt: "{PlayerHasWaterBolt}それ、何？水を噴き出す魔法の本？私が読もうとしたときに、そんなことにならないといいんだけど。"
+		PlayerHasGoldenShower: "{PlayerHasGoldenShower}おっ、また本を持ってきてくれたの？……あれ、なんで『ゴールデン・シャワー』なんてタイトルなの？"
+		PlayerIsWearingBalloon: "{PlayerIsWearingBalloon}わあ、キラキラした風船だ！持たせてもらってもいい？"
+		PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}ずいぶん豪華な服だね、{PlayerRace}さん。なんだか可愛らしく見えるよ、へへへ。"
+		PlayerHasPurrpurr: "{PlayerHasPurrpurr}うわっ、{PlayerRace}！あの猫は誰？すごく大きいね！"
+		// Fiesta1: "{Siesta1}Hola, you seem to have caught me... mid suavemente."
+	}
+
+	NPCs: {
+		NPCAngler: "{NameAngler}は本当に無鉄砲だ。昨日も釣りをしていた際、イカ犬に水の中へ引きずり込まれそうになったんだ。"
+		// NPCArmsDealer: TODO
+		// NPCClothier: TODO
+		// NPCCyborg: TODO
+		// NPCDemolitionist: TODO
+		NPCDryad: "{NameDryad}はオレンジの木の育て方を知っているのだろうか。"
+		// NPCDyeTrader: TODO
+		// NPCGoblinTinkerer: TODO
+		// NPCGolfer: TODO
+		NPCGuide: "{NameGuide}なら、オレンジを使って、飲み物や料理以外に何が作れるか教えてくれると思いますか？"
+		// NPCMechanic: TODO
+		NPCMerchant: "{NameMerchant}がオレンジジュースを売ってさえいれば、彼は大金持ちになれるだろうに！"
+		NPCNurse: "{NameNurse}は、1日に果物を2つ食べるのが健康に良いと言っていた。私は彼女に、自分は1日にオレンジを10個も食べていると伝えた！"
+		// NPCOldMan: TODO
+		NPCPainter: "{NamePainter}に頼んで、部屋をオレンジ色に塗ってもらおうかな？それとも、オレンジの柄の壁紙を貼ってもらおうかな？"
+		// NPCPartyGirl: TODO
+		NPCPirate: "{NamePirate}はどうしてしきりに私のことを「黒ひげ」と呼ぶんだろう？私にはひげなんてないのに。"
+		// NPCPrincess: TODO
+		// NPCSantaClaus: TODO
+		// NPCSkeletonMerchant: TODO
+		// NPCSteampunker: TODO
+		// NPCStylist: TODO
+		NPCTavernKeep: "{NameTavernKeep}に、オレンジを使ったドリンクや料理でメニューを広げてみたらどう？と提案したの！シトラスサラダやオレンジのパウンドケーキ、オレンジジュース……それにミモザだってあるし！あぁ、ミモザ……たまらないわね。"
+		NPCTaxCollector: "{PlayerRace}、「税金」って何？{NameTaxCollector}がすごく不機嫌そうに、それを払うべきだと言ってきたんだ。"
+		// NPCTravellingMerchant: TODO
+		// NPCTruffle: TODO
+		// NPCWitchDoctor: TODO
+		NPCWizard: なぜ{NameWizard}は、私に彼が持っている本を読ませてくれないんだろう。私のやわらかい肉球で本を傷つけたりなんて、しないはずなのに。
+		NPCZoologist: "{NameZoologist}は大きな耳とフワフワの尻尾があって、すごく可愛いね。でも、君ほど可愛くはないかな……へへへ。"
+		NPCAncientsAwakenedAnubis: "{NameAncientsAwakenedAnubis} はすごく大きくて強い！僕も彼みたいになりたいな！"
+		NPCCoraliteCrystalRobot: "{NameCoraliteCrystalRobot}は「マジック」についてあれこれ教えてくれたけれど、私が知りたかったのは、それを使ってオレンジを作り出せるかどうかということだけだった。"
+		NPCThoriumCobbler: "{NameThoriumCobbler}は靴をたくさん持っているけれど、どれも僕の足には小さすぎるんだ。"
+		NPCStarsModPackFarmer: "{NameStarsModPackFarmer}のおかげで、オレンジをさらにたくさん育てられるようになったよ！"
+	}
+
+	Weather: {
+		Rain1: "{Rain}雨で体が冷えて温まりたいなら、私のふわふわの毛にうずもれてみて！"
+		Rain2: "{Rain}体を振って毛を乾かしたら、いつもよりさらにモフモフになっちゃった！"
+		Thunder1: "{Thunder}私は雷を怖がらない。体全体がゴムでできているから、たとえ雷に打たれたとしても、全く平気だよ！"
+		Thunder2: "{Thunder}あれほど明るい閃光が次々と走るおかげで、本を読むのにランプはほとんど必要ない。"
+		Windy1: "{Windy}{PlayerRace}、私と一緒に凧揚げをしないか？"
+		Windy2: "{Windy}今日は風がすごく強くて、毛並みがめちゃくちゃになっちゃった。"
+		Windy3: "{Windy}翼があったらいいのに。そうすれば空を飛んで、あなたをどこへでも連れて行ってあげられるのに。"
+	}
+
+	Books: {
+		Book1: 私は本を​​、オレンジを評価するのと同じ基準で判断する。最後のページまで、あるいは最後の一片まで、どれだけ満足させてくれるか、という基準で。
+		Book2: やあ、{PlayerRace}！僕の本、見なかった？
+		Book3: 一番大きな本のタワーを作るのを手伝ってくれる？
+		Book4: "{PlayerRace}！見てよ、今すごくいい本を見つけたんだ！"
+		Book5: いつか、{NamePlayer}の驚くべき冒険についての本を書くつもりだ。
+		Book6: 昨日、とても美味しそうなレシピがたくさん載っている料理本を見つけたんだ。ねえ{PlayerRace}、一緒に何か焼いてみない？
+		Book7: 私はネバネバのグラブガララブ。本が大好きだよ。
+	}
+
+	Oranges: {
+		Orange1: 好きな色は何ですか？私はオレンジ色が好きです。
+		Orange2: ん〜……（もぐもぐ）……オレンジ……（もぐもぐ）……おや、やあ、人間さん。
+		Orange3: 特に「一番のお気に入り」の子供がいるわけではないけれど、もしいるとしたら、このオレンジがそうだろう。
+		Orange4: 昨夜、オレンジでいっぱいのボールプールの中にいる夢を見た。
+		Orange5: 私を喜ばせたいのなら、完璧に熟したオレンジを渡してくれればいい。
+		Orange6: 私はオレンジについて何でも知っています。つまり、柑橘類の専門家と言えるでしょう！
+		Orange7: この3日間、オレンジをテレポートさせることしかしていない。
+	}
+
+	NearPainting: {
+		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}うーん、今すごくピザが食べたい。"
+		HangingSkeleton: "{NearPaintingHangingSkeleton}壁にいるのは誰？ただそこにぶら下がっているだけなのかな？"
+		GuidePicasso: "{NearPaintingGuidePicasso}あれ、{NameGuide}の絵？へへへ、すごく間抜けな顔してる。"
+		Sunflowers: "{NearPaintingSunflowers}素敵な絵ですね。ひまわりは好きです。"
+		TheCursedMan: "{NearPaintingTheCursedMan}{PlayerRace}、 あの絵に描かれている男性は誰ですか？サンタクロースでしょうか？"
+		Waldo: "{NearPaintingWaldo}{PlayerRace}！ ウォーリーを見つけた！ここにいるよ！"
+		WallSkeleton: "{NearPaintingWallSkeleton}壁にいるのは誰？ただそこにぶら下がっているだけなのかな？"
+		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}{PlayerRace}、 あのトラは、なぜあんなふうに私を見ているのだろう？"
+	}
+
+	Valentine: {
+		Valentine1: "{Valentine}どう思う、{PlayerRace}？このバレンタインのヘアピン、私に似合ってて可愛いかな？"
+		Valentine2: "{Valentine}花束もいいけれど、私の心を射止めたいのなら、小冊子を持ってきてちょうだい！"
+	}
+
 	# Easter is not implemented yet
-	Easter2: "{Easter}I am going to pick up a brush and paint my oranges like how you would paint your easter eggs!"
-	Oktoberfest1: "{Oktoberfest}ビールをたっぷり楽しむ季節がやってきました！乾杯！"
-	Oktoberfest2: "{Oktoberfest}{PlayerRace}さん……ビールのせいかな？ それとも、元からこんなに綺麗だったっけ？"
-	Oktoberfest3: "{Oktoberfest}美味しい。このビールは最高だ。"
-	Oktoberfest4: "{Oktoberfest}大丈夫。もう一杯ビールをちょうだい。"
-	Halloween1: "{Halloween}私は1000個のオレンジを召喚するつもりだ。"
-	Halloween2: "{Halloween}うおおお！俺はブーロだ！"
-	Halloween3: "{Halloween}わっ！へへっ、びっくりした？"
-	Halloween4: "{Halloween}グルルル！俺様は邪悪な魔法使いウルフだ。お前をジューシーなオレンジに変えて、丸呑みにしてやる！"
-	Halloween5: "{Halloween}みんなを怖がらせて、お菓子を奪っちゃうぞ！"
-	Xmas1: "{Xmas}ホッホッホ！やあ、{PlayerRace}。"
-	Xmas2: "{Xmas}サンタクロースに何をお願いしようかな？本をもっと？それとも、オレンジをもっと？"
-	Xmas3: "{Xmas}ジングルベル、ジングルベル、鐘の音が響き渡る。"
-	Xmas4: "{Xmas}オレンジの木をクリスマスオーナメントで飾るのを手伝ってくれませんか？"
-	Xmas5: "{Xmas}雪だるまを作りたい？"
-	Fiesta1: "{Siesta1}Hola, you seem to have caught me... mid suavemente."
+	Easter: {
+		// Easter1: "{Easter}What is easter about {PlayerRace}? What? It is about looking for eggs? How egg-citing!"
+		// Easter2: "{Easter}I am going to pick up a brush and paint my oranges like how you would paint your easter eggs!"
+	}
+
+	Oktoberfest: {
+		Oktoberfest1: "{Oktoberfest}ビールをたっぷり楽しむ季節がやってきました！乾杯！"
+		Oktoberfest2: "{Oktoberfest}{PlayerRace}さん……ビールのせいかな？ それとも、元からこんなに綺麗だったっけ？"
+		Oktoberfest3: "{Oktoberfest}美味しい。このビールは最高だ。"
+		Oktoberfest4: "{Oktoberfest}大丈夫。もう一杯ビールをちょうだい。"
+	}
+
+	Halloween: {
+		Halloween1: "{Halloween}私は1000個のオレンジを召喚するつもりだ。"
+		Halloween2: "{Halloween}うおおお！俺はブーロだ！"
+		Halloween3: "{Halloween}わっ！へへっ、びっくりした？"
+		Halloween4: "{Halloween}グルルル！俺様は邪悪な魔法使いウルフだ。お前をジューシーなオレンジに変えて、丸呑みにしてやる！"
+		Halloween5: "{Halloween}みんなを怖がらせて、お菓子を奪っちゃうぞ！"
+	}
+
+	Xmas: {
+		Xmas1: "{Xmas}ホッホッホ！やあ、{PlayerRace}。"
+		Xmas2: "{Xmas}サンタクロースに何をお願いしようかな？本をもっと？それとも、オレンジをもっと？"
+		Xmas3: "{Xmas}ジングルベル、ジングルベル、鐘の音が響き渡る。"
+		Xmas4: "{Xmas}オレンジの木をクリスマスオーナメントで飾るのを手伝ってくれませんか？"
+		Xmas5: "{Xmas}雪だるまを作りたい？"
+	}
 
 	BloodMoon: {
 		BloodMoon1: 私に近づくな、{PlayerRace}。今日はどうも、いつもの自分という気がしないんだ。
@@ -137,42 +175,6 @@ Puro: {
 		Party12: ねえ、{PlayerRace}さん、一緒に踊らない？なんだか、とことん騒ぎたい気分なんだ！
 	}
 
-	NearPainting: {
-		CheesyPizzaPoster: "{NearPaintingCheesyPizzaPoster}うーん、今すごくピザが食べたい。"
-		HangingSkeleton: "{NearPaintingHangingSkeleton}壁にいるのは誰？ただそこにぶら下がっているだけなのかな？"
-		GuidePicasso: "{NearPaintingGuidePicasso}あれ、{NameGuide}の絵？へへへ、すごく間抜けな顔してる。"
-		Sunflowers: "{NearPaintingSunflowers}素敵な絵ですね。ひまわりは好きです。"
-		TheCursedMan: "{NearPaintingTheCursedMan}{PlayerRace}、 あの絵に描かれている男性は誰ですか？サンタクロースでしょうか？"
-		Waldo: "{NearPaintingWaldo}{PlayerRace}！ ウォーリーを見つけた！ここにいるよ！"
-		WallSkeleton: "{NearPaintingWallSkeleton}壁にいるのは誰？ただそこにぶら下がっているだけなのかな？"
-		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}{PlayerRace}、 あのトラは、なぜあんなふうに私を見ているのだろう？"
-	}
-
-	PuroCompanionMod: {
-		PlayerHasPuro: "{PuroCompanionModPlayerHasPuro}自分に双子の兄弟がいるとは知らなかった。"
-		PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}こんにちは {PlayerRace}、こんにちはルーナ。お二人とも素晴らしいです。"
-	}
-
-	ModLoonaNPC: {
-		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}{PlayerRace}、あの絵の中で、ルーナは何をしているの？"
-		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}ルーナに双子の妹がいるとは知らなかった。"
-	}
-
-	ModTerraGuardian: {
-		PlayerHasTerraGuardian: "{PlayerHasTerraGuardian}{PlayerRace}さん、私もテラ・ガーディアンになれるかな？あなたと一緒に冒険に出たいんだ！"
-		Alex: "{TerraGuardianAlexName}に棒を投げてやったのだが、あいつは木の幹をくわえて戻ってきた。"
-		// Alexander: TODO
-		Blue: "{TerraGuardianBlueName}と比べると、ウルフ・キングはとても小さく見える。いっそ「ウルフ・クイーン」と呼ぶべきかもしれない。"
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
-		Rococo: "{TerraGuardianRococoName}は遊びたがっていたのだけれど、転んだ拍子に私を押しつぶしてしまった。幸い、私の体は柔らかいから、すぐに元の形に戻れるんだ。"
-		Scaleforth: 寒かったので、{TerraGuardianScaleforthName}に火の息で温めてくれないかと頼んだ。すると、彼は危うく私の家を燃やしてしまうところだった。
-	}
-
-	// TDateMod.Normal1: "{TDateMod}Human, could you explain to me what 'dating' is?"
-
 	QuestBook: {
 		NoBook1: 本は持っていないようですが、あなたがここにいてくれて嬉しいです。
 		NoBook2: 本をなくしたのですか？手元に持っていないようですね。
@@ -184,50 +186,70 @@ Puro: {
 }
 
 DrK: {
-	NPCAngler: "{NameAngler} はいつも外で魚を捕まえているが、私はいつも研究室の中で、成果という獲物を追い求めている。"
-	NPCNurse: "{NameNurse}がここにいてくれてよかった。というのも、注射器が底をつきかけていたからだ。"
-	NPCZoologist: "{NameZoologist}はどうなってしまったんだろう。彼女は部分的にしか変身しなかったのだろうか？"
-	NPCAncientsAwakenedAnubis: "{PuroPresent}{NameAncientsAwakenedAnubis} は死者の神かもしれないけれど、その大きく筋肉質な体は、プーロに確かに「生きている」という実感をもたらしてくれる。"
-	Normal1: 絶妙なタイミングだ。ちょうど次の実験の被験者を探していたところなんだ。
-	Normal2: やあ、被験者さん。これ、ちょっと持っていてくれないかな？見ての通り、今は大きくて毛むくじゃらな前足になっちゃったから、自分で持つのがちょっと難しくてね。
-	Normal3: あの愚かな暴徒たちが研究所に乱入さえしなければ、スライムの怪物たちは今も封じ込められたままだったはずだ。
-	Normal4: もうウイルスの治療法に取り組まなくてよくなったから、最高に可愛いスライムの魔物を作ることに集中できるぞ！
-	Normal5: "{PuroPresent}あの黒いスライムは……独特だな。彼のような個体が、これほど人間を好む姿は見たことがない。"
-	Normal6: 「ホワイト・テイル」がひどい代物だと思ったか？彼がかつてその一部を成していた「怪物」の姿を見れば、考えが変わるはずだ。
-	Normal7: 落ち着け！もしこの実験が爆発し​​たとしても、吹き飛ぶのは建物の半分だけだ。
-	Normal8: 君は強くなったかもしれないが、スライムの魔物たちも同じように強くなった。つまり結局のところ……何も変わっていないということだ。
-	Normal9: 面白いことを教えましょうか？実は、私のオリジナルのゲームには、私が横を向いている画像が一つも存在しないんですよ。
-	Normal10: 「ペイル・ウイルス」を生き延びた人間が、あなた以外にもいたというのは喜ばしいことだ。
-	Normal11: スライム状の生き物が非常に多種多様になったため、それらすべてに名前を付けるのが難しくなってしまいました。そこで私たちは、「イカ」と「犬」が融合したものには「イカ犬」、紫色の体でゴロゴロと喉を鳴らす猫には「紫色の猫」といった、非常に「科学的」な名前を考案することにしたのです。
-	Normal12: かつて、それらの研究室がロボット企業に貸し出されていたことをご存じでしたか？その企業は、便利な掃除ロボットを開発していたんですよ。
-	Normal13: それらのスライムの獣たちを生み出すことには私も関わったかもしれないが、それらをうまく制御することはできていない。おそらく、私には動物行動学の博士号がないからだろう。
-	Crimson1: "{SingleWorldEvil}{Crimson}やれやれ、致命的なウイルスから世界を救ったというのに、今度は「クリムゾン」によって世界が破壊されようとしている。"
-	Crimson2: "{Crimson}クリムゾンには、巨大な赤い獣がうろついている。命が惜しいのなら、あいつには近づかないほうがいい。"
-	Corruption1: "{SingleWorldEvil}{Corruption}最高だ。致命的なウイルスから世界を救ったというのに、今度は「汚染」によって世界が破壊されようとしている。"
-	Corruption2: "{Corruption}「汚染」の近くにいる、あの大きな紫色の猫を見たことはあるか？……いや、見ていないのなら、そのまま見ないでおくことを強く勧めるよ。"
-	BothWorldEvils1: "{BothWorldEvils1}やれやれ、致命的なウイルスから世界を救ったというのに、今度は「不浄」と「真紅」の両方に破壊されつつあるとは。"
-	Thunder1: "{Thunder}私のようなマッドサイエンティストには、うってつけの天気だ！"
-	Thunder2: "{Thunder}なんとも象徴的だ。ちょうど「サンダー・サイエンス」の建物に雷が落ちた。."
-	Windy1: "{Windy}誰が窓を開けっ放しにしたの？おかげでメモが全部、床に散らばっちゃったじゃない！"
-	PlayerHasGoldenShower: "{PlayerHasGoldenShower}その『ゴールデン・シャワー』って本、この辺りで開くのはやめてくれないか。"
-	// PlayerHasFartGun: "{PlayerHasFartGun}Dear god, is that Doctor N's fart gun? Don't you dare use that thing around me."
-	PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}{PuroPresent}どうしてウェディングドレスを着ているの？もしかして、あの黒いゼリー状のオオカミの相棒と結婚するつもりなの？"
-	PlayerHasPurrpurr: "{PlayerHasPurrpurr}えっ？あの巨大な猫と仲良くなったの？いやあ、それはすごいね。"
-	Valentine1: "{Valentine}愛は化学のようなもの。予期せぬ結果をもたらすこともあれば、非常に熱くなることもある。"
-	Valentine2: "{Valentine}えっ？まさか、バレンタインデーのデートに誘おうとしたんじゃないでしょうね。私には、もっと大事な用​​事があるのよ。"
-	Oktoberfest1: "{Oktoberfest}今日は……ヒック……素晴らしい決断を下すつもりだ。"
-	Oktoberfest2: "{Oktoberfest}さあ、被験体さん。酔っ払い科学を始めようぜ！"
-	Oktoberfest3: "{Oktoberfest}毒になるかどうかは量次第。だから、もう一杯ビールを飲んでも大丈夫！"
-	Oktoberfest4: "{Oktoberfest}最悪の場合、この実験を最初からやり直さなければならない。"
-	# Spooky Scary Skeletons
-	Halloween1: "{Halloween}不気味で恐ろしい科学者たちが、あなたの夢の中に現れてつきまとうぞ！"
-	Halloween2: "{Halloween}私は、君のベッドの下にいる怪物だ。歯は鋭く、目は赤く光っている。"
-	Halloween3: "{Halloween}このビーカーから立ち上る煙を吸い込んだら、どんなハロウィーンの仮装よりも恐ろしい姿になってしまうだろう。"
-	Halloween4: "{Halloween}私のように成功した医師になるには……頭脳！頭脳が必要だ！"
-	Xmas1: "{Xmas}サンタさんへのほしいものリスト？いや、サンタなんて信じていないよ。僕は科学を信じているんだ。"
-	Xmas2: "{Xmas}この化学混合物について、どう思いますか？美しいと思いませんか？その色彩は、クリスマスツリーよりも鮮やかですよ！"
-	Xmas3: "{Xmas}メリークリスマス！"
-	Xmas4: "{Xmas}もし鼻がニンジンだったら、私は雪だるまに間違われるだろう。"
+	Normal: {
+		Normal1: 絶妙なタイミングだ。ちょうど次の実験の被験者を探していたところなんだ。
+		Normal2: やあ、被験者さん。これ、ちょっと持っていてくれないかな？見ての通り、今は大きくて毛むくじゃらな前足になっちゃったから、自分で持つのがちょっと難しくてね。
+		Normal3: あの愚かな暴徒たちが研究所に乱入さえしなければ、スライムの怪物たちは今も封じ込められたままだったはずだ。
+		Normal4: もうウイルスの治療法に取り組まなくてよくなったから、最高に可愛いスライムの魔物を作ることに集中できるぞ！
+		Normal5: "{PuroPresent}あの黒いスライムは……独特だな。彼のような個体が、これほど人間を好む姿は見たことがない。"
+		Normal6: 「ホワイト・テイル」がひどい代物だと思ったか？彼がかつてその一部を成していた「怪物」の姿を見れば、考えが変わるはずだ。
+		Normal7: 落ち着け！もしこの実験が爆発し​​たとしても、吹き飛ぶのは建物の半分だけだ。
+		Normal8: 君は強くなったかもしれないが、スライムの魔物たちも同じように強くなった。つまり結局のところ……何も変わっていないということだ。
+		Normal9: 面白いことを教えましょうか？実は、私のオリジナルのゲームには、私が横を向いている画像が一つも存在しないんですよ。
+		Normal10: 「ペイル・ウイルス」を生き延びた人間が、あなた以外にもいたというのは喜ばしいことだ。
+		Normal11: スライム状の生き物が非常に多種多様になったため、それらすべてに名前を付けるのが難しくなってしまいました。そこで私たちは、「イカ」と「犬」が融合したものには「イカ犬」、紫色の体でゴロゴロと喉を鳴らす猫には「紫色の猫」といった、非常に「科学的」な名前を考案することにしたのです。
+		Normal12: かつて、それらの研究室がロボット企業に貸し出されていたことをご存じでしたか？その企業は、便利な掃除ロボットを開発していたんですよ。
+		Normal13: それらのスライムの獣たちを生み出すことには私も関わったかもしれないが、それらをうまく制御することはできていない。おそらく、私には動物行動学の博士号がないからだろう。
+		Crimson1: "{SingleWorldEvil}{Crimson}やれやれ、致命的なウイルスから世界を救ったというのに、今度は「クリムゾン」によって世界が破壊されようとしている。"
+		Crimson2: "{Crimson}クリムゾンには、巨大な赤い獣がうろついている。命が惜しいのなら、あいつには近づかないほうがいい。"
+		Corruption1: "{SingleWorldEvil}{Corruption}最高だ。致命的なウイルスから世界を救ったというのに、今度は「汚染」によって世界が破壊されようとしている。"
+		Corruption2: "{Corruption}「汚染」の近くにいる、あの大きな紫色の猫を見たことはあるか？……いや、見ていないのなら、そのまま見ないでおくことを強く勧めるよ。"
+		BothWorldEvils1: "{BothWorldEvils1}やれやれ、致命的なウイルスから世界を救ったというのに、今度は「不浄」と「真紅」の両方に破壊されつつあるとは。"
+		PlayerHasGoldenShower: "{PlayerHasGoldenShower}その『ゴールデン・シャワー』って本、この辺りで開くのはやめてくれないか。"
+		// PlayerHasFartGun: "{PlayerHasFartGun}Dear god, is that Doctor N's fart gun? Don't you dare use that thing around me."
+		PlayerIsWearingWeddingDress: "{PlayerIsWearingWeddingDress}{PuroPresent}どうしてウェディングドレスを着ているの？もしかして、あの黒いゼリー状のオオカミの相棒と結婚するつもりなの？"
+		PlayerHasPurrpurr: "{PlayerHasPurrpurr}えっ？あの巨大な猫と仲良くなったの？いやあ、それはすごいね。"
+	}
+
+	NPCs: {
+		NPCAngler: "{NameAngler} はいつも外で魚を捕まえているが、私はいつも研究室の中で、成果という獲物を追い求めている。"
+		NPCNurse: "{NameNurse}がここにいてくれてよかった。というのも、注射器が底をつきかけていたからだ。"
+		NPCZoologist: "{NameZoologist}はどうなってしまったんだろう。彼女は部分的にしか変身しなかったのだろうか？"
+		NPCAncientsAwakenedAnubis: "{PuroPresent}{NameAncientsAwakenedAnubis} は死者の神かもしれないけれど、その大きく筋肉質な体は、プーロに確かに「生きている」という実感をもたらしてくれる。"
+	}
+
+	Weather: {
+		Thunder1: "{Thunder}私のようなマッドサイエンティストには、うってつけの天気だ！"
+		Thunder2: "{Thunder}なんとも象徴的だ。ちょうど「サンダー・サイエンス」の建物に雷が落ちた。."
+		Windy1: "{Windy}誰が窓を開けっ放しにしたの？おかげでメモが全部、床に散らばっちゃったじゃない！"
+	}
+
+	Valentine: {
+		Valentine1: "{Valentine}愛は化学のようなもの。予期せぬ結果をもたらすこともあれば、非常に熱くなることもある。"
+		Valentine2: "{Valentine}えっ？まさか、バレンタインデーのデートに誘おうとしたんじゃないでしょうね。私には、もっと大事な用​​事があるのよ。"
+	}
+
+	Oktoberfest: {
+		Oktoberfest1: "{Oktoberfest}今日は……ヒック……素晴らしい決断を下すつもりだ。"
+		Oktoberfest2: "{Oktoberfest}さあ、被験体さん。酔っ払い科学を始めようぜ！"
+		Oktoberfest3: "{Oktoberfest}毒になるかどうかは量次第。だから、もう一杯ビールを飲んでも大丈夫！"
+		Oktoberfest4: "{Oktoberfest}最悪の場合、この実験を最初からやり直さなければならない。"
+	}
+
+	Halloween: {
+		# Spooky Scary Skeletons
+		Halloween1: "{Halloween}不気味で恐ろしい科学者たちが、あなたの夢の中に現れてつきまとうぞ！"
+		Halloween2: "{Halloween}私は、君のベッドの下にいる怪物だ。歯は鋭く、目は赤く光っている。"
+		Halloween3: "{Halloween}このビーカーから立ち上る煙を吸い込んだら、どんなハロウィーンの仮装よりも恐ろしい姿になってしまうだろう。"
+		Halloween4: "{Halloween}私のように成功した医師になるには……頭脳！頭脳が必要だ！"
+	}
+
+	Xmas: {
+		Xmas1: "{Xmas}サンタさんへのほしいものリスト？いや、サンタなんて信じていないよ。僕は科学を信じているんだ。"
+		Xmas2: "{Xmas}この化学混合物について、どう思いますか？美しいと思いませんか？その色彩は、クリスマスツリーよりも鮮やかですよ！"
+		Xmas3: "{Xmas}メリークリスマス！"
+		Xmas4: "{Xmas}もし鼻がニンジンだったら、私は雪だるまに間違われるだろう。"
+	}
 
 	BloodMoon: {
 		BloodMoon1: こっちへ来い、被験体！お前を使っていくつかテストをしなきゃならないんだ！
@@ -274,63 +296,17 @@ DrK: {
 		WallSkeleton: "{NearPaintingWallSkeleton}壁にいるあいつ？ああ、以前の被験者の一人だよ。"
 		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}一体なぜ、壁にそんな、どこか誘惑的な雰囲気のトラの絵を飾っているの？"
 	}
-
-	// TDateMod.Normal1: "{TDateMod}If you want to go on a date with me, I will warm you up like one of my beakers."
-
-	ModRedemption: {
-		Lab1: "{ModRedemption}サンダー・サイエンス研究所を危険な場所だと思っているのなら、テオ・クロームの地下研究施設を知ったときには、きっと驚くことになるだろう。"
-		Lab2: "{ModRedemption}{ModRedemptionDownedJanitor}つまり、テオ・クロームの全員がゼノマイト・ウイルスに感染して、ゾンビになってしまったということか？ それは、俺たちがいたサンダー・サイエンスで起きたことよりもさらに最悪だな。あっちのスライム・ビーストは、少なくとも可愛いからさ。"
-	}
-
-	PuroCompanionMod: {
-		DrKPresent: "{PuroCompanionDrKPresent}自分に双子の兄弟がいるとは知らなかった。"
-		// PlayerHasLoona: "{PuroCompanionModPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
-	}
-
-	ModLoonaNPC: {
-		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}ルーナを描いた、とても興味深い絵を飾っていますね。彼女に、あなたに対しても同じことをしてほしいということですか？"
-		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}ルーナが二人？ということは、楽しさも二倍にしたいということかな？"
-	}
-
-	ModTerraGuardian: {
-		PlayerHasTerraGuardian: TODO
-		PlayerPartyBigFurries: "{PlayerPartyBigFurries}大きなケモノキャラが本当に好きなんだね？"
-		PlayerPartyBigFurryMen: "{PlayerPartyBigFurryMen}大きなオスのケモノキャラが本当に好きなんだね？"
-		PlayerPartyBigFurryWomen: "{PlayerPartyBigFurryWomen}君、大きくてメスのケモノキャラが本当に好きなんだね？"
-		PlayerPartySmallFurries: "{PlayerPartySmallFurries}君、ケモノキャラが本当に好きなんだね？"
-		PlayerPartySmallFurryMen: "{PlayerPartySmallFurryMen}君、ケモノキャラが本当に好きなんだね？"
-		PlayerPartySmallFurryWomen: "{PlayerPartySmallFurryWomen}君、ケモノキャラが本当に好きなんだね？"
-		// PlayerPartyAllShrunkenFurries: "{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
-		# Macro
-		MacroFurryManPresent: "{MacroFurryManPresent}{MacroTerraGuardianName}に踏まれないよう、彼の近くでは気をつけてね。"
-		MacroFurryWomanPresent: "{MacroFurryWomanPresent}{MacroTerraGuardianName}ンに踏まれないよう、彼女のそばでは気をつけてね。"
-		# Guardians
-		Alex: あの雑種犬の{TerraGuardianAlexName}を、ここから遠ざけておいてくれ！前回は、あいつの泥だらけの足跡を部屋からこすり落とすのに何時間もかかったんだからな！
-		// Alexander: TODO
-		Blue: "{TerraGuardianBlueName}に、彼女の毛並み用のローションを作ってくれないかと頼まれた。作れないことはないけれど、彼女は体がとても大きいから、かなりの量の材料が必要になりそうだ。"
-		// Brutus: TODO
-		// Ich: TODO
-		// Leona: TODO
-		// Monica: TODO
-		Rococo: "{TerraGuardianRococoName}が他のアライグマたちみたいにゴロゴロ転がり回ったりしないといいんだけど。もし何かにぶつかったら、大変な被害になりそうだ。"
-		Scaleforth: "{TerraGuardianScaleforthName}が引っ越してきてくれて嬉しいです。彼はとても頼りになる助手で、ビーカーを温めることさえしてくれます。"
-	}
-
-	Game: {
-		// DragnWash: "{HasGameDragnWash}Oh my, Drag'n Wash... I had no idea you had such a good taste in videogames."
-		// GameHorror: Do you think {GameNameHorror} is scary? What about Five Nights at Doctor K, then?
-		// GameParty: No I don't want to play {GameNameParty} together. What? I am not bad at it, I just don't like it.
-		// PawpertyDamage: "{HasGamePawpertyDamage}Pawperty Damage? So you like giant furries crushing things underneath their paws?"
-	}
 }
 
 Prototype: {
-	Emotion1: Beep :)
-	Emotion2: ... :o
-	Emotion3: Boop :3
-	Emotion4: Vrrrp :D
-	Emotion5: Bzzz :p
-	Emotion6: Whrrr >:D
+	Normal: {
+		Normal1: Beep :)
+		Normal2: "{EmotionShocked}... :o"
+		Normal3: Boop :3
+		Normal4: Vrrrp :D
+		Normal5: Bzzz :p
+		Normal6: "{EmotionNaughty}Whrrr >:D"
+	}
 
 	Injured: {
 		Injured1: Drrrr :S
@@ -354,11 +330,6 @@ Prototype: {
 		Waldo: "{NearPaintingWaldo}ウォーリー……発見 :D"
 		WallSkeleton: "{NearPaintingWallSkeleton}不気味な骸骨 :o"
 		YuumaTheBlueTiger: "{NearPaintingYuumaTheBlueTiger}青い虎 :3"
-	}
-
-	ModLoonaNPC: {
-		LeashPaintingPlaced: "{LoonaLeashPaintingPlaced}大きなルーナ :3"
-		LoonaPresentAndLoonaCompanion: "{PuroCompanionModPlayerHasLoona}{LoonaNPCLoonaPresent}2匹のルーナ :3"
 	}
 }
 

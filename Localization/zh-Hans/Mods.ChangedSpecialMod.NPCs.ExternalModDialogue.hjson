@@ -1,0 +1,96 @@
+# This is very hacky, we add conditions as parameters and fill them with nothing. If not all parameters are filled then it won't be chosen
+LoonaNPC: {
+	DrK: {
+		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}我看到你挂了一幅很有意思的卢娜的画。你是希望她对你做画里那种事吗？"
+		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}两个露娜？所以你是想追求双倍的乐趣吗？"
+	}
+
+	Prototype: {
+		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}大露娜 :3"
+		// NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}Cotton Candy :3"
+		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}两个露娜 :3"
+	}
+
+	Puro: {
+		NearLoonaLeashPainting: "{LoonaNPCNearLoonaLeashPainting}{PlayerRace}，露娜在那幅画里在做什么？"
+		NearBeelzebubPainting: "{LoonaNPCNearBeelzebubPainting}那幅画里的女人是谁？那是蜂王吗？"
+		LoonaPresentAndLoonaCompanion: "{LoonaNPCLoonaPresent}{PuroCompanionPlayerHasLoona}我不知道露娜有个双胞胎妹妹。"
+	}
+}
+
+PuroCompanion: {
+	DrK: {
+		DrKPresent: "{PuroCompanionDrKPresent}我不知道自己有个双胞胎兄弟。"
+		// PlayerHasLoona: "{PuroCompanionPlayerHasLoona}Hello {PlayerRace}, hello Loona. You are both amazing."
+	}
+
+	Puro: {
+		PlayerHasPuro: "{PuroCompanionPlayerHasPuro}我不知道自己有个双胞胎兄弟。"
+		PlayerHasLoona: "{PuroCompanionPlayerHasLoona}你好{PlayerRace}，你好露娜。你们俩都很棒。"
+	}
+}
+
+Redemption: {
+	DrK: {
+		UndergroundLab1: 如果你觉得“雷霆科学”实验室是个危险的地方，那等你见识过“西奥格罗姆”的地下研究设施后，就明白什么才叫真正的危险了。
+		UndergroundLabDownedJanitor: "{ModRedemptionDownedJanitor}你是说“西奥格罗姆”的所有人都感染了“异形矿病毒”，变成了丧尸？这听起来比我们在“雷霆科学”遭遇的情况还要糟糕——毕竟那些黏液怪兽至少还挺可爱的。"
+	}
+}
+
+ShanHai: {
+	Prototype: {
+		// PlayerHasBeastScarletFox: "{ShanHaiPlayerHasBeastScarletFox}Fox :3"
+		// PlayerHasBeastMengji: "{ShanHaiPlayerHasBeastMengji}Snep :3"
+	}
+}
+
+TDateMod: {
+	DrK: {
+		// Normal1: If you want to go on a date with me, I will warm you up like one of my beakers.
+		// Normal2: If you want to go on a date with me, I will warm you up like one of my beakers.
+	}
+
+	Puro: {
+		// Normal1: Human, could you explain to me what 'dating' is?
+		// Normal2: Human, could you explain to me what 'dating' is?
+	}
+}
+
+terraguardians: {
+	DrK: {
+		// PlayerHasTerraGuardian: TODO
+		PlayerPartyBigFurries: "{PlayerPartyBigFurries}你真的很喜欢巨型獸迷，对吧？"
+		PlayerPartyBigFurryMen: "{PlayerPartyBigFurryMen}你真的很喜欢巨型雄獸迷，对吧？"
+		PlayerPartyBigFurryWomen: "{PlayerPartyBigFurryWomen}你真的很喜欢巨型雌獸迷，对吧？"
+		PlayerPartySmallFurries: "{PlayerPartySmallFurries}你真的很喜欢獸迷，对吧？"
+		PlayerPartySmallFurryMen: "{PlayerPartySmallFurryMen}你真的很喜欢雄獸迷，对吧？"
+		PlayerPartySmallFurryWomen: "{PlayerPartySmallFurryWomen}你真的很喜欢雌獸迷，对吧？"
+		// PlayerPartyAllShrunkenFurries: "{PlayerPartyAllShrunkenFurries}Thank you for shrinking those guardians. It would be cramped in here if you hadn't done that."
+		# Macro
+		MacroFurryManPresent: "{MacroFurryManPresent}在{MacroTerraGuardianName}身边要小心，免得他踩到你。"
+		MacroFurryWomanPresent: "{MacroFurryWomanPresent}在{MacroTerraGuardianName}身边要小心，免得她踩到你。"
+		# Guardians
+		Alex: 别让{TerraGuardianAlexName}那只狗靠近这儿！上次我可是花了整整几个小时，才把房间里它留下的泥脚印清理干净！
+		// Alexander: TODO
+		Blue: "{TerraGuardianBlueName}问我能不能给她身上的毛弄点护理液。我是能弄，但她体型那么大，需要的原料可就多了去了。"
+		// Brutus: TODO
+		// Ich: TODO
+		// Leona: TODO
+		// Monica: TODO
+		Rococo: 我真心希望{TerraGuardianRococoName}不会像其他浣熊那样到处打滚。要是他撞上什么东西，那造成的破坏可就大了。
+		Scaleforth: 很高兴{TerraGuardianScaleforthName}搬了进来。他是个非常乐于助人的助手，甚至还能帮我加热烧杯。
+	}
+
+	Puro: {
+		PlayerHasTerraGuardian: "{PlayerHasTerraGuardian}{PlayerRace}，我也能成为“大地守护者”吗？我想和你一起去冒险！"
+		Alex: 我给{TerraGuardianAlexName}扔了根木棍，结果他带回来一截树干。
+		// Alexander: TODO
+		Blue: 与{TerraGuardianBlueName}相比，狼王显得十分娇小。或许我们该叫她“狼后”。
+		// Brutus: TODO
+		// Ich: TODO
+		// Leona: TODO
+		// Monica: TODO
+		Rococo: "{TerraGuardianRococoName}想玩，结果却摔倒了，还把我压扁了。好在我这软乎乎的身体能自己恢复原状。"
+		Scaleforth: 我当时觉得冷，就问{TerraGuardianScaleforthName}能不能用他的“火息”帮我暖暖身子。结果，他差点把我的房子给点着了。
+	}
+}
