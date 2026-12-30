@@ -1,0 +1,361 @@
+Angler: {
+	NPC: {
+		Puro: Puro zei dat ik moest stoppen met het proberen van een Inktvishond te vangen. Als het echt zo gevaarlijk is om te doen als kind, dan laat ik het aan JOU over!
+		Prototype: Als ik {NamePrototype} in het water gooi, zou hij dan de vissen elektrocuteren als een sidderaal?
+		// Scientist: None
+	}
+
+	Transfur: {
+		// BlackGoop: None
+		// WhiteGoop: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
+		SquidDog: Nee maar! Een Inktvishond! Blijf alsjeblieft een poosje hier.
+	}
+}
+
+BestiaryGirl: {
+	NPC: {
+		Puro: Ik heb nog nooit zo'n zachte en pluizige wolf als Puro gezien!
+		// Prototype: None
+		// Scientist: None
+	}
+
+	Transfur: {
+		// BlackGoop: None
+		// WhiteGoop: None
+		BlackCub: Oh mijn hemel! Een puppy! Je bent zo schattig!
+		WhiteCub: Oh mijn hemel! Een puppy! Je bent zo schattig!
+		// BlackLatex: None
+		// WhiteLatex: None
+		// SquidDog: None
+	}
+}
+
+Clothier: {
+	NPC: {
+		Puro: Dat kristalmasker van Puro geeft me de kriebels. Het doet me aan iets herinneren wat ik ooit gezien heb.
+		// Prototype: None
+		// Scientist: None
+	}
+
+	Transfur: {
+		// BlackGoop: None
+		// WhiteGoop: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
+		// SquidDog: None
+	}
+}
+
+Cyborg: {
+	NPC: {
+		Puro: Onbekende levensvorm gedetecteerd! Het heeft een lichte sinaasappelgeur.
+		// Prototype: None
+		// Scientist: None
+	}
+
+	Transfur: {
+		BlackGoop: Vreemde plas gedetecteerd
+		WhiteGoop: Vreemde plas gedetecteerd
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
+		SquidDog: Analyzeren van mollusk-hond samensmelting...
+	}
+}
+
+DD2Bartender: {
+	NPC: {
+		// Puro: None
+		// Prototype: None
+		Scientist: Wat is er mis met Doctor K? Gisteren vroeg hij of ik zijn zelfgebrouwde drank wilde verkopen die hij van toiletpapier had gemaakt.
+	}
+
+	Transfur: {
+		// BlackGoop: None
+		// WhiteGoop: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
+		SquidDog: Heb je nou echt zoveel armen of zie ik dubbel, omdat ik teveel bier op heb?
+	}
+}
+
+Demolitionist: {
+	NPC: {
+		// Puro: None
+		// Prototype: None
+		// Scientist: None
+	}
+
+	Transfur: {
+		// BlackGoop: None
+		// WhiteGoop: None
+		BlackCub: Heb je gehoord van explosieve konijnen? Wil je dat ik dynamiet aan je vastbind zodat je een explosieve puppy kan zijn?
+		WhiteCub: Heb je gehoord van explosieve konijnen? Wil je dat ik dynamiet aan je vastbind zodat je een explosieve puppy kan zijn?
+		// BlackLatex: None
+		// WhiteLatex: None
+		SquidDog: Smeer hem! Of ik haal de dieptebommen tevoorschijn!
+	}
+}
+
+Dryad: {
+	WorldStatus: {
+		WorldIsHallowCorruptCrimsonLatex: "{0} is {1}% heilig, {2}% corrupt, {3}% vlezig and {4}% slijm."
+		WorldIsHallowCorruptLatex: "{0} is {1}% heilig, {2}% corrupt and {3}% slijm."
+		WorldIsHallowCrimsonLatex: "{0} is {1}% heilig, {2}% vlezig and {3}% slijm."
+		WorldIsCorruptCrimsonLatex: "{0} is {1}% corrupt, {2}% vlezig and {3}% slijm."
+		WorldIsCorruptLatex: "{0} is {1}% corrupt and {2}% slijm."
+		WorldIsCrimsonLatex: "{0} is {1}% vlezig and {2}% slijm."
+		WorldIsHallowLatex: "{0} is {1}% heilig and {2}% slijm."
+		WorldIsLatex: "{0} is {1}% slijm."
+		NoteGooNearlyGone: Nog een klein beetje slijm over!
+		NoteGooSmallAmount: Je moet het slijm stoppen.
+		NoteGooLargeAmount: We leven in een slijmzone.
+	}
+}
+
+DyeTrader: {
+	NPC: {
+		// Puro: None
+		// Prototype: None
+		Scientist: Doctor K mag dan wel een expert zijn op het gebied van gentechnologie, maar hij weet niks van mode af.
+	}
+
+	Transfur: {
+		BlackGoop: AH! Waarom loopt de zwarte kleurstof?
+		WhiteGoop: AH! Waarom loopt de witte kleurstof?
+		// BlackCub: None
+		// WhiteCub: None
+		BlackLatex: Nee! Kom niet dichterbij! Ik krijg de vlekken nooit meer uit mijn mantel als je het met je slijmerige poten aanraakt!
+		WhiteLatex: Nee! Kom niet dichterbij! Ik krijg de vlekken nooit meer uit mijn mantel als je het met je slijmerige poten aanraakt!
+		SquidDog: Hou die natte poten uit de buurt van mijn mantel! Ik wil niet dat de kleuren vervagen!
+	}
+}
+
+Golfer: {
+	NPC: {
+		// Puro: None
+		// Prototype: None
+		Scientist: Kun je een geheim bewaren? Ik heb per ongeluk wat spullen van Doctor K gemold toen ik ging golfen in zijn kamer.
+	}
+
+	Transfur: {
+		// BlackGoop: None
+		// WhiteGoop: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
+		SquidDog: Hey, als je ooit golfballen in het water vind, zou je ze dan aan mij terug kunnen geven?
+	}
+}
+
+Guide: {
+	NPC: {
+		// Puro: None
+		// Prototype: None
+		Scientist: Als je meer wilt weten over slijmmonsters, dan is Doctor K je beste optie.
+	}
+
+	Transfur: {
+		BlackGoop: Wees voorzichtig kleine slijm. Iemand kan makkelijk per ongeluk op je stappen.
+		WhiteGoop: Wees voorzichtig kleine slijm. Iemand kan makkelijk per ongeluk op je stappen.
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
+		SquidDog: Ik ben hier om jou advies te geven. Ik raad je aan om terug het water in te gaan voordat je uitdroogt.
+	}
+}
+
+Mechanic: {
+	NPC: {
+		// Puro: None
+		Prototype: Wat? {NamePrototype} doet vreemd? Heb je geprobeer hem uit en aan te zetten?
+		// Scientist: None
+	}
+
+	Transfur: {
+		BlackGoop: Een plasje? Zeg me nou niet dat er weer een pomp kapot is gegaan.
+		WhiteGoop: Een plasje? Zeg me nou niet dat er weer een pomp kapot is gegaan.
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
+		// SquidDog: None
+	}
+}
+
+Nurse: {
+	NPC: {
+		Puro: Ik zei tegen Puro dat hij ten minste twee sinaasappels per dag moest eten om gezond te blijven. Hij zei dat hij er minstens tien per dag eet.
+		Prototype: Ik vroeg een keer of {NamePrototype} mij kon helpen met een medisch onderzoek, maar hij spoot alleen water in het gezicht van de patient.
+		Scientist: None
+	}
+
+	Transfur: {
+		// BlackGoop: None
+		// WhiteGoop: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
+		SquidDog: Zeg me alsjeblieft niet dat je al je armen hebt gebroken.
+	}
+}
+
+Painter: {
+	NPC: {
+		Puro: Zou je me meer oranje verf kunnen geven? Puro vroeg of ik zijn hele kamer ermee kon verfen.
+		// Prototype: None
+		// Scientist: None
+	}
+
+	Transfur: {
+		// BlackGoop: None
+		// WhiteGoop: None
+		// BlackCub: None
+		// WhiteCub: None
+		// BlackLatex: None
+		// WhiteLatex: None
+		SquidDog: Heb je inkt voor mij? Ik heb namelijk geen carbonzwarte verf meer over.
+	}
+}
+
+PartyGirl: {
+	NPC: {
+		Puro: Ik hou ervan om te feesten met Puro! Hij is een echt feestbeest!
+		Prototype: "{NamePrototype} is een echte feestmachine. Hij kan muziek spelen en tegelijkertijd een discobal zijn."
+		// Scientist: None
+	}
+
+	Transfur: {
+		BlackGoop: Wauw, een wandelande chocoladetaart! Dat is een coole feesttruc!
+		WhiteGoop: Wauw, een wandelande taart! Dat is een coole feesttruc!
+		BlackCub: Hallo! Ben je hier voor het huisdierfeest?
+		WhiteCub: Hallo! Ben je hier voor het huisdierfeest?
+		// BlackLatex: None
+		// WhiteLatex: None
+		SquidDog: Kom laten we dansen! Geef me je hand! Of beide handen! Of, eh... vier handen?
+	}
+}
+
+Pirate: {
+	NPC: {
+		Puro: Ahoy, ik zorg wel voor die zwartbaardwolf, landrot. Ik hou ervan om zeehondjes op te voeden!
+		// Prototype: Yarr, that bucket 'o bolts {NamePrototype} better stay far away from water.
+		Scientist: Arrr, die wetenschapper is zo bleek als een spook. Volgens mij is hij vervloekt.
+	}
+
+	Transfur: {
+		BlackGoop: Blijf staan teerklont. Ik heb je nodig om het gat in mijn schip te dichten!
+		WhiteGoop: Blijf staan teerklont. Ik heb je nodig om het gat in mijn schip te dichten!
+		BlackCub: Yar, jij bent de schattigste zeehond die ik ooit heb gezien!
+		WhiteCub: Yar, jij bent de schattigste zeehond die ik ooit heb gezien!
+		// BlackLatex: None
+		// WhiteLatex: None
+		SquidDog: Arr, wat voor zeemonster ben jij dan? Een krakenhond?
+	}
+}
+
+SantaClaus: {
+	NPC: {
+		Puro: Ik kan bijna alles cadeau geven, en dan is er iemand die alleen maar sinaasappels op zijn verlanglijstje heeft gezet.
+		Prototype: Mijn elfjes zouden een speelgoedversie van {NamePrototype} moeten maken. Ik weet zeker dat de kinderen er dol op zouden zijn.
+		Scientist: Ik ga Doctor K op de lijst van stoute kinderen zetten, omdat hij niet in mij gelooft.
+	}
+
+	Transfur: {
+		// BlackGoop: None
+		// WhiteGoop: None
+		BlackCub: Misschien zou ik jou in een cadeatje moeten stoppen zodat ik je aan iemand kan geven die een puppy voor Kerst wilt.
+		WhiteCub: Misschien zou ik jou in een cadeatje moeten stoppen zodat ik je aan iemand kan geven die een puppy voor Kerst wilt.
+		// BlackLatex: None
+		// WhiteLatex: None
+		SquidDog: Ik weet niet wie je bent, maar jouw naam komt sowieso op de lijst van stoute kinderen!
+	}
+}
+
+Stylist: {
+	NPC: {
+		// Puro: None
+		// Prototype: None
+		// Scientist: None
+	}
+
+	Transfur: {
+		BlackGoop: Is dat een wandelende haarbal? Wat ranzig.
+		WhiteGoop: Is dat een wandelende haarbal? Wat ranzig.
+		BlackCub: Het spijt me, maar ik kan je niet helpen. Dit is geen hondentrimsalon.
+		WhiteCub: Het spijt me, maar ik kan je niet helpen. Dit is geen hondentrimsalon.
+		BlackLatex: Het spijt me, maar ik kan je niet helpen. Dit is geen hondentrimsalon.
+		WhiteLatex: Het spijt me, maar ik kan je niet helpen. Dit is geen hondentrimsalon.
+		SquidDog: Het spijt me, maar ik kan je niet helpen. Dit is geen hondentrimsalon.
+	}
+}
+
+TaxCollector: {
+	NPC: {
+		Puro: Als die zwarte puddingwolf niet snel de huur betaalt, dan ga ik ook dierenbelasting heffen!
+		Prototype: Dankzij die grote magnetron genaamd {NamePrototype} is de energierekening meer dan verdubbeld!
+		Scientist: Doctor K zei dat hij de huur betaalt, maar er klopt iets niet. Ik durf te wedden dat hij een doctoraat in belastingontwijking heeft!
+	}
+
+	Transfur: {
+		BlackGoop: Bah! Wie heeft er zijn schoenen niet geveegd? Nu zit er overal modder!
+		WhiteGoop: Bah! Wie heeft er zijn schoenen niet geveegd? Nu zit er overal modder!
+		BlackCub: Ga weg mormel! {NamePlayer} heeft een vergunning voor maar een hond!
+		WhiteCub: Ga weg mormel! {NamePlayer} heeft een vergunning voor maar een hond!
+		BlackCubNoLicense: Ga weg mormel! En kom niet terug voordat {NamePlayer} een hondenvergunning heeft!
+		WhiteCubNoLicense: Ga weg mormel! En kom niet terug voordat {NamePlayer} een hondenvergunning heeft!
+		// BlackLatex: None
+		// WhiteLatex: None
+		SquidDog: Smeer hem! Ga iemand anders lastigvallen jij stom zeemonster!
+	}
+}
+
+WitchDoctor: {
+	NPC: {
+		// Puro: None
+		// Prototype: None
+		// Scientist: None
+	}
+
+	Transfur: {
+		// BlackGoop: None
+		// WhiteGoop: None
+		BlackCub: Hoe kan zoiets schattigs uit vervuilde aarde zijn ontsprongen?
+		WhiteCub: Hoe kan zoiets schattigs uit vervuilde aarde zijn ontsprongen?
+		BlackLatex: Wegwezen, gruwel, voordat ik mijn zelfbeheersing verlies.
+		WhiteLatex: Wegwezen, gruwel, voordat ik mijn zelfbeheersing verlies.
+		// SquidDog: None
+	}
+}
+
+Wizard: {
+	NPC: {
+		Puro: Ik laat Puro niet mijn boeken lezen. Hij is al een sterk beest, en hij hoeft geen vuur te spuwen.
+		// Prototype: None
+		Scientist: Waarom probeert Doctor K wetenschappelijk te analyzeren wat ik doe? Het is gewoon... magie.
+	}
+
+	Transfur: {
+		BlackGoop: Een wandelende chocoladepudding! De magische snoepspreuk heeft gewerkt!
+		WhiteGoop: Een wandelende melkpudding! De magische snoepspreuk heeft gewerkt!
+		// BlackCub: None
+		// WhiteCub: None
+		BlackLatex: Oh hallo! Wat kan ik vandaag voor je betekenen?
+		BlackLatexPuro: Oh hallo Puro! Wat kan ik vandaag voor je betekenen?
+		WhiteLatex: Oh hallo! Wat kan ik vandaag voor je betekenen?
+		WhiteLatexDrK: Oh hallo Doctor K! Wat kan ik vandaag voor je betekenen?
+		// SquidDog: None
+	}
+}
